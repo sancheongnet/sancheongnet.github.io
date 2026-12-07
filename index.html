@@ -1201,7 +1201,8 @@ var CATS=[
  {id:'jobs',name:'구인정보',short:'구인정보'},
  {id:'estate',name:'주택·토지·중고차 매물',short:'집·토지·차량'},
  {id:'admin',name:'산청군 행정 정보',short:'행정 정보'},
- {id:'press',name:'산청군 관련 신문·방송 보도자료',short:'신문·방송'}
+ {id:'press',name:'산청군 관련 신문·방송 보도자료',short:'신문·방송'},
+ {id:'useful',name:'유익한 자료',short:'유익한 자료'}
 ];
 var KIND={notice:'공지사항',minutes:'회의록',org:'단체소식',county:'산청군소식'};
 
@@ -2343,9 +2344,26 @@ function renderCounty(){
  h+='<div class="cnote"><b>밴드에 올린 글</b> 10건은 지리산 목화장터 밴드(회원 5,177명)에 리더 성경모(산청지속협)가 2026년 11월 24일~12월 4일 올린 실제 게시글이고, <b>신문·방송</b> '+base.filter(function(p){return p.src==='press';}).length+'건은 같은 기간(11.24~12.4) 산청군 관련 보도 가운데 원문을 확인한 기사입니다. 날짜 머리글 아래에 그날 올린 글과 그날 보도된 기사를 함께 두었습니다.</div>';
  h+='<div class="filters"><button class="chip" data-cat="all" aria-pressed="'+(state.cat===null)+'">전체<span class="n">'+base.length+'</span></button>'
   +CATS.map(function(c){
-    var n=base.filter(function(p){return countyHit(p,c.id);}).length;
+    var n=c.id==='useful'?RESOURCES.length:base.filter(function(p){return countyHit(p,c.id);}).length;
     return '<button class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+esc(c.short)+'<span class="n">'+n+'</span></button>';
    }).join('')+'</div>';
+ if(state.cat==='useful'){
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">'
+   +'<p class="count" style="margin:0">유익한 자료 · '+RESOURCES.length+'건</p>'
+   +'<button class="more" id="resUpBtn" type="button">📎 자료 올리기</button></div>';
+  if(!RESOURCES.length){
+   h+='<div class="empty"><b>아직 등록된 유익한 자료가 없습니다</b>자료를 올리시면 이곳에 차례로 모입니다.</div>';
+  }else{
+   h+='<div class="list">'+RESOURCES.map(function(r){
+     return '<div class="brow-wrap"><a class="brow" style="padding-left:18px;padding-right:18px" href="'+esc(r.url)+'" target="_blank" rel="noopener">'
+      +'<span class="bd"><span class="src band">자료</span></span>'
+      +'<span><span class="bt">'+esc(r.t)+'</span><span class="bs">'+esc(r.d||'')+'</span></span>'
+      +'<span class="bg">↗</span></a></div>';
+    }).join('')+'</div>';
+  }
+  h+='</div>';
+  return h;
+ }
  h+='<p class="count">'+(state.cat?esc(cat(state.cat).name)+' · ':'')+list.length+'건</p>';
  if(!list.length){h+='<div class="empty"><b>해당하는 소식이 없습니다</b>다른 분류를 골라 보세요.</div>';}
  else{
@@ -2379,22 +2397,6 @@ function renderCounty(){
      }).join('')+'</div></section>';
   }).join('');
  }
- h+='<section class="sec" id="county-resources" style="margin-top:34px;padding-top:26px;border-top:1px solid var(--line)">'
-  +'<div class="sec-head row" style="margin-bottom:14px"><div><span class="label">Useful Resources</span>'
-  +'<h2 style="font-size:20px;margin:4px 0 6px">유익한 자료</h2>'
-  +'<p class="lead" style="margin:0">산청군 생활에 도움이 되는 안내서·문서·링크를 모았습니다.</p></div>'
-  +'<button class="more" id="resUpBtn" type="button">📎 자료 올리기</button></div>';
- if(!RESOURCES.length){
-  h+='<div class="empty"><b>아직 등록된 유익한 자료가 없습니다</b>자료를 올리시면 이곳에 차례로 모입니다.</div>';
- }else{
-  h+='<div class="list">'+RESOURCES.map(function(r){
-    return '<div class="brow-wrap"><a class="brow" style="padding-left:18px;padding-right:18px" href="'+esc(r.url)+'" target="_blank" rel="noopener">'
-     +'<span class="bd"><span class="src band">자료</span></span>'
-     +'<span><span class="bt">'+esc(r.t)+'</span><span class="bs">'+esc(r.d||'')+'</span></span>'
-     +'<span class="bg">↗</span></a></div>';
-   }).join('')+'</div>';
- }
- h+='</section>';
  h+='</div>';
  return h;
 }
