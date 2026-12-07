@@ -2062,20 +2062,16 @@ var TABS=[
  {no:'02',t:'살아 숨 쉬는 주민 정보',d:'공지와 회의록, 산청군 소식을 한곳에 모아 새로 올립니다.',to:'board'},
  {no:'03',t:'지속 가능한 산청 공동체',d:'장터와 배움, 돌봄의 기록을 남겨 다음 사람에게 이어 줍니다.',to:'portfolio'}
 ];
-var ACTS=[
- {n:'01',t:'목화장터',s:'2015년부터 11년, 주민이 여는 장터',img:'images/hero-market.jpg',alt:'원지소공원에서 열린 목화장터 풍경'},
- {n:'02',t:'풍물 한마당',s:'장터 문을 여는 청소년 풍물 공연',img:'images/pungmul.jpg',alt:'장터에서 공연하는 풍물단'},
- {n:'03',t:'청년기획단',s:'나무놀이터를 직접 만든 청년들',img:'images/youth-team.jpg',alt:'나무 구조물 앞에 모인 청년기획단'},
- {n:'04',t:'놀이터와 배움',s:'아이들이 먼저 뛰어든 박스·팔레트 놀이터',img:'images/pallet-playground.jpg',alt:'팔레트로 만든 놀이터에서 노는 아이들'}
-];
 var PORT=[
  {t:'쓸모는 빼고, 쓸모는 더하는',d:'목화장터 현수막 · 2015년부터',img:'images/banner-2015.jpg',alt:'목화장터 현수막'},
  {t:'2026 산청 연말 활동가 포럼',d:'포럼 포스터 · 2026.12',img:'images/forum-poster.jpg',alt:'2026 산청 연말 활동가 포럼 포스터'},
  {t:'연말 활동가 포럼 세부 일정',d:'프로그램 안내 · 2026.12.13',img:'images/forum-program.jpg',alt:'2026 산청 연말 활동가 포럼 세부 일정 및 프로그램 안내'},
  {t:'서정홍 시인 초청 강연',d:'지속가능발전 아카데미 5강 · 2026.12',img:'images/seojh-poster.jpg',alt:'서정홍 시인 초청 강연 포스터'},
+ {t:'청년기획단',d:'나무놀이터를 직접 만든 청년들',img:'images/youth-team.jpg',alt:'나무 구조물 앞에 모인 청년기획단'},
+ {t:'놀이터와 배움',d:'아이들이 먼저 뛰어든 박스·팔레트 놀이터',img:'images/pallet-playground.jpg',alt:'팔레트로 만든 놀이터에서 노는 아이들'},
  {t:'업사이클 나무놀이터',d:'버려진 목재로 만든 놀이터 · 2026.09',img:'images/tree-playground.jpg',alt:'나무로 만든 놀이터'},
- {t:'여름 장터 풍경',d:'원지소공원 · 2026.07',img:'images/hero-market.jpg',alt:'여름 장터 풍경'},
- {t:'풍물로 여는 장터',d:'청소년 풍물단 · 2026.08',img:'images/pungmul.jpg',alt:'풍물 공연'}
+ {t:'목화장터 · 여름 장터 풍경',d:'원지소공원 · 2015년부터 11년, 주민이 여는 장터',img:'images/hero-market.jpg',alt:'원지소공원에서 열린 목화장터 풍경'},
+ {t:'풍물로 여는 장터',d:'장터 문을 여는 청소년 풍물단 · 2026.08',img:'images/pungmul.jpg',alt:'장터에서 공연하는 풍물단'}
 ];
 var GUIDE=[
  {no:'01',t:'연말 활동가 포럼',d:'12월 13일(일) 18:30, 산청 작은영화관. 산청 시민단체 활동가 58명이 한자리에 모입니다.',act:'post:n1',link:'안내 보기'},
@@ -2137,25 +2133,11 @@ function renderHome(){
     +'<span class="tno">— '+t.no+'</span><span class="tt">'+esc(t.t)+'</span><span class="td">'+esc(t.d)+'</span></button>';
   }).join('')+'</nav>';
 
- /* what we do */
- h+='<section class="sec" id="sec-what">'
-  +'<div class="sec-head">'
-  +'<span class="label">What We Do</span>'
-  +'<h2>우리는 사람과 마을을<br><em>따뜻하게</em> 연결합니다.</h2>'
-  +'<p class="lead">종이 위 계획에 머무는 활동이 아니라, 장터와 배움터와 마을의 자리에서 주민과 만납니다. 산청 곳곳에서 스스로 일궈 온 활동을 모았습니다.</p>'
-  +'</div>'
-  +'<div class="grid4">'+ACTS.map(function(a){
-    return '<button class="ph" data-photo="'+a.img+'" data-cap="'+esc(a.t)+' — '+esc(a.s)+'">'
-     +'<span class="ph-img"><img src="'+a.img+'" alt="'+esc(a.alt)+'"><span class="ph-no">'+a.n+'</span></span>'
-     +'<span class="ph-t">'+esc(a.t)+'</span><span class="ph-s">'+esc(a.s)+'</span></button>';
-   }).join('')+'</div>'
-  +'</section>';
-
  /* portfolio */
  h+='<section class="sec" id="sec-portfolio">'
-  +'<div class="sec-head row"><div><span class="label">Portfolio · 활동기록</span>'
-  +'<h2>지나온 활동을 <em>기록</em>합니다</h2>'
-  +'<p class="lead">사진 한 장, 포스터 한 장에 담긴 하루하루가 다음 활동의 근거가 됩니다.</p></div>'
+  +'<div class="sec-head row"><div><span class="label">What We Do · 활동기록</span>'
+  +'<h2>사람과 마을을 <em>따뜻하게</em> 연결합니다</h2>'
+  +'<p class="lead">종이 위 계획에 머무는 활동이 아니라, 장터와 배움터와 마을의 자리에서 주민과 만납니다. 사진 한 장, 포스터 한 장에 담긴 산청 곳곳의 활동을 기록으로 모았습니다.</p></div>'
   +'<button class="more" data-go="org" data-org="mokhwa">목화장터 소식 →</button></div>'
   +'<div class="strip">'+PORT.map(function(p){
     return '<button class="pcard" data-photo="'+p.img+'" data-cap="'+esc(p.t)+' — '+esc(p.d)+'">'
