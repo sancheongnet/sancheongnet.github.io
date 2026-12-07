@@ -63,7 +63,7 @@ function render(){
   listEl.innerHTML = f.map(x => `
     <div class="card">
       <div class="chead">
-        <span class="cbadge">${esc(x.town)} · #${x.n} · ${esc(x.type)}</span>
+        <a class="cbadge" style="text-decoration:none" href="${esc(x.url)}" target="_blank" rel="noopener">#${x.n} ↗</a> <span class="cbadge" style="background:#f1f4ef;color:#3b493d">${esc(x.town)} · ${esc(x.type)}</span>
       </div>
       <div class="cprice">${esc(x.price)}</div>
       <div class="cmeta"><b>위치:</b> ${esc(x.loc)}</div>
