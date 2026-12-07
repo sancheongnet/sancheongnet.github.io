@@ -1561,7 +1561,9 @@ POSTS.push({
 };
  POSTS.forEach(function(p){
   var f=FULL[p.id];
-  if(f&&f.paras&&f.paras.length)p.full=f.paras;
+  if(!f)return;
+  var ps=f.paras||f;
+  if(ps&&ps.length)p.full=ps;
  });
  POSTS.forEach(function(p){
   if(p.id==='o34'){
