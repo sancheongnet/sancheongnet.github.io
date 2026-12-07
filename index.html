@@ -2362,11 +2362,13 @@ function renderCounty(){
   if(!RESOURCES.length){
    h+='<div class="empty"><b>아직 등록된 유익한 자료가 없습니다</b>자료를 올리시면 이곳에 차례로 모입니다.</div>';
   }else{
-   h+='<div class="list">'+RESOURCES.map(function(r){
-     return '<div class="brow-wrap"><a class="brow" style="padding-left:18px;padding-right:18px" href="'+esc(r.url)+'" target="_blank" rel="noopener">'
+   h+='<div class="list">'+RESOURCES.map(function(r,i){
+     return '<div class="brow-wrap"><button class="brow" style="padding-left:18px;padding-right:18px" data-res="'+i+'">'
       +'<span class="bd"><span class="src band">자료</span></span>'
       +'<span><span class="bt">'+esc(r.t)+'</span><span class="bs">'+esc(r.d||'')+'</span></span>'
-      +'<span class="bg">↗</span></a></div>';
+      +'<span class="bg">→</span></button>'
+      +(r.url?'<div class="brow-link"><a href="'+esc(r.url)+'">밴드 원글 보기 ↗</a></div>':'')
+      +'</div>';
     }).join('')+'</div>';
   }
   h+='</div>';
@@ -2979,6 +2981,18 @@ function openDoc(id,idx){
  openModal(h);
 }
 
+function openResource(idx){
+ var r=RESOURCES[idx];
+ if(!r)return;
+ markTarget('유익한 자료',r.t);
+ var h='<div class="m-body"><div class="m-tools"><button type="button" data-copytext="'+esc(r.t+'\n'+(r.d||'')+'\n'+(r.url||''))+'">⧉ 글자 복사</button></div>'
+  +'<p class="m-kicker">유익한 자료</p><h2 class="m-title" id="mtitle">'+esc(r.t)+'</h2>'
+  +(r.d?'<p class="m-meta"><span>'+esc(r.d)+'</span></p>':'')
+  +'<div class="prose" style="margin-top:14px"><p>지리산 목화장터 밴드에 올린 「2026 산청군민 생애주기별 지원 로드맵」 만화·자료입니다. 아래 링크를 누르면 밴드 원글로 이동합니다.</p></div>'
+  +(r.url?'<div class="m-links"><a href="'+esc(r.url)+'">↗ 밴드 원글 보기</a></div>':'')
+  +'</div>';
+ openModal(h);
+}
 function openReview(id){
  var r=REVIEWS.filter(function(x){return x.id===id;})[0];
  if(!r)return;
@@ -3055,6 +3069,7 @@ document.addEventListener('click',function(e){
  var pu=t.closest('#portUpBtn');if(pu){markTarget('활동기록','활동기록 사진·글 추가');renderUpSheet();return;}
  var ru=t.closest('#revUpBtn');if(ru){markTarget('강연 후기','강연 후기 추가');renderUpSheet();return;}
  var rsu=t.closest('#resUpBtn');if(rsu){markTarget('산청군소식 · 유익한 자료','유익한 자료 추가');renderUpSheet();return;}
+ var rs=t.closest('[data-res]');if(rs){openResource(+rs.getAttribute('data-res'));return;}
  var rv=t.closest('[data-review]');if(rv){openReview(rv.getAttribute('data-review'));return;}
  var ph=t.closest('[data-photo]');
  if(ph){openPhoto(ph.getAttribute('data-photo'),ph.getAttribute('data-cap'));return;}
