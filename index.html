@@ -2058,7 +2058,8 @@ var NAV=[
  {id:'minutes',label:'회의록',en:'Minutes'},
  {id:'org',label:'단체소식',en:'Organizations'},
  {id:'county',label:'산청군소식',en:'Sancheong'},
- {id:'news',label:'월간 소식지',en:'Monthly'}
+ {id:'news',label:'월간 소식지',en:'Monthly'},
+ {id:'reviews',label:'강연 후기',en:'Review'}
 ];
 var TABS=[
  {no:'01',t:'함께 만드는 연대',d:'12개 단체가 서로의 활동을 알고, 함께 여는 자리를 만듭니다.',to:'rel'},
@@ -2364,6 +2365,25 @@ function renderCounty(){
  h+='</div>';
  return h;
 }
+function renderReviews(){
+ var h=phead('강연 후기','강연을 듣고 남긴 이야기','강연에 함께한 주민과 활동가들의 소감을 모았습니다.');
+ h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">'
+  +'<p class="count" style="margin:0">전체 '+REVIEWS.length+'건</p>'
+  +'<button class="more" id="revUpBtn" type="button">✏️ 후기 올리기</button></div>';
+ if(!REVIEWS.length){
+  h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>위 ‘✏️ 후기 올리기’ 버튼을 눌러 후기를 올려 주세요.</div>';
+ }else{
+  h+='<div class="strip">'+REVIEWS.map(function(r){
+    return '<div class="pcard">'
+     +(r.img?'<span class="cv"><img src="'+r.img+'" alt="'+esc(r.t)+'"></span>':'')
+     +'<span class="pt">'+esc(r.t)+'</span>'
+     +(r.meta?'<span class="pd">'+esc(r.meta)+'</span>':'')
+     +'<p class="prose" style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</p></div>';
+   }).join('')+'</div>';
+ }
+ h+='</div>';
+ return h;
+}
 function renderNews(){
  var h=phead('월간 소식지','월호별로 모아 봅니다','한 달의 활동과 단체 소식, 산청군 뉴스를 신문 지면처럼 담았습니다. 표지를 누르면 웹신문이 바로 열립니다.');
  h+='<div class="nlgrid'+(NEWS.length===1?' solo':'')+'">'+NEWS.map(function(n){
@@ -2650,7 +2670,7 @@ function mountEditPills(){
    if(target&&el)target.appendChild(el);
  };
  if(state.q.trim())return;
- if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='news'){
+ if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='news'||state.view==='reviews'){
   var ph=$('#view .phead'), cr=$('#view .phead .crumb');
   if(ph&&cr){
    var top=document.createElement('div');
@@ -2695,6 +2715,7 @@ function render(){
  else if(state.view==='org'){v.innerHTML=renderOrg();}
  else if(state.view==='county'){v.innerHTML=renderCounty();}
  else if(state.view==='news'){v.innerHTML=renderNews();}
+ else if(state.view==='reviews'){v.innerHTML=renderReviews();markTarget('화면','강연 후기');}
  else if(state.view==='paper'){v.innerHTML=renderPaper(state.page);}
  else{v.innerHTML=renderHome();}
  mountEditPills();
