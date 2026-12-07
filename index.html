@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname.endsWith('github.io'))document.documentElement.classList.add('public-web');</script>
-<style>html.public-web .edit-pill,html.public-web #portUpBtn,html.public-web .upfab,html.public-web #upFab,html.public-web a[href^="prompt:"],html.public-web .edit-acts,html.public-web .m-tools:not(.last),html.public-web [data-editpost],html.public-web [data-copypost],html.public-web [data-copypage],html.public-web [data-copytext],html.public-web [data-editsel],html.public-web [data-copyagain]{display:none!important}</style>
+<style>html.public-web .edit-pill,html.public-web #portUpBtn,html.public-web #revUpBtn,html.public-web .upfab,html.public-web #upFab,html.public-web a[href^="prompt:"],html.public-web .edit-acts,html.public-web .m-tools:not(.last),html.public-web [data-editpost],html.public-web [data-copypost],html.public-web [data-copypage],html.public-web [data-copytext],html.public-web [data-editsel],html.public-web [data-copyagain]{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF9F6">
 <meta name="color-scheme" content="light dark">
@@ -2073,6 +2073,7 @@ var PORT=[
  {t:'목화장터 · 여름 장터 풍경',d:'원지소공원 · 2015년부터 11년, 주민이 여는 장터',img:'images/hero-market.jpg',alt:'원지소공원에서 열린 목화장터 풍경'},
  {t:'풍물로 여는 장터',d:'장터 문을 여는 청소년 풍물단 · 2026.08',img:'images/pungmul.jpg',alt:'장터에서 공연하는 풍물단'}
 ];
+var REVIEWS=[];
 var GUIDE=[
  {no:'01',t:'연말 활동가 포럼',d:'12월 13일(일) 18:30, 산청 작은영화관. 산청 시민단체 활동가 58명이 한자리에 모입니다.',act:'post:n1',link:'안내 보기'},
  {no:'02',t:'SDGs 어워드 응모',d:'지리산 목화장터 사례로 단체 부문에 응모했습니다. 12월 14일 창원컨벤션센터에서 경연과 시상식이 열립니다.',act:'post:n2',link:'신청 이야기'},
@@ -2183,6 +2184,24 @@ function renderHome(){
    }).join('')+'</div>'
   +'</section>';
 
+ /* reviews */
+ h+='<section class="sec" id="sec-reviews">'
+  +'<div class="sec-head row"><div><span class="label">Review · 강연 후기</span>'
+  +'<h2>강연을 듣고 <em>남긴 이야기</em></h2>'
+  +'<p class="lead">강연에 함께한 주민과 활동가들의 소감을 모았습니다.</p></div>'
+  +'<button class="more" id="revUpBtn" type="button">✏️ 후기 올리기</button></div>';
+ if(!REVIEWS.length){
+  h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기를 올리시면 이곳에 차례로 쌓입니다.</div>';
+ }else{
+  h+='<div class="strip">'+REVIEWS.map(function(r){
+    return '<div class="pcard">'
+     +(r.img?'<span class="cv"><img src="'+r.img+'" alt="'+esc(r.t)+'"></span>':'')
+     +'<span class="pt">'+esc(r.t)+'</span>'
+     +(r.meta?'<span class="pd">'+esc(r.meta)+'</span>':'')
+     +'<p class="prose" style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</p></div>';
+   }).join('')+'</div>';
+ }
+ h+='</section>';
  return h;
 }
 
@@ -2954,6 +2973,7 @@ document.addEventListener('click',function(e){
  var ps=t.closest('[data-pgstep]');
  if(ps){openPaper((state.page||1)+(+ps.getAttribute('data-pgstep')));return;}
  var pu=t.closest('#portUpBtn');if(pu){markTarget('활동기록','활동기록 사진·글 추가');renderUpSheet();return;}
+ var ru=t.closest('#revUpBtn');if(ru){markTarget('강연 후기','강연 후기 추가');renderUpSheet();return;}
  var ph=t.closest('[data-photo]');
  if(ph){openPhoto(ph.getAttribute('data-photo'),ph.getAttribute('data-cap'));return;}
  var ud=t.closest('[data-updel]');
