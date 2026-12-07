@@ -691,6 +691,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
   <a class="edit-pill" data-edit="org" href="prompt:지속가능발전 산청네트워크 홈페이지 '단체소식' 화면을 고쳐 주세요: ">✏️ 단체소식 고치기</a>
   <a class="edit-pill" data-edit="county" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청군소식' 화면을 고쳐 주세요: ">✏️ 산청군소식 고치기</a>
   <a class="edit-pill" data-edit="news" href="prompt:지속가능발전 산청네트워크 홈페이지 '월간 소식지' 화면을 고쳐 주세요: ">✏️ 소식지 고치기</a>
+  <a class="edit-pill" data-edit="reviews" href="prompt:지속가능발전 산청네트워크 홈페이지 '강연 후기' 화면을 고쳐 주세요: ">✏️ 강연 후기 고치기</a>
   <a class="edit-pill" data-edit="paper" href="prompt:지속가능발전 산청네트워크 홈페이지 '11월호 웹신문' 화면을 고쳐 주세요: ">✏️ 웹신문 고치기</a>
   <a class="edit-pill" data-edit="item" href="prompt:지속가능발전 산청네트워크 홈페이지에서 방금 연 글을 고쳐 주세요: ">✏️ 이 글 고치기</a>
   <a class="edit-pill" data-edit="photo" href="prompt:지속가능발전 산청네트워크 홈페이지 활동기록에서 방금 연 사진 항목을 고쳐 주세요: ">✏️ 이 사진 항목 고치기</a>
@@ -2193,7 +2194,7 @@ function renderHome(){
   +'<div class="sec-head row"><div><span class="label">Review · 강연 후기</span>'
   +'<h2>강연을 듣고 <em>남긴 이야기</em></h2>'
   +'<p class="lead">강연에 함께한 주민과 활동가들의 소감을 모았습니다.</p></div>'
-  +'<button class="more" id="revUpBtn" type="button">✏️ 후기 올리기</button></div>';
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="more" type="button" data-copypage>⧉ 글자 복사</button><button class="more" id="revUpBtn" type="button">✏️ 후기 올리기</button></div></div>';
  if(!REVIEWS.length){
   h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기를 올리시면 이곳에 차례로 쌓입니다.</div>';
  }else{
