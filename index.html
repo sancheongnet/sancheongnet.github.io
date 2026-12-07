@@ -2153,6 +2153,7 @@ var PAPER=NEWS[0];
 var $=function(s,c){return (c||document).querySelector(s);};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function linkify(s){return esc(s).replace(/https?:\/\/[^\s<>"'\)\]]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--green);text-decoration:underline;word-break:break-all;">'+u+'</a>';});}
 function dparts(d){var a=d.split('-');return {y:a[0],m:+a[1],d:+a[2],md:(+a[1])+'.'+(a[2].length<2?'0'+a[2]:a[2])};}
 var WDN='일월화수목금토';
 function wd(d){return WDN[new Date(d+'T12:00:00').getDay()];}
@@ -3010,7 +3011,7 @@ function openPost(id){
  }
  h+='<div class="prose">'+(p.body||[]).map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
  if(p.full&&p.full.length){
-  h+='<h4 class="full-h">밴드 원문 전문</h4>'+p.full.map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
+  h+='<h4 class="full-h">밴드 원문 전문</h4>'+p.full.map(function(t){return '<p>'+linkify(t)+'</p>';}).join('');
  }
  if(p.kind==='minutes'&&p.agenda&&p.agenda.length){
   h+='<h4>안건</h4><ul>'+p.agenda.map(function(a){return '<li>'+esc(a)+'</li>';}).join('')+'</ul>';
