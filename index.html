@@ -2078,7 +2078,24 @@ var PORT=[
  {t:'목화장터 · 여름 장터 풍경',d:'원지소공원 · 2015년부터 11년, 주민이 여는 장터',img:'images/hero-market.jpg',alt:'원지소공원에서 열린 목화장터 풍경'},
  {t:'풍물로 여는 장터',d:'장터 문을 여는 청소년 풍물단 · 2026.08',img:'images/pungmul.jpg',alt:'장터에서 공연하는 풍물단'}
 ];
-var REVIEWS=[];
+var REVIEWS=[
+ {id:'r1',
+  t:'도서관은 우리의 삶을 어떻게 바꾸는가? — 김승수 원장 강연 후기',
+  meta:'2026. 11. 14.(토) · 산청지리산도서관 · 성경모 정리',
+  img:'images/lecture-kimseungsu.jpg',
+  body:'전주시 도서관 혁신 8대 사례(연화정·아중호수·첫마중길·우주로1216 등), AI 시대 독서의 힘과 공공성의 원칙, 산청군에 남긴 시사점을 6개 주제로 정리했습니다.',
+  url:'https://www.band.us/band/54299828/post/426465544',
+  full:[
+   '2026년 11월 14일(토) 산청지리산도서관에서 열린 김승수 전 전주시장(현 한국출판문화산업진흥원장) 초청 강연 「도서관은 우리의 삶을 어떻게 바꾸는가? — 전주 사례를 중심으로」 종합 정리입니다.',
+   '1. 도시 혁신과 공공 공간의 철학 — 정치는 시민에게 “스스로 마음먹기에 달렸다”며 책임을 전가할 것이 아니라, 삶의 위로와 존중을 느낄 수 있는 물리적 공공 공간을 직접 조성해야 합니다. 공공시설의 ‘적당한 성공’은 40~50년 동안 시민의 수준을 그 적당함에 가두기 때문에, 안목(Depth)과 방향성(Direction)이 중요합니다.',
+   '2. AI 문명 시대와 독서·출판 생태계 — 폭주하는 기술 문명을 제어하는 힘은 깊이 있는 독서에서 나옵니다. 한국 성인의 연간 종이책 독서율은 38.5%(전체 28.5%)에 머물고 있어, 작가-출판사-서점-독자 생태계 복원과 ‘책 읽는 나라’ 선언을 추진하고 있습니다.',
+   '3. 전주시 공간 재생·혁신 도서관 8대 사례 — ① 덕진공원 연화정 도서관(한옥 도서관·평등한 공공 자산 환원) ② 아중호수 음악도서관(101m 목재 도서관·최고급 오디오/LP 청음실) ③ 첫마중길 여행자 도서관(컨테이너 재생·데이비드 호크니 아트북 개방) ④ 시청 책기둥 도서관과 잔디밭 말뚝 제거 ⑤ 우주로1216 청소년 전용 도서관(12~16세 10개월 직접 기획) ⑥ 팔복예술공장·이팝나무 도서관 ⑦ 서학예술마을·학산 숲속 시집 도서관 ⑧ 다가 여행자·옛 이야기·책 쓰는 도서관.',
+   '4. 정책 혁신과 성과 — 나라장터 관행을 깨고 호텔급 품질을 적용했고, 지역 서점 20% 할인 ‘전주 책사랑 포인트’(회원 4만 명)로 동네 책방 수와 매출을 늘렸으며, 빨간 버스 도서관 여행과 광역대표도서관 유치를 이끌었습니다.',
+   '5. 비하인드와 인간적 소통 — 한강 작가 전 작품 완독 도전, 딸을 잃은 아버지와 고물상이 꽃밭으로 화해한 사연, 산청과의 의리로 서울 일정을 미루고 온 이야기와 코스트코 입점 저지 소신, 전주 도서관 기행 초대를 전했습니다.',
+   '6. 산청군에 남긴 시사점 — ① 파격적이고 감동적인 단 하나의 성공 사례 만들기 ② 지리산·딸기·약초·호수 등 산청 고유 자원의 보존과 재해석 ③ 가장 아름다운 장소를 모든 시민에게 평등하게 돌려주는 공공성의 최우선.',
+   '출처: 지리산 목화장터 밴드 · 성경모(산청지속협) 2026-11-15 게시글'
+  ]}
+];
 var GUIDE=[
  {no:'01',t:'연말 활동가 포럼',d:'12월 13일(일) 18:30, 산청 작은영화관. 산청 시민단체 활동가 58명이 한자리에 모입니다.',act:'post:n1',link:'안내 보기'},
  {no:'02',t:'SDGs 어워드 응모',d:'지리산 목화장터 사례로 단체 부문에 응모했습니다. 12월 14일 창원컨벤션센터에서 경연과 시상식이 열립니다.',act:'post:n2',link:'신청 이야기'},
@@ -2199,11 +2216,11 @@ function renderHome(){
   h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기를 올리시면 이곳에 차례로 쌓입니다.</div>';
  }else{
   h+='<div class="strip">'+REVIEWS.map(function(r){
-    return '<div class="pcard">'
+    return '<button class="pcard" type="button" data-review="'+esc(r.id)+'">'
      +(r.img?'<span class="cv"><img src="'+r.img+'" alt="'+esc(r.t)+'"></span>':'')
      +'<span class="pt">'+esc(r.t)+'</span>'
      +(r.meta?'<span class="pd">'+esc(r.meta)+'</span>':'')
-     +'<p class="prose" style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</p></div>';
+     +'<span class="prose" style="display:block;margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</span></button>';
    }).join('')+'</div>';
  }
  h+='</section>';
@@ -2372,14 +2389,14 @@ function renderReviews(){
   +'<p class="count" style="margin:0">전체 '+REVIEWS.length+'건</p>'
   +'<button class="more" id="revUpBtn" type="button">✏️ 후기 올리기</button></div>';
  if(!REVIEWS.length){
-  h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>위 ‘✏️ 후기 올리기’ 버튼을 눌러 후기를 올려 주세요.</div>';
+  h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기가 등록되면 이곳에 차례로 쌓입니다.</div>';
  }else{
   h+='<div class="strip">'+REVIEWS.map(function(r){
-    return '<div class="pcard">'
+    return '<button class="pcard" type="button" data-review="'+esc(r.id)+'">'
      +(r.img?'<span class="cv"><img src="'+r.img+'" alt="'+esc(r.t)+'"></span>':'')
      +'<span class="pt">'+esc(r.t)+'</span>'
      +(r.meta?'<span class="pd">'+esc(r.meta)+'</span>':'')
-     +'<p class="prose" style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</p></div>';
+     +'<span class="prose" style="display:block;margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</span></button>';
    }).join('')+'</div>';
  }
  h+='</div>';
@@ -2937,6 +2954,19 @@ function openDoc(id,idx){
  openModal(h);
 }
 
+function openReview(id){
+ var r=REVIEWS.filter(function(x){return x.id===id;})[0];
+ if(!r)return;
+ markTarget('강연 후기',r.t);
+ var h='<div class="m-body"><div class="m-tools"><button type="button" data-copytext="'+esc(r.t+'\n'+(r.full||[r.body]).join('\n\n'))+'">⧉ 글자 복사</button></div>'
+  +'<p class="m-kicker">강연 후기</p><h2 class="m-title" id="mtitle">'+esc(r.t)+'</h2>'
+  +(r.meta?'<p class="m-meta"><span>'+esc(r.meta)+'</span></p>':'')
+  +(r.img?'<div class="m-img" style="margin-top:12px"><img src="'+esc(r.img)+'" alt="'+esc(r.t)+'"></div>':'')
+  +'<div class="prose" style="margin-top:14px">'+(r.full||[r.body]).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'
+  +(r.url?'<div class="m-links"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">↗ 밴드 원글 보기</a></div>':'')
+  +'</div>';
+ openModal(h);
+}
 function openPhoto(src,cap){
  markTarget('활동기록 사진',cap||'');
  openModal('<div class="m-body"><div class="m-tools"><button type="button" data-copytext="'+esc(cap||'')+'">⧉ 글자 복사</button><span data-pill="photo"></span></div>'
@@ -2999,6 +3029,7 @@ document.addEventListener('click',function(e){
  if(ps){openPaper((state.page||1)+(+ps.getAttribute('data-pgstep')));return;}
  var pu=t.closest('#portUpBtn');if(pu){markTarget('활동기록','활동기록 사진·글 추가');renderUpSheet();return;}
  var ru=t.closest('#revUpBtn');if(ru){markTarget('강연 후기','강연 후기 추가');renderUpSheet();return;}
+ var rv=t.closest('[data-review]');if(rv){openReview(rv.getAttribute('data-review'));return;}
  var ph=t.closest('[data-photo]');
  if(ph){openPhoto(ph.getAttribute('data-photo'),ph.getAttribute('data-cap'));return;}
  var ud=t.closest('[data-updel]');
