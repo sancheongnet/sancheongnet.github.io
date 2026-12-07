@@ -1198,6 +1198,7 @@ var ORGS=[
  {id:'peace',name:'함께평화',short:'함께평화',mark:'평',tone:'#E2E3D9',role:'평화·인권 영화제',
   band:{label:'함께평화 밴드',url:'https://band.us/band/77190136'},home:null},
  {id:'myeong',name:'명왕성',short:'명왕성',mark:'명',tone:'#E6E1D6',role:'산청 청소년 자치공간',band:null,
+  intro:'산청읍(롯데리아 2층)에 있는 청소년 자치공간입니다. 학교가 끝난 뒤 청소년들이 찾아와 쉬고 친구를 만나며, 스스로 공간을 운영하고 지역사회의 구성원으로 성장해 가는 자치의 공간입니다. 목화장터의 도움으로 문을 연 지 8년째를 맞았으며, 장터 자원순환부스 청소년 활동비 지급과 주민 후원으로 운영되고 있습니다.',
   home:{k:'페이스북',label:'청소년자치공간 명왕성 (자체 홈페이지는 서버 장애로 접속 불가)',url:'https://www.facebook.com/sc.pluto'}}
 ];
 var CATS=[
@@ -2300,7 +2301,8 @@ function orgChannel(o){
  return '<div class="orgch" aria-label="'+esc(o.name)+' 공식 채널">'
   +'<div class="orgch-h"><span class="rel-mark">'+o.mark+'</span>'
   +'<span class="orgch-n"><b>'+esc(o.name)+'</b><small>'+esc(o.role)+' · 공식 채널</small></span></div>'
-  +'<div class="m-tools" style="margin:0 0 10px;padding:0 0 10px"><button type="button" data-copytext="'+esc(o.name+' — '+o.role)+'">⧉ 단체 이름 복사</button><span data-pill="orgcard"></span></div>'
+  +(o.intro?'<p style="font-size:13px;line-height:1.7;color:var(--ink-2);margin:11px 0 4px">'+esc(o.intro)+'</p>':'')
+  +'<div class="m-tools" style="margin:0 0 10px;padding:0 0 10px"><button type="button" data-copytext="'+esc(o.name+' — '+o.role+(o.intro?'\n'+o.intro:''))+'">⧉ 단체 이름 복사</button><span data-pill="orgcard"></span></div>'
   +orgChannelRow(o.band,'밴드')
   +orgChannelRow(o.home,'홈페이지')
   +'<p class="orgch-f">단체가 알려 준 공식 채널만 올렸습니다. 빠진 곳은 사무국에 알려 주시면 채워 두겠습니다.</p>'
