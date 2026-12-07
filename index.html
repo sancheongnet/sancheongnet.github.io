@@ -2101,6 +2101,10 @@ var FULL={
  press.forEach(function(p){
   POSTS.push({id:p.id,kind:'county',src:'press',cat:'press',cats:['press'],date:p.date,outlet:p.outlet,title:p.title,lead:p.lead,body:p.body,link:p.link});
  });
+ POSTS.forEach(function(p){
+  var lk2=LINKS[p.id];
+  if(lk2&&lk2.length)p.links=lk2;
+ });
 })();
 
 /* 월간 소식지 — 2026년 11월호부터 한 호씩 쌓입니다.
