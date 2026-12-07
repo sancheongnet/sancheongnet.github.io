@@ -2924,7 +2924,7 @@ function jump(id){
 }
 
 /* ─────────── modal ─────────── */
-var modal=$('#modal'), mbody=$('#mbody'), lastFocus=null;
+var modal=$('#modal'), mbody=$('#mbody'), lastFocus=null, currentPostId=null;
 function openModal(html){
  lastFocus=document.activeElement;
  rescueModalPills();
@@ -2936,6 +2936,9 @@ function openModal(html){
  var btn=modal.querySelector('[data-close]'); if(btn)btn.focus({preventScroll:true});
 }
 function closeModal(){
+ currentPostId=null;
+ try{if(location.hash&&location.hash.indexOf('#post-')===0)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+ if(typeof saveViewState==='function')saveViewState();
  rescueModalPills();
  modal.classList.remove('show');
  document.body.classList.remove('lock');
@@ -2987,6 +2990,9 @@ function openItemDetail(pid,idx){
 }
 function openPost(id){
  var p=post(id); if(!p)return;
+ currentPostId=id;
+ try{if(location.hash!=='#post-'+id)history.replaceState({post:id},'','#post-'+id);}catch(e){}
+ if(typeof saveViewState==='function')saveViewState();
  var d=dparts(p.date), kicker=groupLabel(p);
  var meta='<span>'+d.y+'.'+d.m+'.'+d.d+' ('+wd(p.date)+')</span>';
  if(p.kind==='minutes')meta+='<span class="dot"></span><span>참석 '+esc(p.people||'-')+'</span>';
@@ -3248,8 +3254,9 @@ $('#srchBtn').addEventListener('click',function(){
 });
 
 /* start */
+var pendingPostId=null;
 function saveViewState(){
- var data=JSON.stringify({view:state.view,page:state.page,org:state.org,cat:state.cat,minutesYear:state.minutesYear,minutesMonth:state.minutesMonth});
+ var data=JSON.stringify({view:state.view,page:state.page,org:state.org,cat:state.cat,minutesYear:state.minutesYear,minutesMonth:state.minutesMonth,postId:currentPostId||null});
  try{sessionStorage.setItem('ssn-state',data);}catch(e){}
  try{localStorage.setItem('nav:last',data);}catch(e){}
 }
@@ -3257,6 +3264,10 @@ var _origRender=render;
 render=function(){_origRender();saveViewState();};
 (function restoreView(){
  var applied=false;
+ try{
+  var hm=/^#post-(.+)$/.exec(location.hash||'');
+  if(hm&&post(hm[1]))pendingPostId=hm[1];
+ }catch(e){}
  try{
   var rawSt=localStorage.getItem('nav:last')||sessionStorage.getItem('ssn-state');
   if(rawSt){
@@ -3268,6 +3279,7 @@ render=function(){_origRender();saveViewState();};
     if(sv.cat!==undefined)state.cat=sv.cat;
     if(sv.minutesYear)state.minutesYear=sv.minutesYear;
     if(sv.minutesMonth)state.minutesMonth=sv.minutesMonth;
+    if(!pendingPostId&&sv.postId&&post(sv.postId))pendingPostId=sv.postId;
     applied=true;
    }
   }
@@ -3281,6 +3293,7 @@ render=function(){_origRender();saveViewState();};
  }
 })();
 _origRender();
+if(pendingPostId){openPost(pendingPostId);pendingPostId=null;}
 })();
 </script>
 </body>
