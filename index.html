@@ -2133,19 +2133,6 @@ function renderHome(){
     +'<span class="tno">— '+t.no+'</span><span class="tt">'+esc(t.t)+'</span><span class="td">'+esc(t.d)+'</span></button>';
   }).join('')+'</nav>';
 
- /* portfolio */
- h+='<section class="sec" id="sec-portfolio">'
-  +'<div class="sec-head row"><div><span class="label">What We Do · 활동기록</span>'
-  +'<h2>사람과 마을을 <em>따뜻하게</em> 연결합니다</h2>'
-  +'<p class="lead">종이 위 계획에 머무는 활동이 아니라, 장터와 배움터와 마을의 자리에서 주민과 만납니다. 사진 한 장, 포스터 한 장에 담긴 산청 곳곳의 활동을 기록으로 모았습니다.</p></div>'
-  +'<button class="more" data-go="org" data-org="mokhwa">목화장터 소식 →</button></div>'
-  +'<div class="strip">'+PORT.map(function(p){
-    return '<button class="pcard" data-photo="'+p.img+'" data-cap="'+esc(p.t)+' — '+esc(p.d)+'">'
-     +'<span class="cv"><img src="'+p.img+'" alt="'+esc(p.alt)+'"></span>'
-     +'<span class="pt">'+esc(p.t)+'</span><span class="pd">'+esc(p.d)+'</span></button>';
-   }).join('')+'</div>'
-  +'</section>';
-
  /* boards */
  h+='<section class="sec" id="sec-board">'
   +'<div class="sec-head row"><div><span class="label">Notice · News</span>'
@@ -2174,19 +2161,6 @@ function renderHome(){
   +'<div class="bmore"><button class="more" data-go="news">소식지 전체 →</button></div></div>'
   +'</div></section>';
 
- /* guide */
- h+='<section class="sec" id="sec-guide">'
-  +'<div class="sec-head"><span class="label">Guide</span><h2>이렇게 <em>이용</em>하세요</h2>'
-  +'<p class="lead">모임과 응모, 매일의 소식까지. 지금 참여할 수 있는 길을 모았습니다.</p></div>'
-  +'<div class="guide">'+GUIDE.map(function(g){
-    var link;
-    if(g.act==='prompt'){link='<a class="glink" href="prompt:산청네트워크 홈페이지 시안에서 수정하고 싶은 부분이 있어요.">'+g.link+' →</a>';}
-    else if(g.act.indexOf('post:')===0){link='<button class="glink" data-post="'+g.act.slice(5)+'">'+g.link+' →</button>';}
-    else{link='<button class="glink" data-go="org" data-org="'+g.act.slice(4)+'">'+g.link+' →</button>';}
-    return '<div class="gitem"><span class="gno">'+g.no+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p>'+link+'</div>';
-   }).join('')+'</div>'
-  +'</section>';
-
  /* related */
  h+='<section class="sec" id="sec-rel">'
   +'<div class="sec-head"><span class="label">Related</span><h2>함께하는 <em>12개</em> 단체</h2>'
@@ -2196,6 +2170,19 @@ function renderHome(){
      +'<span class="rel-n"><b>'+esc(o.name)+'</b><small>'+esc(o.role)+'</small></span></button>';
    }).join('')+'</div>'
   +'</section>';
+ /* portfolio */
+ h+='<section class="sec" id="sec-portfolio">'
+  +'<div class="sec-head row"><div><span class="label">What We Do · 활동기록</span>'
+  +'<h2>사람과 마을을 <em>따뜻하게</em> 연결합니다</h2>'
+  +'<p class="lead">종이 위 계획에 머무는 활동이 아니라, 장터와 배움터와 마을의 자리에서 주민과 만납니다. 사진 한 장, 포스터 한 장에 담긴 산청 곳곳의 활동을 기록으로 모았습니다.</p></div>'
+  +'<button class="more" data-go="org" data-org="mokhwa">목화장터 소식 →</button></div>'
+  +'<div class="strip">'+PORT.map(function(p){
+    return '<button class="pcard" data-photo="'+p.img+'" data-cap="'+esc(p.t)+' — '+esc(p.d)+'">'
+     +'<span class="cv"><img src="'+p.img+'" alt="'+esc(p.alt)+'"></span>'
+     +'<span class="pt">'+esc(p.t)+'</span><span class="pd">'+esc(p.d)+'</span></button>';
+   }).join('')+'</div>'
+  +'</section>';
+
  return h;
 }
 
