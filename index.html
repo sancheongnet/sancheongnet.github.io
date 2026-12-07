@@ -2945,7 +2945,8 @@ function jump(id){
 
 /* ─────────── modal ─────────── */
 var modal=$('#modal'), mbody=$('#mbody'), lastFocus=null, currentPostId=null;
-function openModal(html){
+function openModal(html, keepBack){
+ if(!keepBack)photoBack=null;
  lastFocus=document.activeElement;
  rescueModalPills();
  mbody.innerHTML=html;
@@ -2955,7 +2956,17 @@ function openModal(html){
  document.body.classList.add('lock');
  var btn=modal.querySelector('[data-close]'); if(btn)btn.focus({preventScroll:true});
 }
+var photoBack=null;
 function closeModal(){
+ if(photoBack){
+  var b=photoBack; photoBack=null;
+  rescueModalPills();
+  mbody.innerHTML=b.html;
+  currentPostId=b.postId;
+  mbody.parentNode.scrollTop=b.scroll||0;
+  fillPills(mbody);
+  return;
+ }
  currentPostId=null;
  try{if(location.hash&&location.hash.indexOf('#post-')===0)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
  if(typeof saveViewState==='function')saveViewState();
@@ -3173,7 +3184,7 @@ function openResource(idx){
   h+='<div class="prose" style="margin-top:14px">'+r.full.map(function(line){return '<p>'+esc(line)+'</p>';}).join('')+'</div>';
  }
  if(r.imgs&&r.imgs.length){
-  h+='<div class="m-sec"><h4>만화·안내 그림 '+r.imgs.length+'장 — 누르면 크게 보기</h4><div class="m-gal">'
+  h+='<div class="m-sec"><h4>만화·안내 그림 '+r.imgs.length+'장 — 위아래로 스크롤 · 누르면 크게 보기</h4><div class="m-gal" style="grid-template-columns:1fr;gap:12px">'
    +r.imgs.map(function(fn,k){
      var src=resImgSrc(fn);
      var cap=r.t+' ('+(k+1)+'/'+r.imgs.length+')';
@@ -3202,12 +3213,40 @@ function openReview(id){
   +'</div>';
  openModal(h);
 }
-function openPhoto(src,cap){
+function openPhoto(src,cap,el){
  markTarget('활동기록 사진',cap||'');
- openModal('<div class="m-body"><div class="m-tools"><button type="button" data-copytext="'+esc(cap||'')+'">⧉ 글자 복사</button><span data-pill="photo"></span></div>'
-  +'<p class="m-kicker">사진</p><div class="m-img" style="margin-top:10px"><img src="'+esc(src)+'" alt="'+esc(cap)+'"></div>'
-  +'<p class="prose" style="font-size:12.5px;color:var(--ink-3)">'+esc(cap)+' · 지리산 목화장터</p></div>');
+ var items=[];
+ if(el&&!modal.hidden){
+  var gal=el.closest('.m-gal')||el.closest('.m-body');
+  if(gal){
+   gal.querySelectorAll('[data-photo]').forEach(function(n){
+    items.push({src:n.getAttribute('data-photo'),cap:n.getAttribute('data-cap')||''});
+   });
+  }
+ }
+ if(!items.length)items=[{src:src,cap:cap||''}];
+ if(!modal.hidden&&!photoBack){
+  photoBack={html:mbody.innerHTML,scroll:mbody.parentNode.scrollTop,postId:currentPostId};
+ }
+ var startIdx=0;
+ for(var i=0;i<items.length;i++){if(items[i].src===src){startIdx=i;break;}}
+ var backBtn=photoBack?'<button type="button" data-close="1">← 보던 글로 돌아가기</button>':'';
+ var body='<div class="m-body"><div class="m-tools">'+backBtn+'<button type="button" data-copytext="'+esc(cap||'')+'">⧉ 글자 복사</button><span data-pill="photo"></span></div>'
+  +'<p class="m-kicker">사진 크게 보기 ('+(items.length>1?'전체 '+items.length+'장 · 위아래로 스크롤':'1장')+')</p>'
+  +items.map(function(it,idx){
+    return '<div id="ph-'+idx+'" class="m-img" style="margin-top:12px"><img src="'+esc(it.src)+'" alt="'+esc(it.cap)+'" style="width:100%;height:auto;max-height:none"></div>'
+     +(it.cap?'<p class="prose" style="font-size:12.5px;color:var(--ink-3);margin:4px 0 10px">'+esc(it.cap)+'</p>':'');
+   }).join('')
+  +(photoBack?'<div class="m-links" style="margin-top:14px"><button type="button" data-close="1">← 보던 글로 돌아가기</button></div>':'')
+  +'</div>';
+ openModal(body,true);
  fillPills(mbody);
+ if(startIdx>0){
+  requestAnimationFrame(function(){
+   var target=$('#ph-'+startIdx);
+   if(target)target.scrollIntoView({block:'start'});
+  });
+ }
 }
 
 /* ─────────── drawer ─────────── */
@@ -3268,7 +3307,7 @@ document.addEventListener('click',function(e){
  var rs=t.closest('[data-res]');if(rs){openResource(+rs.getAttribute('data-res'));return;}
  var rv=t.closest('[data-review]');if(rv){openReview(rv.getAttribute('data-review'));return;}
  var ph=t.closest('[data-photo]');
- if(ph){openPhoto(ph.getAttribute('data-photo'),ph.getAttribute('data-cap'));return;}
+ if(ph){openPhoto(ph.getAttribute('data-photo'),ph.getAttribute('data-cap'),ph);return;}
  var ud=t.closest('[data-updel]');
  if(ud){var uk=ud.getAttribute('data-updel');try{localStorage.removeItem(uk);}catch(e){}refreshUpList();return;}
  var c=t.closest('[data-close]');
