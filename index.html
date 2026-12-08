@@ -1674,6 +1674,7 @@ var FULL={
  });
  window.FULL=FULL;
  POSTS.forEach(function(p){
+  if(p.id==='mc3')p.imgFit='contain';
   if(p.id==='o34'){
    p.imgs=[
     {src:'images/gangbyeon-poster.jpg',alt:'영화 《이성과 감성》 포스터 — 11월 22일(일) 저녁 7시, 산청작은영화관'},
@@ -2259,6 +2260,7 @@ var PORT=[
 var REVIEWS=[
  {id:'r10',
   t:"아플 때 두렵지 않은 마을 — 살림의료사협 13년 강연 후기",
+  imgFit:'contain',
   meta:"2026. 10. 31.(토) · 산청의료사협 모두의집(10. 30. 강연) · 성경모 정리",
   img:'images/lecture-salim.jpg',
   body:"서울 은평 살림의료복지사회적협동조합 유여원 전무이사가 산청의료사협 조합원을 만나 13년 경영 이야기를 나눴습니다. 조합원 출자로 빚 없이 연 개원, 다학제 팀 주치의, 케어 B&B·살구·서로돌봄 카페·건강이웃까지 — 강연 전문을 주제별로 담았습니다.",
@@ -3289,7 +3291,7 @@ function openReview(id){
  var h='<div class="m-body"><div class="m-tools"><button type="button" data-copytext="'+esc(r.t+'\n'+(r.full||[r.body]).join('\n\n'))+'">⧉ 글자 복사</button></div>'
   +'<p class="m-kicker">강연 후기</p><h2 class="m-title" id="mtitle">'+esc(r.t)+'</h2>'
   +(r.meta?'<p class="m-meta"><span>'+esc(r.meta)+'</span></p>':'')
-  +(r.img?'<div class="m-img" style="margin-top:12px"><img src="'+esc(r.img)+'" alt="'+esc(r.t)+'"></div>':'')
+  +(r.img?'<div class="m-img'+(r.imgFit==='contain'?' contain':'')+'" style="margin-top:12px"><img src="'+esc(r.img)+'" alt="'+esc(r.t)+'"></div>':'')
   +'<div class="prose" style="margin-top:14px">'+(r.full||[r.body]).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'
   +(r.url?'<div class="m-links"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">↗ 밴드 원글 보기</a></div>':'')
   +'</div>';
