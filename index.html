@@ -207,10 +207,12 @@ a{color:var(--green);text-decoration:none}
 
 /* 웹자보(웹 포스터·지면 기사) 카드 — 강연 후기 · 단체소식 */
 .wposters{display:grid;grid-template-columns:1fr;gap:2px;padding:2px 0 8px}
-@media (min-width:760px){ .wposters{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px} }
-.wcell{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--line);padding:26px 0 30px}
-.wcell:first-child{border-top:0;padding-top:6px}
-@media (min-width:760px){ .wcell:nth-child(2){border-top:0;padding-top:6px} }
+@media (min-width:760px){ .wposters{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px} }
+.wposters.flow{display:block}
+@media (min-width:760px){ .wposters.flow{columns:2;column-gap:44px;column-rule:1px solid var(--line)} }
+.wcell{display:block;min-width:0;border-top:1px solid var(--line);padding:24px 0 26px;break-inside:avoid;-webkit-column-break-inside:avoid}
+.wposters>.wcell:first-child{border-top:0;padding-top:4px}
+@media (min-width:760px){ .wposters:not(.flow)>.wcell:nth-child(2){border-top:0;padding-top:4px} }
 .wcard{display:flex;flex-direction:column;width:100%;min-width:0;text-align:left}
 .wcard .wim{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);margin-bottom:20px}
 .wcard .wim.keep{aspect-ratio:4/3}
@@ -523,6 +525,7 @@ footer{margin-top:100px;background:var(--green);color:rgba(255,255,255,.66);padd
 
 /* ══════════ 월간 웹신문 (2026년 11월호) ══════════ */
 .paper{background:#E9E6DB;padding:12px 8px 30px;color:#1B1B17}
+.paper-web{max-width:none}
 @media (min-width:640px){.paper{padding:22px 16px 40px}}
 .pp{position:relative;max-width:1080px;margin:0 auto;background:#FBFAF5;border:1px solid #D9D4C5;box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 44px rgba(60,55,40,.12)}
 .pp a{color:#1E4D35}
@@ -2557,7 +2560,7 @@ function renderHome(){
  if(!REVIEWS.length){
   h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기를 올리시면 이곳에 차례로 쌓입니다.</div>';
  }else{
-  h+='<div class="wposters">'+REVIEWS.map(reviewPoster).join('')+'</div>';
+  h+='<div class="wposters flow">'+REVIEWS.map(reviewPoster).join('')+'</div>';
  }
  h+='</section>';
  return h;
@@ -2737,7 +2740,7 @@ function renderReviews(){
  if(!REVIEWS.length){
   h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기가 등록되면 이곳에 차례로 쌓입니다.</div>';
  }else{
-  h+='<div class="wposters">'+REVIEWS.map(reviewPoster).join('')+'</div>';
+  h+='<div class="wposters flow">'+REVIEWS.map(reviewPoster).join('')+'</div>';
  }
  h+='</div>';
  return h;
@@ -2768,7 +2771,7 @@ function renderPaper(n){
  var tpl=document.getElementById('pg'+pg);
  var body=tpl?tpl.innerHTML:'<section class="art w2"><p class="honor">지면을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p></section>';
  var cur=P.pages[pg-1], prev=pg>1?P.pages[pg-2]:null, next=pg<total?P.pages[pg]:null;
- var h='<div class="paper"><div class="ptools"><button data-go="news">← 월간 소식지</button><span>'+esc(P.ym)+' · '+pg+'/'+total+'면</span></div>';
+ var h='<div class="paper paper-web"><div class="ptools"><button data-go="news">← 월간 소식지</button><span>'+esc(P.ym)+' · '+pg+'/'+total+'면</span></div>';
  markTarget('웹신문',pg+'면 '+cur.nm);
  h+='<div class="ptools m-tools" style="justify-content:flex-start;gap:7px;margin:-4px auto 12px"><span data-pill="page"></span><button type="button" data-copypage="'+pg+'">⧉ 선택 글자 복사</button></div>';
  h+='<div class="pp">';
