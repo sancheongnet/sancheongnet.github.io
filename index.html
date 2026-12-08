@@ -205,6 +205,27 @@ a{color:var(--green);text-decoration:none}
 .pcard .pd{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.06em;color:var(--ink-3)}
 @media (min-width:760px){ .strip{grid-template-columns:repeat(2,1fr);gap:18px} }
 
+/* 웹자보(웹 포스터·지면 기사) 카드 — 강연 후기 · 단체소식 */
+.wposters{display:grid;grid-template-columns:1fr;gap:2px;padding:2px 0 8px}
+@media (min-width:760px){ .wposters{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px} }
+.wcell{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--line);padding:26px 0 30px}
+.wcell:first-child{border-top:0;padding-top:6px}
+@media (min-width:760px){ .wcell:nth-child(2){border-top:0;padding-top:6px} }
+.wcard{display:flex;flex-direction:column;width:100%;min-width:0;text-align:left}
+.wcard .wim{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);margin-bottom:20px}
+.wcard .wim.keep{aspect-ratio:4/3}
+.wcard .wim img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:saturate(.94);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wcard .wim.keep img{object-fit:contain}
+.wcard:hover .wim img{transform:scale(1.03)}
+.wcard .wk{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:.05em;line-height:1.7;color:var(--green)}
+.wcard .wmk{display:inline-grid;place-items:center;width:21px;height:21px;flex:none;font-family:'Hahmlet',serif;font-size:11px;font-weight:600;color:#1E4D35;background:var(--green-soft);letter-spacing:0}
+.wcard .wt{display:block;margin-top:10px;font-family:'Hahmlet',serif;font-weight:500;font-size:clamp(1.2rem,3.3vw,1.55rem);line-height:1.42;letter-spacing:-.03em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.wcard .wd{display:block;margin-top:12px;font-size:14px;line-height:1.88;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.wcard .wgo{display:block;margin-top:14px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--green)}
+.wcard:hover .wgo{text-decoration:underline;text-underline-offset:4px}
+.wcell .brow-link{padding:12px 0 0;justify-content:flex-start}
+.wcell .edit-acts{padding:8px 0 0}
+
 /* boards */
 .boards{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
 .bcol{padding:26px 0 10px;border-bottom:1px solid var(--line);min-width:0}
@@ -589,6 +610,27 @@ footer{margin-top:100px;background:var(--green);color:rgba(255,255,255,.66);padd
 .evi .ed i{display:block;font-style:normal;font-family:'Pretendard',sans-serif;font-size:10px;font-weight:400;color:#8A8678;margin-top:3px;letter-spacing:.04em}
 .evi b{font-family:'Hahmlet',serif;font-size:13.5px;display:block;line-height:1.45;margin-bottom:3px;color:#15150F}
 .evi p{font-size:12px;line-height:1.7;color:#4A4840;margin:0}
+/* 6면 — 강연 후기 지면 */
+.rpsec{grid-column:1/-1;border-top:3px double #1B1B17;padding-top:16px;margin-top:8px}
+.rp-leads{display:grid;grid-template-columns:1fr;gap:22px;margin:20px 0 0}
+@media (min-width:700px){.rp-leads{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}}
+.rp-lead{display:flex;flex-direction:column;text-align:left;min-width:0;padding-top:14px;border-top:1px solid #DAD5C7}
+.rp-lead .rpi{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#F4F1E7;border:1px solid #D9D4C5;margin-bottom:11px}
+.rp-lead .rpi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:saturate(.94) contrast(1.02)}
+.rp-lead .rpi.keep img{object-fit:contain}
+.rp-lead .rpk{display:block;font-size:9.5px;font-weight:700;letter-spacing:.04em;line-height:1.7;color:#1E4D35;word-break:keep-all}
+.rp-lead .rph{display:block;margin-top:7px;font-family:'Hahmlet',serif;font-weight:600;font-size:1.03rem;line-height:1.42;letter-spacing:-.02em;color:#15150F;word-break:keep-all;overflow-wrap:anywhere}
+.rp-lead .rpd{display:block;margin-top:8px;font-size:11.8px;line-height:1.78;color:#4A4840;word-break:keep-all;overflow-wrap:anywhere}
+.rp-lead .rpm{display:block;margin-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#1E4D35}
+.rp-lead:hover .rph{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C9C4B6}
+.rp-list{margin:20px 0 0;border-top:2px solid #1B1B17;display:grid;grid-template-columns:1fr}
+@media (min-width:700px){.rp-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+.rp-list .rp-k{grid-column:1/-1;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#6E6B60;padding:9px 0 4px}
+.rp-li{display:flex;gap:12px;align-items:baseline;width:100%;padding:9px 0;border-bottom:1px dotted #C9C4B6;text-align:left}
+.rp-li .d{flex:none;font-size:10.5px;color:#6E6B60;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.rp-li .t{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.55;color:#15150F;word-break:keep-all;overflow-wrap:anywhere}
+.rp-li .g{flex:none;color:#8A8678;font-size:11px}
+.rp-li:hover .t{color:#1E4D35;text-decoration:underline;text-underline-offset:3px}
 .pubdl{margin:0;display:grid;gap:6px}
 .pubdl div{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:11.5px;line-height:1.6}
 .pubdl dt{color:#6E6B60}
@@ -1087,6 +1129,45 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
     <li><b>20:30~21:30 3부 공연 및 마무리</b> ‘여유와설빈’ 마무리 공연 및 참여자 소회 나눔</li>
   </ul>
   <p>산청의료사협·산청군지속가능발전협의회·목화장터청년기획단·함께평화·그늘과언덕·산청에청년있다·명왕성·산책녀·쓸모·무지개숲마을배움터·달맞이·지도책·소북&amp;밀당책방·농민회 등 산청 지역 활동가 및 청소년 약 58명이 함께한다.</p>
+</section>
+
+<section class="art rpsec">
+  <p class="kick">10월·11월 강연 기록</p>
+  <h2 class="hl">열 자리에서 배운 것들</h2>
+  <p class="deck">10월 아카데미와 현장 강의, 11월 도서관 강연까지 — 산청에서 이어진 아홉 번의 만남.</p>
+  <div class="rp-leads">
+    <button class="rp-lead" type="button" data-review="r10">
+      <span class="rpi keep"><img src="images/lecture-salim.jpg" alt="아플 때 두렵지 않은 마을 — 살림의료사협 13년 강연 후기"></span>
+      <span class="rpk">2026. 10. 31.(토) · 산청의료사협 모두의집(10. 30. 강연) · 성경모 정리</span>
+      <span class="rph">아플 때 두렵지 않은 마을 — 살림의료사협 13년 강연 후기</span>
+      <span class="rpd">서울 은평 살림의료복지사회적협동조합 유여원 전무이사가 산청의료사협 조합원을 만나 13년 경영 이야기를 나눴습니다. 조합원 출자로 빚 없이 연 개원, 다학제 팀 주치의, 케어 B&amp;B·살구·서로돌봄 카페·건강이웃까지 — 강연 전문을 주제별로 담았습니다.</span>
+      <span class="rpm">자세히 보기 →</span>
+    </button>
+    <button class="rp-lead" type="button" data-review="r1">
+      <span class="rpi"><img src="images/lecture-kimseungsu.jpg" alt="도서관은 우리의 삶을 어떻게 바꾸는가? — 김승수 원장 강연 후기"></span>
+      <span class="rpk">2026. 11. 14.(토) · 산청지리산도서관 · 성경모 정리</span>
+      <span class="rph">도서관은 우리의 삶을 어떻게 바꾸는가? — 김승수 원장 강연 후기</span>
+      <span class="rpd">전주시 도서관 혁신 8대 사례(연화정·아중호수·첫마중길·우주로1216 등), AI 시대 독서의 힘, 비하인드와 산청군 시사점까지 밴드 글 전문을 담았습니다.</span>
+      <span class="rpm">자세히 보기 →</span>
+    </button>
+    <button class="rp-lead" type="button" data-review="r6">
+      <span class="rpi"><img src="images/lecture-dobup.jpg" alt="생명·평화의 삶과 중도 사상 — 실상사 도법스님 강연 후기"></span>
+      <span class="rpk">2026. 10. 13.(화) · 모두의 집 · 성경모 정리</span>
+      <span class="rph">생명·평화의 삶과 중도 사상 — 실상사 도법스님 강연 후기</span>
+      <span class="rpd">지리산 생명평화운동의 출범과 현대 문명의 세 가지 원인 진단, ‘생명평화문양’의 연기(緣起) 철학, 불교의 중도와 ‘화쟁’·질의응답 6문답을 담았습니다.</span>
+      <span class="rpm">자세히 보기 →</span>
+    </button>
+  </div>
+  <div class="rp-list">
+    <p class="rp-k">함께 읽은 나머지 여섯 자리</p>
+    <button class="rp-li" type="button" data-review="r2"><span class="d">10. 22.(목)</span><span class="t">공간을 잇다: 사람이 만드는 공동체의 지속가능성 — 김한범 활동가</span><span class="g">→</span></button>
+    <button class="rp-li" type="button" data-review="r3"><span class="d">10. 22.(목)</span><span class="t">관계를 잇다: 목화장터와 의료사협 이야기 — 정우정 활동가</span><span class="g">→</span></button>
+    <button class="rp-li" type="button" data-review="r4"><span class="d">10. 17.(토)</span><span class="t">전통 천연염색 현장 강의 및 체험 — 남사예담촌 풀꽃누리 박영진 장인</span><span class="g">→</span></button>
+    <button class="rp-li" type="button" data-review="r5"><span class="d">10. 14.(수)</span><span class="t">지속가능한 느슨한 공동체 만들기: 취향을 넘어 생존의 돌봄망으로 — 성경모 대표</span><span class="g">→</span></button>
+    <button class="rp-li" type="button" data-review="r7"><span class="d">10. 10.(토)</span><span class="t">산청토와 도예 이야기, 산음요 체험 후기 — 권동일 도예가</span><span class="g">→</span></button>
+    <button class="rp-li" type="button" data-review="r8"><span class="d">10. 7.(수)</span><span class="t">AI 시대, 산청군의 미래 모습과 목화장터의 길 — 박상혁 교수(1강)</span><span class="g">→</span></button>
+  </div>
+  <p class="note" style="margin-top:12px">제목을 누르면 그 강연 후기 전문이 열립니다. 아홉 편 모두 홈페이지 ‘강연 후기’에서도 보실 수 있습니다.</p>
 </section>
 
 <section class="art">
@@ -2368,6 +2449,30 @@ function brow(p){
   +'<span><span class="bt">'+b+esc(p.title)+'</span><span class="bs">'+esc(p.lead||'')+'</span></span>'
   +'<span class="bg">→</span></button>';
 }
+/* 웹자보 형식 카드 — 사진 · 키커 · 큰 제목 · 리드 · ‘자세히 보기’ */
+function reviewPoster(r){
+ return '<div class="wcell"><button class="wcard" type="button" data-review="'+esc(r.id)+'">'
+  +(r.img?'<span class="wim'+(r.imgFit==='contain'?' keep':'')+'"><img src="'+esc(r.img)+'" alt="'+esc(r.t)+'" loading="lazy"></span>':'')
+  +(r.meta?'<span class="wk">'+esc(r.meta)+'</span>':'')
+  +'<span class="wt">'+esc(r.t)+'</span>'
+  +(r.body?'<span class="wd">'+esc(r.body)+'</span>':'')
+  +'<span class="wgo">자세히 보기 →</span></button></div>';
+}
+function orgPoster(p){
+ var o=org(p.org)||{name:'',mark:'',tone:''}, d=dparts(p.date);
+ var ph=p.imgs&&p.imgs.length?p.imgs[0]:null;
+ var row='<div class="wcell"><button class="wcard" type="button" data-post="'+p.id+'">'
+  +(ph?'<span class="wim"><img src="'+esc(ph.src)+'" alt="'+esc(ph.alt||p.title)+'" loading="lazy"></span>':'')
+  +'<span class="wk">'+(o.mark?'<span class="wmk" style="background:'+esc(o.tone||'')+'">'+esc(o.mark)+'</span>':'')+esc(o.name)
+  +' · '+d.m+'월 '+d.d+'일 '+wd(p.date)+'요일</span>'
+  +'<span class="wt">'+esc(p.title)+'</span>'
+  +(p.lead?'<span class="wd">'+esc(p.lead)+'</span>':'')
+  +'<span class="wgo">자세히 →</span></button>';
+ if(p.link&&p.link.url){
+  row+='<div class="brow-link"><a href="'+esc(p.link.url)+'" target="_blank" rel="noopener">'+esc(p.link.label||'원글 보기')+' ↗</a></div>';
+ }
+ return row+rowActs(p)+'</div>';
+}
 function renderHome(){
  var notices=POSTS.filter(function(p){return p.kind==='notice';}).sort(byDate).slice(0,4);
  var county=POSTS.filter(function(p){return p.kind==='county';}).sort(function(a,b){if(a.date!==b.date)return byDate(a,b);return (b.src==='band'?1:0)-(a.src==='band'?1:0);}).slice(0,4);
@@ -2452,13 +2557,7 @@ function renderHome(){
  if(!REVIEWS.length){
   h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기를 올리시면 이곳에 차례로 쌓입니다.</div>';
  }else{
-  h+='<div class="strip">'+REVIEWS.map(function(r){
-    return '<button class="pcard" type="button" data-review="'+esc(r.id)+'">'
-     +(r.img?'<span class="cv"><img src="'+r.img+'" alt="'+esc(r.t)+'"></span>':'')
-     +'<span class="pt">'+esc(r.t)+'</span>'
-     +(r.meta?'<span class="pd">'+esc(r.meta)+'</span>':'')
-     +'<span class="prose" style="display:block;margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</span></button>';
-   }).join('')+'</div>';
+  h+='<div class="wposters">'+REVIEWS.map(reviewPoster).join('')+'</div>';
  }
  h+='</section>';
  return h;
@@ -2552,17 +2651,7 @@ function renderOrg(){
  h+='<p class="count">'+(cur?esc(cur.name)+' · ':'')+list.length+'건</p>';
  if(!list.length){h+='<div class="empty"><b>아직 올라온 소식이 없습니다</b>다른 단체를 골라 보세요.</div>';}
  else{
-  h+='<div class="list">'+list.map(function(p){
-    var o=org(p.org), d=dparts(p.date);
-    var row='<button class="brow" style="padding-left:18px;padding-right:18px;grid-template-columns:36px 1fr 14px" data-post="'+p.id+'">'
-     +'<span class="rel-mark">'+o.mark+'</span>'
-     +'<span><span class="bt">'+esc(p.title)+'</span><span class="bs">'+esc(o.name)+' · '+d.m+'월 '+d.d+'일 '+wd(p.date)+'요일</span></span>'
-     +'<span class="bg">→</span></button>';
-    if(p.link&&p.link.url){
-     row+='<div class="brow-link"><a href="'+esc(p.link.url)+'" target="_blank" rel="noopener">'+esc(p.link.label||'원글 보기')+' ↗</a></div>';
-    }
-    return '<div class="brow-wrap">'+row+rowActs(p)+'</div>';
-   }).join('')+'</div>';
+  h+='<div class="wposters">'+list.map(orgPoster).join('')+'</div>';
  }
  h+='</div>';
  return h;
@@ -2648,13 +2737,7 @@ function renderReviews(){
  if(!REVIEWS.length){
   h+='<div class="empty"><b>아직 등록된 강연 후기가 없습니다</b>후기가 등록되면 이곳에 차례로 쌓입니다.</div>';
  }else{
-  h+='<div class="strip">'+REVIEWS.map(function(r){
-    return '<button class="pcard" type="button" data-review="'+esc(r.id)+'">'
-     +(r.img?'<span class="cv"><img src="'+r.img+'" alt="'+esc(r.t)+'"></span>':'')
-     +'<span class="pt">'+esc(r.t)+'</span>'
-     +(r.meta?'<span class="pd">'+esc(r.meta)+'</span>':'')
-     +'<span class="prose" style="display:block;margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)">'+esc(r.body)+'</span></button>';
-   }).join('')+'</div>';
+  h+='<div class="wposters">'+REVIEWS.map(reviewPoster).join('')+'</div>';
  }
  h+='</div>';
  return h;
