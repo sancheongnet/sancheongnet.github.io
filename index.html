@@ -2463,9 +2463,8 @@ function reviewPoster(r){
 }
 function orgPoster(p){
  var o=org(p.org)||{name:'',mark:'',tone:''}, d=dparts(p.date);
- var ph=p.imgs&&p.imgs.length?p.imgs[0]:null;
+ /* 목록 카드에는 사진을 넣지 않는다 — 글 상세(openPost)에서만 사진을 보여 준다. */
  var row='<div class="wcell"><button class="wcard" type="button" data-post="'+p.id+'">'
-  +(ph?'<span class="wim"><img src="'+esc(ph.src)+'" alt="'+esc(ph.alt||p.title)+'" loading="lazy"></span>':'')
   +'<span class="wk">'+(o.mark?'<span class="wmk" style="background:'+esc(o.tone||'')+'">'+esc(o.mark)+'</span>':'')+esc(o.name)
   +' · '+d.m+'월 '+d.d+'일 '+wd(p.date)+'요일</span>'
   +'<span class="wt">'+esc(p.title)+'</span>'
