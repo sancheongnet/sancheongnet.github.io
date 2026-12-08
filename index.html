@@ -3072,7 +3072,8 @@ function openPost(id){
   h+='<div class="items"><h4>담은 내용 '+p.items.length+'건 — 눌러서 자세히 보기</h4><dl>'+p.items.map(function(it,i){return '<div><button type="button" class="itembtn" data-itemopen="'+p.id+':'+i+'"><dt>'+esc(it[0])+'<span class="itgo">자세히 →</span></dt><dd>'+esc(it[1])+'</dd></button></div>';}).join('')+'</dl></div>';
  }
  h+='</div>';
- var lks=(p.links&&p.links.length)?p.links:(p.link?[p.link]:[]);
+ var lks=(p.links&&p.links.length)?p.links.slice():(p.link?[p.link]:[]);
+ if(p.links&&p.links.length&&p.link&&p.link.url&&!lks.some(function(l){return l&&l.url===p.link.url;}))lks.unshift(p.link);
  if(lks.length)h+='<div class="m-links">'+lks.map(function(lk){return '<a href="'+esc(lk.url)+'" target="_blank" rel="noopener">'+esc(lk.label)+' ↗</a>';}).join('')+'</div>';
  if(p.attach&&p.attach.length){
   h+='<div class="attach-list"><h4>첨부파일 · 누르면 '+(p.attach.some(function(f){return f.b64||f.key||f.url;})?'바로 내려받기':'안내 보기')+'</h4>';
