@@ -732,7 +732,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
     </button>
   </div>
   <nav class="dw-nav" id="dwnav" aria-label="전체 메뉴"></nav>
-  <div class="dw-foot">산청 12개 시민단체의 소식을 한곳에서.<br>문의 사무국 성경모 010-2252-2502</div>
+  <div class="dw-foot">산청 지역 단체의 소식을 한곳에서.<br>문의 사무국 성경모 010-2252-2502</div>
 </div>
 
 <div id="editBank" hidden>
@@ -741,7 +741,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
   <a class="edit-pill" data-edit="portfolio" href="prompt:지속가능발전 산청네트워크 홈페이지 '활동기록' 칸을 고쳐 주세요: ">✏️ 고치기</a>
   <a class="edit-pill" data-edit="board" href="prompt:지속가능발전 산청네트워크 홈페이지 '알림과 소식' 칸을 고쳐 주세요: ">✏️ 고치기</a>
   <a class="edit-pill" data-edit="guide" href="prompt:지속가능발전 산청네트워크 홈페이지 '이용 안내' 칸을 고쳐 주세요: ">✏️ 고치기</a>
-  <a class="edit-pill" data-edit="rel" href="prompt:지속가능발전 산청네트워크 홈페이지 '함께하는 12개 단체' 칸을 고쳐 주세요: ">✏️ 고치기</a>
+  <a class="edit-pill" data-edit="rel" href="prompt:지속가능발전 산청네트워크 홈페이지 '함께하는 지역 단체' 칸을 고쳐 주세요: ">✏️ 고치기</a>
   <a class="edit-pill" data-edit="notice" href="prompt:지속가능발전 산청네트워크 홈페이지 '공지사항' 화면을 고쳐 주세요: ">✏️ 공지사항 고치기</a>
   <a class="edit-pill" data-edit="minutes" href="prompt:지속가능발전 산청네트워크 홈페이지 '회의록' 화면을 고쳐 주세요: ">✏️ 회의록 고치기</a>
   <a class="edit-pill" data-edit="org" href="prompt:지속가능발전 산청네트워크 홈페이지 '단체소식' 화면을 고쳐 주세요: ">✏️ 단체소식 고치기</a>
@@ -2369,8 +2369,8 @@ var NEWS=[{
  pubtxt:'2026. 12. 4.',
  cover:'images/roundtable-100.jpg',
  title:'군민의 아이디어가 정책이 된다',
- sub:'100인 원탁회의 · 12개 참여단체 · 산청군 11월 뉴스',
- lead:'지속협·지속넷의 11월 활동과 12개 참여단체 소식, 산청군 11월 뉴스와 생활정보를 신문 지면처럼 6면에 담았습니다.',
+ sub:'100인 원탁회의 · 지역 단체 · 산청군 11월 뉴스',
+ lead:'지속협·지속넷의 11월 활동과 지역 단체 소식, 산청군 11월 뉴스와 생활정보를 신문 지면처럼 6면에 담았습니다.',
  pages:[
   {no:1,nm:'종합'},
   {no:2,nm:'지속협·지속넷'},
@@ -2423,7 +2423,7 @@ var NAV=[
  {id:'reviews',label:'강연 후기',en:'Review'}
 ];
 var TABS=[
- {no:'01',t:'함께 만드는 연대',d:'12개 단체가 서로의 활동을 알고, 함께 여는 자리를 만듭니다.',to:'rel'},
+ {no:'01',t:'함께 만드는 연대',d:'지역 단체들이 서로의 활동을 알고, 함께 여는 자리를 만듭니다.',to:'rel'},
  {no:'02',t:'살아 숨 쉬는 주민 정보',d:'공지와 회의록, 산청군 소식을 한곳에 모아 새로 올립니다.',to:'board'},
  {no:'03',t:'지속 가능한 산청 공동체',d:'장터와 배움, 돌봄의 기록을 남겨 다음 사람에게 이어 줍니다.',to:'portfolio'}
 ];
@@ -2584,7 +2584,7 @@ function renderHome(){
   +'<div class="hero-in">'
   +'<p class="hero-kicker">Sustainable Development · Connecting · Community</p>'
   +'<h1><span>함께 만드는</span><span>지속가능한 <em>산청</em></span></h1>'
-  +'<p class="hero-sub">산청의 12개 시민단체가 모여, 마을의 오늘과 내일을 함께 이야기합니다.</p>'
+  +'<p class="hero-sub">산청의 지역 단체들이 모여, 마을의 오늘과 내일을 함께 이야기합니다.</p>'
   +'<div class="hero-cta">'
   +'<button class="btn" data-go="org">단체 소식 보기</button>'
   +'<button class="btn line" data-post="nt1">100인 원탁회의 →</button>'
@@ -2627,7 +2627,7 @@ function renderHome(){
 
  /* related */
  h+='<section class="sec" id="sec-rel">'
-  +'<div class="sec-head"><span class="label">Related</span><h2>함께하는 <em>12개</em> 단체</h2>'
+  +'<div class="sec-head"><span class="label">Related</span><h2>함께하는 <em>지역</em> 단체</h2>'
   +'<p class="lead">단체를 누르면 그 단체의 소식만 모아 봅니다.</p></div>'
   +'<div class="rel">'+ORGS.filter(function(o){return o.id!=='farmers';}).map(function(o){
     return '<button class="rel-item" data-go="org" data-org="'+o.id+'"><span class="rel-mark">'+o.mark+'</span>'
@@ -2736,7 +2736,7 @@ function orgChannelRow(v,dk){
 }
 function renderOrg(){
  var list=POSTS.filter(function(p){return p.kind==='org'&&(!state.org||p.org===state.org);}).sort(byDate);
- var h=phead('단체소식','12개 단체의 소식','단체 버튼을 눌러 그 단체의 소식만 모아 볼 수 있습니다. 단체를 고르면 그 단체의 밴드·홈페이지가 목록 맨 위에 고정으로 표시됩니다. 각 글의 출처를 함께 적었습니다. 글은 지리산 목화장터 밴드와 함께 지속가능발전 산청네트워크·경남산청의료복지사회적협동조합·함께평화 등 가입한 밴드에서 확인한 것만 실었습니다.');
+ var h=phead('단체소식','지역 단체의 소식','단체 버튼을 눌러 그 단체의 소식만 모아 볼 수 있습니다. 단체를 고르면 그 단체의 밴드·홈페이지가 목록 맨 위에 고정으로 표시됩니다. 각 글의 출처를 함께 적었습니다. 글은 지리산 목화장터 밴드와 함께 지속가능발전 산청네트워크·경남산청의료복지사회적협동조합·함께평화 등 가입한 밴드에서 확인한 것만 실었습니다.');
  h+='<div class="filters"><button class="chip" data-org="all" aria-pressed="'+(state.org===null)+'">전체<span class="n">'+POSTS.filter(function(p){return p.kind==='org';}).length+'</span></button>'
   +ORGS.map(function(o){var n=POSTS.filter(function(p){return p.org===o.id;}).length;
     return '<button class="chip" data-org="'+o.id+'" aria-pressed="'+(state.org===o.id)+'">'+esc(o.short)+'<span class="n">'+n+'</span></button>';
@@ -2745,7 +2745,7 @@ function renderOrg(){
  if(cur){markTarget('단체',cur.name);h+=orgChannel(cur);}
  else{
   var withCh=ORGS.filter(function(o){return (o.band&&o.band.url)||(o.home&&o.home.url);}).length;
-  h+='<p class="orgch-guide"><b>단체를 고르면</b> 그 단체의 밴드·홈페이지가 목록 맨 위에 고정으로 표시됩니다. 지금은 '+ORGS.length+'개 단체의 소식을 함께 보고 있습니다. (공식 채널이 확인된 단체 '+withCh+'곳)</p>';
+  h+='<p class="orgch-guide"><b>단체를 고르면</b> 그 단체의 밴드·홈페이지가 목록 맨 위에 고정으로 표시됩니다. 지금은 여러 지역 단체의 소식을 함께 보고 있습니다. (공식 채널이 확인된 단체 '+withCh+'곳)</p>';
  }
  h+='<p class="count">'+(cur?esc(cur.name)+' · ':'')+list.length+'건</p>';
  if(!list.length){h+='<div class="empty"><b>아직 올라온 소식이 없습니다</b>다른 단체를 골라 보세요.</div>';}
@@ -2872,10 +2872,10 @@ function renderPaper(n){
  h+='<div class="ptools m-tools" style="justify-content:flex-start;gap:7px;margin:-4px auto 12px"><span data-pill="page"></span><button type="button" data-copypage="'+pg+'">⧉ 선택 글자 복사</button></div>';
  h+='<div class="pp">';
  h+='<header class="pm">'
-  +'<div class="pm-top"><span>지속가능발전 산청네트워크 · 12개 참여단체</span><span>'+esc(P.ym)+' · 발행 '+esc(P.pubtxt)+'</span></div>'
+  +'<div class="pm-top"><span>지속가능발전 산청네트워크 · 지역 단체</span><span>'+esc(P.ym)+' · 발행 '+esc(P.pubtxt)+'</span></div>'
   +'<div class="pm-rule"><i></i>MONTHLY WEB PAPER<i></i></div>'
   +'<h1>지속가능발전 산청네트워크<span>월간 웹신문</span></h1>'
-  +'<p class="sub">사람과 마을을 잇는 월간 기록 — 2026년 11월의 지속협·지속넷과 12개 참여단체</p>'
+  +'<p class="sub">사람과 마을을 잇는 월간 기록 — 2026년 11월의 지속협·지속넷과 지역 단체</p>'
   +'</header>';
  h+='<nav class="pnav" aria-label="면 이동">'+P.pages.map(function(p){
    return '<button data-pg="'+p.no+'" aria-current="'+(p.no===pg)+'"><b>'+p.no+'면</b>'+esc(p.nm)+'</button>';
