@@ -826,6 +826,55 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
   </div>
 </div>
 
+<div class="modal" id="reportModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rptitle">
+    <div class="x"><button type="button" data-rpclose aria-label="닫기">&times;</button></div>
+    <div class="m-body">
+      <p class="m-kicker">Suggest · 수정 · 제보</p>
+      <h2 class="m-title" id="rptitle">✏️ 자료 수정 · 소식 제보 요청</h2>
+      <p class="prose" style="margin-top:14px">수정이 필요한 내용이나 함께 나누고 싶은 지역 단체 소식·행사·사진·자료를 로그인 없이 편하게 보내 주세요. 확인 후 홈페이지에 반영해 드립니다.</p>
+
+      <div class="rp-way">
+        <div class="rp-way-h"><b>① 한메일로 보내기</b><span>사진·문서 파일 첨부 추천</span></div>
+        <div class="rp-way-b">
+          <div class="rp-addr"><span class="ico">✉️</span>biblemo8808@hanmail.net</div>
+          <div class="rp-btns">
+            <a class="rp-btn" href="mailto:biblemo8808@hanmail.net?subject=%EC%82%B0%EC%B2%AD%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%9E%90%EB%A3%8C%20%EC%88%98%EC%A0%95%C2%B7%EC%86%8C%EC%8B%9D%20%EC%A0%9C%EB%B3%B4&amp;body=%EB%B3%B4%EB%82%B4%EB%8A%94%20%EB%B6%84%20%3A%0A%EC%97%B0%EB%9D%BD%EC%B2%98%20%3A%0A%0A%5B%EC%95%8C%EB%A0%A4%20%EC%A3%BC%EC%8B%A4%20%EB%82%B4%EC%9A%A9%5D%0A%0A%0A%28%EC%82%AC%EC%A7%84%C2%B7%EB%AC%B8%EC%84%9C%EB%8A%94%20%ED%8C%8C%EC%9D%BC%20%EC%B2%A8%EB%B6%80%EB%A1%9C%20%ED%95%A8%EA%BB%98%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%8B%9C%EB%A9%B4%20%EC%A2%8B%EC%8A%B5%EB%8B%88%EB%8B%A4.%29">메일 보내기</a>
+            <button class="rp-btn line" type="button" data-rpcopy="biblemo8808@hanmail.net">주소 복사</button>
+          </div>
+          <p class="rp-note">사진이나 한글·PDF 문서는 메일에 파일로 첨부해 보내시면 가장 편합니다.</p>
+        </div>
+      </div>
+
+      <div class="rp-way">
+        <div class="rp-way-h"><b>② 전화 · 문자 · 카카오톡</b><span>성경모</span></div>
+        <div class="rp-way-b">
+          <div class="rp-addr"><span class="ico">📞</span>010-2252-2502</div>
+          <div class="rp-btns">
+            <a class="rp-btn" href="tel:010-2252-2502">전화 걸기</a>
+            <a class="rp-btn line" href="sms:010-2252-2502">문자 보내기</a>
+            <button class="rp-btn line" type="button" data-rpcopy="010-2252-2502">번호 복사</button>
+          </div>
+          <p class="rp-note">카카오톡으로도 번호 추가 후 사진이나 내용을 바로 보내실 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="rp-way">
+        <div class="rp-way-h"><b>③ 네이버 밴드 ‘지리산 목화장터’</b><span>산청 장터 밴드</span></div>
+        <div class="rp-way-b">
+          <div class="rp-btns" style="margin-top:0">
+            <a class="rp-btn" href="https://band.us/band/54299828" target="_blank" rel="noopener">목화장터 밴드 열기 ↗</a>
+          </div>
+          <p class="rp-note">밴드 회원이시면 밴드 게시판에 직접 올리셔도 됩니다.</p>
+        </div>
+      </div>
+
+      <p class="rp-priv">보내 주신 연락처와 자료는 수정 확인·게시 안내 용도로만 사용되며 외부에 공개되지 않습니다.</p>
+      <div class="m-tools last"><div style="margin-left:auto"><button type="button" data-rpclose>닫기</button></div></div>
+    </div>
+  </div>
+</div>
+
 <template id="pg1">
 <section class="art w2">
   <p class="kick">톱뉴스 · 12월 10일</p>
@@ -3331,11 +3380,11 @@ function closeModal(){
  setTimeout(function(){modal.hidden=true;mbody.innerHTML='';},170);
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!modal.hidden)closeModal();else closeDrawer();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!modal.hidden)closeModal();else if(reportModal&&!reportModal.hidden)closeReport();else closeDrawer();}});
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 
 /* ─────────── 자료 수정 · 소식 제보 (방문객용) ─────────── */
-var REPORT_MAIL='biblemo8808@hanmail.net', REPORT_TEL='010-2252-2502', REPORT_TEL_HREF='010-2252-2502';
+var reportModal=document.getElementById('reportModal'), reportSheet=reportModal?reportModal.querySelector('.sheet'):null;
 function rpCopy(text,btn){
  var done=function(){
   toast((text.indexOf('@')>-1?'메일 주소':'전화번호')+'를 복사했어요.');
@@ -3365,49 +3414,21 @@ function rpCopy(text,btn){
  }catch(e){fallback();}
 }
 function openReport(){
- var subj=encodeURIComponent('산청네트워크 홈페이지 자료 수정·소식 제보');
- var body=encodeURIComponent('보내는 분 :\n연락처 :\n\n[알려 주실 내용]\n\n\n(사진·문서는 파일 첨부로 함께 보내 주시면 좋습니다.)');
- var h='<div class="m-body">'
-  +'<p class="m-kicker">Suggest · 수정 · 제보</p>'
-  +'<h2 class="m-title" id="mtitle">✏️ 자료 수정 · 소식 제보 요청</h2>'
-  +'<p class="prose" style="margin-top:14px">수정이 필요한 내용이나 함께 나누고 싶은 지역 단체 소식·행사·사진·자료를 로그인 없이 편하게 보내 주세요. 확인 후 홈페이지에 반영해 드립니다.</p>'
-  /* ① 메일 */
-  +'<div class="rp-way">'
-  +'<div class="rp-way-h"><b>① 한메일로 보내기</b><span>사진·문서 파일 첨부 추천</span></div>'
-  +'<div class="rp-way-b">'
-  +'<div class="rp-addr"><span class="ico">✉️</span>'+REPORT_MAIL+'</div>'
-  +'<div class="rp-btns">'
-  +'<a class="rp-btn" href="mailto:'+REPORT_MAIL+'?subject='+subj+'&amp;body='+body+'">메일 보내기</a>'
-  +'<button class="rp-btn line" type="button" data-rpcopy="'+REPORT_MAIL+'">주소 복사</button>'
-  +'</div>'
-  +'<p class="rp-note">사진이나 한글·PDF 문서는 메일에 파일로 첨부해 보내시면 가장 편합니다.</p>'
-  +'</div></div>'
-  /* ② 전화·문자·카톡 */
-  +'<div class="rp-way">'
-  +'<div class="rp-way-h"><b>② 전화 · 문자 · 카카오톡</b><span>성경모</span></div>'
-  +'<div class="rp-way-b">'
-  +'<div class="rp-addr"><span class="ico">📞</span>'+REPORT_TEL+'</div>'
-  +'<div class="rp-btns">'
-  +'<a class="rp-btn" href="tel:'+REPORT_TEL_HREF+'">전화 걸기</a>'
-  +'<a class="rp-btn line" href="sms:'+REPORT_TEL_HREF+'">문자 보내기</a>'
-  +'<button class="rp-btn line" type="button" data-rpcopy="'+REPORT_TEL+'">번호 복사</button>'
-  +'</div>'
-  +'<p class="rp-note">카카오톡으로도 번호 추가 후 사진이나 내용을 바로 보내실 수 있습니다.</p>'
-  +'</div></div>'
-  /* ③ 밴드 */
-  +'<div class="rp-way">'
-  +'<div class="rp-way-h"><b>③ 네이버 밴드 ‘지리산 목화장터’</b><span>산청 장터 밴드</span></div>'
-  +'<div class="rp-way-b">'
-  +'<div class="rp-btns" style="margin-top:0">'
-  +'<a class="rp-btn" href="https://band.us/band/54299828" target="_blank" rel="noopener">목화장터 밴드 열기 ↗</a>'
-  +'</div>'
-  +'<p class="rp-note">밴드 회원이시면 밴드 게시판에 직접 올리셔도 됩니다.</p>'
-  +'</div></div>'
-  +'<p class="rp-priv">보내 주신 연락처와 자료는 수정 확인·게시 안내 용도로만 사용되며 외부에 공개되지 않습니다.</p>'
-  +'<div class="m-tools last"><div style="margin-left:auto"><button type="button" data-close>닫기</button></div></div>'
-  +'</div>';
- openModal(h);
+ lastFocus=document.activeElement;
+ reportSheet.scrollTop=0;
+ reportModal.hidden=false;
+ requestAnimationFrame(function(){reportModal.classList.add('show');});
+ document.body.classList.add('lock');
+ var b=reportModal.querySelector('[data-rpclose]'); if(b)b.focus({preventScroll:true});
 }
+function closeReport(){
+ if(!reportModal||reportModal.hidden)return;
+ reportModal.classList.remove('show');
+ document.body.classList.remove('lock');
+ setTimeout(function(){reportModal.hidden=true;},170);
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+reportModal.addEventListener('click',function(e){if(e.target===reportModal)closeReport();});
 
 function kindLabel(k){return k==='notice'?'공지사항':k==='minutes'?'회의록':k==='org'?'단체소식':k==='county'?'산청군소식':'소식';}
 function kindView(k){return k==='notice'?'notice':k==='minutes'?'minutes':k==='org'?'org':k==='county'?'county':'home';}
@@ -3718,6 +3739,8 @@ document.addEventListener('click',function(e){
  if(ca2){copyText(copyBuf,'글자');return;}
  var rpt=t.closest('[data-report]');
  if(rpt){e.preventDefault();closeDrawer();openReport();return;}
+ var rpcl=t.closest('[data-rpclose]');
+ if(rpcl){closeReport();return;}
  var rpc=t.closest('[data-rpcopy]');
  if(rpc){rpCopy(rpc.getAttribute('data-rpcopy'),rpc);return;}
  var g=t.closest('[data-go]');
