@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname.endsWith('github.io'))document.documentElement.classList.add('public-web');</script>
-<style>html.public-web .edit-pill,html.public-web #portUpBtn,html.public-web #revUpBtn,html.public-web #resUpBtn,html.public-web .upfab,html.public-web #upFab,html.public-web a[href^="prompt:"],html.public-web .edit-acts,html.public-web .m-tools:not(.last),html.public-web [data-editpost],html.public-web [data-copypost],html.public-web [data-copypage],html.public-web [data-copytext],html.public-web [data-editsel],html.public-web [data-copyagain]{display:none!important}</style>
+<style>html.public-web .edit-pill,html.public-web #portUpBtn,html.public-web #revUpBtn,html.public-web #resUpBtn,html.public-web .upfab,html.public-web #upFab,html.public-web a[href^="prompt:"],html.public-web .edit-acts,html.public-web .m-tools:not(.last),html.public-web [data-editpost],html.public-web [data-copypost],html.public-web [data-copypage],html.public-web [data-copytext],html.public-web [data-editsel],html.public-web [data-copyagain]{display:none!important}html.public-web .rp-apponly{display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF9F6">
 <meta name="color-scheme" content="light dark">
@@ -479,7 +479,7 @@ footer{margin-top:100px;background:var(--green);color:rgba(255,255,255,.66);padd
 .rp-way-h b{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 .rp-way-h span{font-size:11px;color:var(--ink-3)}
 .rp-way-b{padding:14px 15px 15px}
-.rp-addr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);word-break:break-all;line-height:1.5}
+.rp-addr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);word-break:break-all;line-height:1.5;-webkit-user-select:text;user-select:text}
 .rp-addr .ico{flex:none;font-size:14px}
 .rp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .rp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;padding:10px 15px;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:1px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
@@ -866,6 +866,16 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
             <a class="rp-btn" href="https://band.us/band/54299828" target="_blank" rel="noopener">목화장터 밴드 열기 ↗</a>
           </div>
           <p class="rp-note">밴드 회원이시면 밴드 게시판에 직접 올리셔도 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="rp-way rp-apponly">
+        <div class="rp-way-h"><b>④ 피클 앱에서 바로 보내기</b><span>아리에게 전달</span></div>
+        <div class="rp-way-b">
+          <div class="rp-btns" style="margin-top:0">
+            <a class="rp-btn" href="prompt:산청네트워크 홈페이지에 반영할 자료 수정·소식 제보가 있어요: ">✏️ 아리에게 바로 보내기</a>
+          </div>
+          <p class="rp-note">피클 앱에서 이 홈페이지를 열었을 때 누르면 아리에게 바로 전달됩니다. 사진·파일은 채팅에 함께 보내 주시면 붙여 드립니다.</p>
         </div>
       </div>
 
@@ -3386,7 +3396,9 @@ modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 /* ─────────── 자료 수정 · 소식 제보 (방문객용) ─────────── */
 var reportModal=document.getElementById('reportModal'), reportSheet=reportModal?reportModal.querySelector('.sheet'):null;
 function rpCopy(text,btn){
- var done=function(){
+ var settled=false;
+ var once=function(fn){return function(){if(settled)return;settled=true;fn();};};
+ var done=once(function(){
   toast((text.indexOf('@')>-1?'메일 주소':'전화번호')+'를 복사했어요.');
   if(btn){
    var label=btn.getAttribute('data-label')||btn.textContent;
@@ -3396,8 +3408,8 @@ function rpCopy(text,btn){
    clearTimeout(btn._rptm);
    btn._rptm=setTimeout(function(){btn.textContent=label;btn.classList.remove('copied');},1800);
   }
- };
- var fallback=function(){
+ });
+ var fallback=once(function(){
   var ta=document.createElement('textarea');
   ta.value=text;ta.setAttribute('readonly','');
   ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
@@ -3405,11 +3417,13 @@ function rpCopy(text,btn){
   var ok=false;try{ok=document.execCommand('copy');}catch(err){ok=false;}
   ta.remove();
   if(ok)done();
-  else toast('자동 복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.');
- };
+  else toast('복사가 안 되면 위 '+text+'를 길게 눌러 복사해 주세요.');
+ });
  try{
   if(navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(text).then(done,fallback);
+   var pr=navigator.clipboard.writeText(text);
+   if(pr&&pr.then)pr.then(done,fallback);
+   setTimeout(fallback,600);
   }else fallback();
  }catch(e){fallback();}
 }
