@@ -466,6 +466,37 @@ footer{margin-top:100px;background:var(--green);color:rgba(255,255,255,.66);padd
 .m-links a:hover,.m-links button:hover{background:var(--green-soft);border-color:var(--green)}
 .m-foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:11.5px;color:var(--ink-3)}
 
+/* ── 자료 수정 · 소식 제보 ── */
+.rp-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--green);padding:22px 22px 24px}
+.rp-card .rp-tx{flex:1 1 280px;min-width:0}
+.rp-card h2{font-size:clamp(1.22rem,3.2vw,1.6rem);margin-top:10px;line-height:1.4}
+.rp-card p{margin-top:9px;font-size:13.5px;line-height:1.8;color:var(--ink-2);max-width:54ch}
+.rp-card .btn{flex:none}
+@media (min-width:760px){ .rp-card{padding:26px 30px 28px} }
+.rp-way{margin-top:16px;border:1px solid var(--line);background:var(--surface)}
+.rp-way:first-of-type{margin-top:22px}
+.rp-way-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;padding:12px 15px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.rp-way-h b{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.rp-way-h span{font-size:11px;color:var(--ink-3)}
+.rp-way-b{padding:14px 15px 15px}
+.rp-addr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);word-break:break-all;line-height:1.5}
+.rp-addr .ico{flex:none;font-size:14px}
+.rp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;padding:10px 15px;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:1px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.rp-btn:hover{background:var(--green-2);border-color:var(--green-2)}
+.rp-btn.line{background:transparent;color:var(--green);border-color:var(--line-2)}
+.rp-btn.line:hover{background:var(--green-soft);border-color:var(--green)}
+.rp-btn.copied{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.rp-note{margin-top:10px;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.rp-priv{margin-top:20px;padding:12px 14px;border:1px dashed var(--line-2);background:var(--surface-2);font-size:11.5px;line-height:1.75;color:var(--ink-2)}
+@media (prefers-color-scheme: dark){
+  .rp-btn{background:#3E7A55;border-color:#3E7A55;color:#F4F1E9}
+  .rp-btn:hover{background:#4A8A63;border-color:#4A8A63}
+  .rp-btn.line{background:transparent;color:#A6C9AE;border-color:var(--line-2)}
+  .rp-btn.line:hover{background:var(--green-soft)}
+  .rp-btn.copied{background:var(--green-soft);color:#A6C9AE;border-color:#4A8A63}
+}
+
 /* doc preview */
 .doc{background:var(--surface-2);margin:0 -22px;padding:18px 14px 26px}
 .paper{background:#fff;color:#222;max-width:540px;margin:0 auto;box-shadow:0 12px 30px -22px rgba(0,0,0,.5);padding:34px 28px 40px;font-size:11px;line-height:1.7}
@@ -2586,7 +2617,8 @@ function renderNav(){
    var on=(state.view===n.id||(n.id==='news'&&state.view==='paper'))&&!state.q;
    var cur=on?' aria-current="page"':'';
    return '<button data-go="'+n.id+'"'+cur+'><span>'+n.en+'</span>'+n.label+'</button>';
-  }).join('');
+  }).join('')
+  +'<button type="button" data-report><span>Suggest</span>✏️ 자료 수정 · 소식 제보</button>';
  }
 }
 
@@ -2645,6 +2677,15 @@ function renderHome(){
    return '<button class="tab" data-tab="'+i+'" aria-current="'+(state.tab===i)+'">'
     +'<span class="tno">— '+t.no+'</span><span class="tt">'+esc(t.t)+'</span><span class="td">'+esc(t.d)+'</span></button>';
   }).join('')+'</nav>';
+
+ /* 자료 수정 · 소식 제보 */
+ h+='<section class="sec" id="sec-report" style="padding-top:24px">'
+  +'<div class="rp-card">'
+  +'<div class="rp-tx"><span class="label">Suggest · 수정 · 제보</span>'
+  +'<h2>고칠 곳과 알릴 소식을 <em>보내 주세요</em></h2>'
+  +'<p>홈페이지에서 틀린 곳이나 함께 나누고 싶은 단체 소식·행사·사진·자료를 로그인 없이 보내실 수 있습니다. 확인 후 홈페이지에 반영해 드립니다.</p></div>'
+  +'<button class="btn rp-open" type="button" data-report>✏️ 자료 수정 · 소식 제보</button>'
+  +'</div></section>';
 
  /* boards */
  h+='<section class="sec" id="sec-board">'
@@ -3293,6 +3334,81 @@ function closeModal(){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!modal.hidden)closeModal();else closeDrawer();}});
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 
+/* ─────────── 자료 수정 · 소식 제보 (방문객용) ─────────── */
+var REPORT_MAIL='biblemo8808@hanmail.net', REPORT_TEL='010-2252-2502', REPORT_TEL_HREF='010-2252-2502';
+function rpCopy(text,btn){
+ var done=function(){
+  toast((text.indexOf('@')>-1?'메일 주소':'전화번호')+'를 복사했어요.');
+  if(btn){
+   var label=btn.getAttribute('data-label')||btn.textContent;
+   btn.setAttribute('data-label',label);
+   btn.textContent='✓ 복사됨';
+   btn.classList.add('copied');
+   clearTimeout(btn._rptm);
+   btn._rptm=setTimeout(function(){btn.textContent=label;btn.classList.remove('copied');},1800);
+  }
+ };
+ var fallback=function(){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  var ok=false;try{ok=document.execCommand('copy');}catch(err){ok=false;}
+  ta.remove();
+  if(ok)done();
+  else toast('자동 복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.');
+ };
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+ }catch(e){fallback();}
+}
+function openReport(){
+ var subj=encodeURIComponent('산청네트워크 홈페이지 자료 수정·소식 제보');
+ var body=encodeURIComponent('보내는 분 :\n연락처 :\n\n[알려 주실 내용]\n\n\n(사진·문서는 파일 첨부로 함께 보내 주시면 좋습니다.)');
+ var h='<div class="m-body">'
+  +'<p class="m-kicker">Suggest · 수정 · 제보</p>'
+  +'<h2 class="m-title" id="mtitle">✏️ 자료 수정 · 소식 제보 요청</h2>'
+  +'<p class="prose" style="margin-top:14px">수정이 필요한 내용이나 함께 나누고 싶은 지역 단체 소식·행사·사진·자료를 로그인 없이 편하게 보내 주세요. 확인 후 홈페이지에 반영해 드립니다.</p>'
+  /* ① 메일 */
+  +'<div class="rp-way">'
+  +'<div class="rp-way-h"><b>① 한메일로 보내기</b><span>사진·문서 파일 첨부 추천</span></div>'
+  +'<div class="rp-way-b">'
+  +'<div class="rp-addr"><span class="ico">✉️</span>'+REPORT_MAIL+'</div>'
+  +'<div class="rp-btns">'
+  +'<a class="rp-btn" href="mailto:'+REPORT_MAIL+'?subject='+subj+'&amp;body='+body+'">메일 보내기</a>'
+  +'<button class="rp-btn line" type="button" data-rpcopy="'+REPORT_MAIL+'">주소 복사</button>'
+  +'</div>'
+  +'<p class="rp-note">사진이나 한글·PDF 문서는 메일에 파일로 첨부해 보내시면 가장 편합니다.</p>'
+  +'</div></div>'
+  /* ② 전화·문자·카톡 */
+  +'<div class="rp-way">'
+  +'<div class="rp-way-h"><b>② 전화 · 문자 · 카카오톡</b><span>성경모</span></div>'
+  +'<div class="rp-way-b">'
+  +'<div class="rp-addr"><span class="ico">📞</span>'+REPORT_TEL+'</div>'
+  +'<div class="rp-btns">'
+  +'<a class="rp-btn" href="tel:'+REPORT_TEL_HREF+'">전화 걸기</a>'
+  +'<a class="rp-btn line" href="sms:'+REPORT_TEL_HREF+'">문자 보내기</a>'
+  +'<button class="rp-btn line" type="button" data-rpcopy="'+REPORT_TEL+'">번호 복사</button>'
+  +'</div>'
+  +'<p class="rp-note">카카오톡으로도 번호 추가 후 사진이나 내용을 바로 보내실 수 있습니다.</p>'
+  +'</div></div>'
+  /* ③ 밴드 */
+  +'<div class="rp-way">'
+  +'<div class="rp-way-h"><b>③ 네이버 밴드 ‘지리산 목화장터’</b><span>산청 장터 밴드</span></div>'
+  +'<div class="rp-way-b">'
+  +'<div class="rp-btns" style="margin-top:0">'
+  +'<a class="rp-btn" href="https://band.us/band/54299828" target="_blank" rel="noopener">목화장터 밴드 열기 ↗</a>'
+  +'</div>'
+  +'<p class="rp-note">밴드 회원이시면 밴드 게시판에 직접 올리셔도 됩니다.</p>'
+  +'</div></div>'
+  +'<p class="rp-priv">보내 주신 연락처와 자료는 수정 확인·게시 안내 용도로만 사용되며 외부에 공개되지 않습니다.</p>'
+  +'<div class="m-tools last"><div style="margin-left:auto"><button type="button" data-close>닫기</button></div></div>'
+  +'</div>';
+ openModal(h);
+}
+
 function kindLabel(k){return k==='notice'?'공지사항':k==='minutes'?'회의록':k==='org'?'단체소식':k==='county'?'산청군소식':'소식';}
 function kindView(k){return k==='notice'?'notice':k==='minutes'?'minutes':k==='org'?'org':k==='county'?'county':'home';}
 function siblingList(p){
@@ -3600,6 +3716,10 @@ document.addEventListener('click',function(e){
  if(cpg){var pgel=$('#view .pg'),pgt=selOrWhole(pgel?(pgel.innerText||pgel.textContent||''):'');copyText(pgt,'선택한 글자',function(){openCopySheet(cpg.getAttribute('data-copypage')+'면',pgt);});return;}
  var ca2=t.closest('[data-copyagain]');
  if(ca2){copyText(copyBuf,'글자');return;}
+ var rpt=t.closest('[data-report]');
+ if(rpt){e.preventDefault();closeDrawer();openReport();return;}
+ var rpc=t.closest('[data-rpcopy]');
+ if(rpc){rpCopy(rpc.getAttribute('data-rpcopy'),rpc);return;}
  var g=t.closest('[data-go]');
  if(g){e.preventDefault();if(!modal.hidden)closeModal();go(g.getAttribute('data-go'),{org:g.getAttribute('data-org'),cat:g.getAttribute('data-cat')});return;}
  var tab=t.closest('[data-tab]');
