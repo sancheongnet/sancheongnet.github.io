@@ -3223,7 +3223,7 @@ function rescueModalPills(){
 }
 /* ── 항목 지정·글자 복사 ── */
 function markTarget(kind,label){
- try{localStorage.setItem('edit:target',kind+' | '+label);}catch(e){}
+ try{localStorage.setItem('edit:target',kind+' | '+label);localStorage.setItem('edit:targetAt',String(Date.now()));}catch(e){}
 }
 var lastSel='';
 document.addEventListener('selectionchange',function(){
@@ -3617,7 +3617,6 @@ function closeModal(){
  }
  currentPostId=null;
  try{if(location.hash&&location.hash.indexOf('#post-')===0)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
- if(typeof saveViewState==='function')saveViewState();
  rescueModalPills();
  modal.classList.remove('show');
  document.body.classList.remove('lock');
@@ -3722,7 +3721,6 @@ function openPost(id){
  var p=post(id); if(!p)return;
  currentPostId=id;
  try{if(location.hash!=='#post-'+id)history.replaceState({post:id},'','#post-'+id);}catch(e){}
- if(typeof saveViewState==='function')saveViewState();
  var d=dparts(p.date), kicker=groupLabel(p);
  var meta='<span>'+d.y+'.'+d.m+'.'+d.d+' ('+wd(p.date)+')</span>';
  if(p.kind==='minutes')meta+='<span class="dot"></span><span>참석 '+esc(p.people||'-')+'</span>';
@@ -4042,13 +4040,12 @@ $('#srchBtn').addEventListener('click',function(){
 
 /* start */
 var pendingPostId=null;
-function saveViewState(){
- var data=JSON.stringify({view:state.view,page:state.page,org:state.org,cat:state.cat,minutesYear:state.minutesYear,minutesMonth:state.minutesMonth,postId:currentPostId||null});
- try{sessionStorage.setItem('ssn-state',data);}catch(e){}
- try{localStorage.setItem('nav:last',data);}catch(e){}
-}
-var _origRender=render;
-render=function(){_origRender();saveViewState();};
+/* 첫 화면: 예전에는 보던 화면을 localStorage('nav:last')에 남겨 두었다가 다시 열 때 그 화면(마지막에 보던 글 포함)을
+   복원했다. 그래서 기본 주소(https://sancheongnet.github.io/)로 새로 열어도 마지막에 보던 글이 먼저 떴다.
+   이제는 주소에 붙은 해시(#post-<id>, #notice 등)로만 화면을 정하고, 해시가 없으면 늘 홈이 먼저 뜬다.
+   (밴드 원문을 보고 뒤로 돌아올 때는 주소에 #post-<id>가 남아 있어 그대로 그 글이 열린다.) */
+try{localStorage.removeItem('nav:last');}catch(e){}
+try{sessionStorage.removeItem('ssn-state');}catch(e){}
 (function restoreView(){
  var applied=false;
  try{
@@ -4059,31 +4056,17 @@ render=function(){_origRender();saveViewState();};
   var vh=(location.hash||'').replace(/^#/,'');
   if(vh&&/^(home|notice|minutes|org|county|stay|news|reviews)$/.test(vh)){state.view=vh;applied=true;}
  }catch(e){}
- try{
-  var rawSt=localStorage.getItem('nav:last')||sessionStorage.getItem('ssn-state');
-  if(rawSt&&!applied){
-   var sv=JSON.parse(rawSt);
-   if(sv&&sv.view&&(sv.view==='paper'||NAV.some(function(n){return n.id===sv.view;}))){
-    state.view=sv.view;
-    if(sv.page)state.page=sv.page;
-    if(sv.org!==undefined)state.org=sv.org;
-    if(sv.cat!==undefined)state.cat=sv.cat;
-    if(sv.minutesYear)state.minutesYear=sv.minutesYear;
-    if(sv.minutesMonth)state.minutesMonth=sv.minutesMonth;
-    if(!pendingPostId&&sv.postId&&post(sv.postId))pendingPostId=sv.postId;
-    applied=true;
-   }
-  }
- }catch(e){}
- if(!applied){
+ /* 고치기 작업 직후에만 그 화면(예: 웹신문 7면)을 연다. 오래된 edit:target은 무시해 기본 주소로 열면 홈이 뜨게 한다. */
+ if(!applied&&!pendingPostId){
   try{
    var et=localStorage.getItem('edit:target')||'';
+   var etAt=+(localStorage.getItem('edit:targetAt')||0);
    var mp=/^웹신문\s*\|\s*(\d+)면/.exec(et);
-   if(mp){state.view='paper';state.page=+mp[1]||1;}
+   if(mp&&etAt&&(Date.now()-etAt)<30*60*1000){state.view='paper';state.page=+mp[1]||1;}
   }catch(e){}
  }
 })();
-_origRender();
+render();
 if(pendingPostId){openPost(pendingPostId);pendingPostId=null;}
 })();
 </script>
