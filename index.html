@@ -3403,17 +3403,17 @@ function renderHome(){
   +'<button class="btn line" data-go="stay">🏡 산청 숙박 찾기 →</button>'
   +'<button class="btn line" data-go="food">🍽️ 산청 맛집 찾기 →</button>'
   +'</div></div></section>';
- h+='<section class="sec" id="sec-rtbanner" style="padding-top:26px;padding-bottom:0"><div class="rt-banner">'
-  +'<div><span class="rt-k">2026 산청군민 100인 원탁회의 결과보고서</span>'
-  +'<h2>114쪽 결과보고서를 <em>13편</em>으로 나눠 고화질로 바로 읽습니다</h2>'
-  +'<p>표지·인사말부터 10개 분임 토의 결과, 사진 15장, 함께 나눈 소감 46편까지 — 별도 PDF 없이 페이지를 넘기며 볼 수 있습니다.</p></div>'
-  +'<button class="btn" type="button" data-go="county" data-cat="useful">📚 결과보고서 13편 보기 →</button></div></section>';
-
  /* numbered tabs */
  h+='<nav class="tabs" aria-label="핵심 안내">'+TABS.map(function(t,i){
    return '<button class="tab" data-tab="'+i+'" aria-current="'+(state.tab===i)+'">'
     +'<span class="tno">— '+t.no+'</span><span class="tt">'+esc(t.t)+'</span><span class="td">'+esc(t.d)+'</span></button>';
   }).join('')+'</nav>';
+ h+='<section class="sec" id="sec-rtbanner" style="padding-top:22px;padding-bottom:0"><div class="rt-banner">'
+  +'<div><span class="rt-k">2026 산청군민 100인 원탁회의 결과보고서</span>'
+  +'<h2>114쪽 결과보고서를 <em>13편</em>으로 나눠 고화질로 바로 읽습니다</h2>'
+  +'<p>표지·인사말부터 10개 분임 토의 결과, 사진 15장, 함께 나눈 소감 46편까지 — 별도 PDF 없이 페이지를 넘기며 볼 수 있습니다.</p></div>'
+  +'<button class="btn" type="button" data-go="county" data-cat="useful">📚 결과보고서 13편 보기 →</button></div></section>';
+
 
  /* 자료 수정 · 소식 제보 */
  h+='<section class="sec" id="sec-report" style="padding-top:24px">'
