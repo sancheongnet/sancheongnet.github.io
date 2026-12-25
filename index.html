@@ -3481,21 +3481,18 @@ function orgPoster(p){
 }
 /* 활동기록 — 홈 화면에 최신 단체소식·행사·결과를 자동으로 고른다.
    · POSTS의 kind:'org' 글 중 사진(imgs·img)이나 영상(embed)이 있고 행사·활동·결과 성격인 글
-   · 모집·초빙·채용·진료시간·단순 안내, 앞으로 열리는 일정 공지(열립니다·안내했습니다 등)는 뺀다
+   · 모집·초빙·채용·진료시간·단순 안내·후원 모집 글은 뺀다
    · 결과·수상·보도·발간 글은 제목과 무관하게 우선한다
    · PORT 사진 기록도 date·org를 붙여 같은 후보에 두고, 단체별 가장 최근 1건씩 골라 고르게 채운 뒤 남는 자리는 최신순으로 채운다 */
 var PORT_N=12;
-var PORT_SKIP=/(안내|공지|모집|초빙|채용|구인|공고|진료\s*시간|진료시간|재택의료|미처리|쉬어가기|보태\s*주세요|기다립니다|모십니다|초대합니다|신입회원)/;
-var PORT_SOON=/(열립니다|엽니다|모집합니다|기다립니다|안내했습니다|안내합니다|참여를 부탁|부탁드립니다|예정입니다)/;
+var PORT_SKIP=/(안내|공지|모집|초빙|채용|구인|공고|진료\s*시간|진료시간|재택의료|미처리|쉬어가기|기다립니다|모십니다|초대합니다|신입회원)/;
 var PORT_RESULT=/(결과|수상|대상|선정|보도|방송|발간|마치며|체결|출연|개막|예매\s*완료)/;
 function portResult(p){return PORT_RESULT.test((p.title||'')+' '+((p.badge||[]).join(' ')));}
 function portOrgOk(p){
  if(!p||p.kind!=='org')return false;
  if(!((p.imgs&&p.imgs.length)||(p.embed&&p.embed.url)||p.img))return false;
  if(portResult(p))return true;
- var t=p.title||'', lead=p.lead||'';
- if(PORT_SKIP.test(t))return false;
- if(PORT_SOON.test(t+' '+lead))return false;
+ if(PORT_SKIP.test(p.title||''))return false;
  return true;
 }
 function ytIdOf(p){
