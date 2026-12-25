@@ -3501,8 +3501,14 @@ function ytIdOf(p){
  return m?m[1]:'';
 }
 function portfolioList(n){
- var all=[],seen={},out=[],i=0;
- POSTS.forEach(function(p){if(portOrgOk(p))all.push({date:p.date,org:p.org,post:p,ord:i++});});
+ var all=[],seen={},seenLk={},out=[],i=0;
+ POSTS.forEach(function(p){
+  if(!portOrgOk(p))return;
+  /* 같은 밴드 글을 여러 단체 이름으로 옮긴 경우(예: 캐롤배달·쓰담만담 후원 소식)는 한 번만 */
+  var lk=((p.link&&p.link.url)||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+  if(lk){if(seenLk[lk])return;seenLk[lk]=1;}
+  all.push({date:p.date,org:p.org,post:p,ord:i++});
+ });
  PORT.forEach(function(ph){if(ph.date)all.push({date:ph.date,org:ph.org||('port'+(i++)),ph:ph,post:ph.postId?post(ph.postId):null,ord:i++});});
  all.sort(function(a,b){return a.date!==b.date?byDate(a,b):a.ord-b.ord;});
  all.forEach(function(it){if(it.org&&!seen[it.org]){seen[it.org]=1;out.push(it);}});
