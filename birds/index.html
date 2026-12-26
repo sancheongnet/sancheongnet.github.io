@@ -3463,9 +3463,13 @@ $('closeModal').addEventListener('click', closeDetail);
   });
   $('modalLogBtn').addEventListener('click', () => {
     if (!activeBirdId) return;
-    $('logBird').value = activeBirdId;
+    const logBirdId = activeBirdId;
+    $('logBird').value = logBirdId;
+    /* 만난 날이 정해진 새는 수첩의 관찰 날짜도 그 날짜로 맞춰 준다 */
+    $('logDate').value = getSeenDate(logBirdId) || todayStr();
     closeDetail();
     switchTab('log');
+    updateSameDayHint(true);
   });
 
   // GPS helper
@@ -3493,6 +3497,15 @@ $('closeModal').addEventListener('click', closeDetail);
     $('logDate').addEventListener('change', () => { if (!editingLogId) updateSameDayHint(true); });
   }
   if ($('sameDayLoadBtn')) $('sameDayLoadBtn').addEventListener('click', loadSameDayPlaceMemo);
+  // 새 이름을 바꾸면 그 새의 '만난 날'(bird_seen_date_{id})이 있을 때 관찰 날짜를 그 날짜로 맞춘다
+  if ($('logBird')) {
+    $('logBird').addEventListener('change', () => {
+      const pickedId = $('logBird').value;
+      const seenD = getSeenDate(pickedId);
+      if (seenD) $('logDate').value = seenD;
+      if (!editingLogId) updateSameDayHint(true);
+    });
+  }
   if ($('logEditCancel')) $('logEditCancel').addEventListener('click', () => {
     resetLogEdit(false);
     showToast('수정을 취소했어요');
