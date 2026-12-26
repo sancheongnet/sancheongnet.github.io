@@ -1360,6 +1360,8 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
 /* ---------- 같은 날 기록 이어 쓰기·수정 ---------- */
 .same-day-box { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 8px; padding: 9px 10px 10px; }
 .same-day-box[hidden], .log-edit-bar[hidden] { display: none; }
+.ie-sameday { margin: -2px 0 2px; }
+.ie-sameday .btn { width: 100%; }
 .same-day-title { margin: 0 0 4px; font-size: 0.84rem; font-weight: 800; color: var(--gold-ink); }
 .same-day-preview { margin: 0 0 8px; font-size: 0.8rem; line-height: 1.5; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
 .same-day-preview .sd-empty { color: var(--ink-muted); }
@@ -1615,7 +1617,7 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
       <form id="logForm" class="form-grid">
         <div class="field">
           <label for="logBird">새 이름</label>
-          <select id="logBird" required></select>
+          <select id="logBird"></select>
         </div>
         <div class="inline-row">
           <div class="field" style="flex:1">
@@ -2801,6 +2803,7 @@ function renderLogs() {
     const isMulti = multiIds.length > 0;
     const name = bird ? bird.name : (l.birdName || '새');
     if (l.id === inlineEditId) {
+      const sameDayOther = getLogs().find(x => x.id !== l.id && (x.date || '') === (l.date || '') && ((x.place || '').trim() || (x.memo || '').trim()));
       return `<div class="log-item editing" data-inline-id="${l.id}">
         <div class="log-edit-grid">
           <div class="inline-row">
@@ -2808,6 +2811,7 @@ function renderLogs() {
             <div class="field" style="width:96px"><label for="ie-count-${l.id}">${isMulti ? '기록 종 수' : '마릿수'}</label><input id="ie-count-${l.id}" type="number" min="1" class="ie-count-input" value="${isMulti ? multiIds.length : (l.count || 1)}"></div>
           </div>
           <div class="field"><label for="ie-place-${l.id}">장소</label><input id="ie-place-${l.id}" type="text" class="ie-place" value="${escapeHtml(l.place || '')}" placeholder="예: 생초면 엄천강변"></div>
+          ${sameDayOther ? `<div class="ie-sameday"><button type="button" class="btn small" data-ie-sameday="${escapeHtml(sameDayOther.id)}">같은 날짜의 장소와 메모 불러오기</button></div>` : ''}
           <div class="field"><label for="ie-memo-${l.id}">메모</label><textarea id="ie-memo-${l.id}" class="ie-memo" placeholder="행동, 울음소리, 날씨, 함께 본 사람 등">${escapeHtml(l.memo || '')}</textarea></div>
         </div>
         <p class="log-edit-note">${escapeHtml(name)} 기록을 고치는 중이에요. 저장하면 이 카드가 바로 바뀝니다.</p>
@@ -2854,6 +2858,18 @@ function renderLogs() {
   });
   list.querySelectorAll('[data-edit-save]').forEach(btn => {
     btn.addEventListener('click', () => saveInlineEdit(btn.dataset.editSave));
+  });
+  list.querySelectorAll('[data-ie-sameday]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.log-item.editing');
+      const src = getLogs().find(x => x.id === btn.dataset.ieSameday);
+      if (!item || !src) return;
+      const pEl = item.querySelector('.ie-place');
+      const mEl = item.querySelector('.ie-memo');
+      if (pEl && src.place) pEl.value = src.place;
+      if (mEl && src.memo) mEl.value = src.memo;
+      showToast('같은 날짜 기록의 장소와 메모를 채웠어요');
+    });
   });
   list.querySelectorAll('[data-del]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2951,6 +2967,7 @@ function startEditLog(id) {
 }
 function resetLogEdit(keepFields) {
   editingLogId = null;
+  if (!$('logBird').value) $('logBird').selectedIndex = 0;
   $('logEditBar').hidden = true;
   $('logSubmitBtn').textContent = '기록 저장하기';
   if (!keepFields) {
@@ -3553,12 +3570,15 @@ $('closeModal').addEventListener('click', closeDetail);
     const bird = birdById(birdId);
     const isEdit = !!editingLogId;
     const existing = isEdit ? getLogs().find(l => l.id === editingLogId) : null;
+    if (!isEdit && !birdId) { showToast('새 이름을 먼저 골라 주세요'); return; }
     const id = isEdit && existing ? editingLogId : String(Date.now());
     const dateVal = $('logDate').value || todayStr();
+    /* 여러 종을 묶은 장소 일지(birdIds)를 편집할 때는 새 하나를 고르지 않아도(birdId === '') 묶음 정보를 그대로 보존한다 */
+    const keepMulti = !!(existing && !birdId && Array.isArray(existing.birdIds) && existing.birdIds.length);
     const entry = {
       id,
-      birdId,
-      birdName: bird ? bird.name : '',
+      birdId: keepMulti ? '' : birdId,
+      birdName: keepMulti ? (existing.birdName || '') : (bird ? bird.name : ''),
       date: dateVal,
       count: Math.max(1, Number($('logCount').value) || 1),
       place: $('logPlace').value.trim(),
@@ -3566,6 +3586,7 @@ $('closeModal').addEventListener('click', closeDetail);
       photo: pendingPhotoData,
       createdAt: existing ? (existing.createdAt || Date.now()) : Date.now()
     };
+    if (keepMulti) entry.birdIds = existing.birdIds.slice();
     if (isEdit) entry.updatedAt = Date.now();
     try {
       localStorage.setItem('bird_log_' + id, JSON.stringify(entry));
@@ -3574,15 +3595,19 @@ $('closeModal').addEventListener('click', closeDetail);
       localStorage.setItem('bird_log_' + id, JSON.stringify(entry));
       showToast('사진 용량이 커서 글만 저장했어요');
     }
-    if (!isSeen(birdId)) {
-      localStorage.setItem('bird_seen_' + birdId, '1');
-      localStorage.setItem('bird_seen_date_' + birdId, dateVal);
+    /* birdId가 비어 있는 묶음 일지에서는 bird_seen_* 빈 키를 만들지 않는다 */
+    if (birdId) {
+      if (!isSeen(birdId)) {
+        localStorage.setItem('bird_seen_' + birdId, '1');
+        localStorage.setItem('bird_seen_date_' + birdId, dateVal);
+      }
+      const logTotal = getLogs().filter(l => l.birdId === birdId).length;
+      const countNow = Math.max(getSeenCount(birdId), logTotal);
+      if (localStorage.getItem('bird_seen_count_' + birdId) !== String(countNow)) {
+        localStorage.setItem('bird_seen_count_' + birdId, String(countNow));
+      }
     }
-    const logTotal = getLogs().filter(l => l.birdId === birdId).length;
-    const countNow = Math.max(getSeenCount(birdId), logTotal);
-    if (localStorage.getItem('bird_seen_count_' + birdId) !== String(countNow)) {
-      localStorage.setItem('bird_seen_count_' + birdId, String(countNow));
-    }
+    if (!$('logBird').value) $('logBird').selectedIndex = 0;
     $('logMemo').value = '';
     $('logPhoto').value = '';
     $('logPhotoPreview').style.display = 'none';
