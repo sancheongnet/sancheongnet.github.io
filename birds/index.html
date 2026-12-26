@@ -1250,7 +1250,7 @@ body.modal-open { overflow: hidden; }
 .stamp-action.just { animation: stampIn 0.34s ease-out; }
 .modal-actions .btn { min-height: 54px; font-size: 0.95rem; }
 
-/* Bottom tab bar (4 tabs) */
+/* Bottom tab bar (5 tabs) */
 .tabbar {
   position: fixed;
   left: 0;
@@ -1266,7 +1266,7 @@ body.modal-open { overflow: hidden; }
   max-width: 600px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
 }
 .tab-btn {
@@ -1570,15 +1570,6 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
     </div>
 
     <div class="section-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <h2 class="section-title" style="margin:0;">탐조 일지 텍스트</h2>
-        <button type="button" class="btn small" id="exportBtn">일지 텍스트</button>
-      </div>
-      <p class="section-sub" style="margin-top:0;">버튼을 누르면 아래 칸에 전체 일지가 나옵니다. 글을 길게 눌러 복사해 가족·밴드에 붙여 넣으세요.</p>
-      <textarea id="exportBox" class="export-box" readonly></textarea>
-    </div>
-
-    <div class="section-card">
       <h2 class="section-title">사진 출처 · 라이선스</h2>
       <p class="section-sub" style="margin-top:0;">모든 사진은 Wikimedia Commons에서 가져왔고, CC BY · CC BY-SA 사진은 작가와 라이선스를 표기했습니다. 상세 창에서 좌우로 넘겨 보는 추가 사진 104장도 출처를 함께 적었습니다. 대표 20종 울음소리도 Wikimedia Commons와 국립생물자원관(공공누리)에 공개된 실제 녹음으로, 출처를 아래에 함께 적었습니다.</p>
       <details class="credit-details">
@@ -1598,22 +1589,6 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
 
   <!-- View 3: Notebook (탐조 수첩) -->
   <section id="view-log" class="view">
-    <div class="section-card" id="backupCard">
-      <h2 class="section-title">기록 백업 · 불러오기</h2>
-      <p class="section-sub">파일은 휴대폰 다운로드 폴더에 날짜별로 저장됩니다. 폰을 바꾸거나 기록을 지우기 전에 한 번만 저장해 두면 언제든 복원할 수 있어요.</p>
-      <div class="backup-actions">
-        <button type="button" class="btn primary" id="backupSaveBtn">백업 저장</button>
-        <button type="button" class="btn" id="backupLoadBtn">백업 불러오기</button>
-      </div>
-      <input id="backupFileInput" type="file" accept=".json,application/json" style="display:none">
-      <p class="backup-status" id="backupStatus" aria-live="polite"></p>
-      <div class="backup-text-wrap" id="backupTextWrap" hidden>
-        <p class="backup-text-tip">다운로드가 안 되면 아래 백업 텍스트를 길게 눌러 복사해 두세요.<br>파일 이름: <strong id="backupFileNameLabel">우리새도감-백업-YYYY-MM-DD.json</strong></p>
-        <textarea id="backupTextBox" class="export-box backup-box" readonly aria-label="백업 텍스트"></textarea>
-        <button type="button" class="btn small" id="backupTextCloseBtn">텍스트 닫기</button>
-      </div>
-    </div>
-
     <button type="button" class="btn" id="openCustomFormBtn2" style="width:100%;margin-bottom:12px;">＋ 도감에 없는 새 직접 등록</button>
 
     <div class="section-card">
@@ -1698,6 +1673,33 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
       </ul>
     </div>
   </section>
+  <!-- View 5: Save (백업·일지 텍스트) -->
+  <section id="view-save" class="view">
+    <div class="section-card" id="backupCard">
+      <h2 class="section-title">기록 백업 · 불러오기</h2>
+      <p class="section-sub">파일은 휴대폰 다운로드 폴더에 날짜별로 저장됩니다. 폰을 바꾸거나 기록을 지우기 전에 한 번만 저장해 두면 언제든 복원할 수 있어요.</p>
+      <div class="backup-actions">
+        <button type="button" class="btn primary" id="backupSaveBtn">백업 저장</button>
+        <button type="button" class="btn" id="backupLoadBtn">백업 불러오기</button>
+      </div>
+      <input id="backupFileInput" type="file" accept=".json,application/json" style="display:none">
+      <p class="backup-status" id="backupStatus" aria-live="polite"></p>
+      <div class="backup-text-wrap" id="backupTextWrap" hidden>
+        <p class="backup-text-tip">다운로드가 안 되면 아래 백업 텍스트를 길게 눌러 복사해 두세요.<br>파일 이름: <strong id="backupFileNameLabel">우리새도감-백업-YYYY-MM-DD.json</strong></p>
+        <textarea id="backupTextBox" class="export-box backup-box" readonly aria-label="백업 텍스트"></textarea>
+        <button type="button" class="btn small" id="backupTextCloseBtn">텍스트 닫기</button>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+        <h2 class="section-title" style="margin:0;">탐조 일지 텍스트 복사</h2>
+        <button type="button" class="btn small" id="exportBtn">일지 텍스트</button>
+      </div>
+      <p class="section-sub" style="margin-top:0;">버튼을 누르면 아래 칸에 전체 일지가 나옵니다. 글을 길게 눌러 복사해 가족·밴드에 붙여 넣으세요.</p>
+      <textarea id="exportBox" class="export-box" readonly></textarea>
+    </div>
+  </section>
 </main>
 
 <!-- Detail modal -->
@@ -1778,6 +1780,10 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
     <button class="tab-btn" data-tab="spots">
       <span class="sym">터</span>
       <span>포인트</span>
+    </button>
+    <button class="tab-btn" data-tab="save">
+      <span class="sym">저</span>
+      <span>저장</span>
     </button>
   </div>
 </nav>
