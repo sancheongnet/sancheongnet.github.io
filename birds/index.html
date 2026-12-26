@@ -716,40 +716,6 @@ body.modal-open { overflow: hidden; }
   transition: width 0.25s ease;
 }
 
-/* Grass (탐조 잔디) */
-.grass-wrap { overflow-x: auto; padding-bottom: 2px; }
-.grass {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(7, 1fr);
-  gap: 3px;
-  width: max-content;
-  margin: 2px auto 0;
-}
-.day {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  background: var(--day-0);
-  border: 1px solid var(--line-soft);
-}
-.day.l1 { background: var(--day-1); border-color: rgba(60, 110, 70, 0.55); }
-.day.l2 { background: var(--day-2); border-color: rgba(40, 90, 55, 0.7); }
-.day.l3 { background: var(--day-3); border-color: rgba(20, 60, 35, 0.8); }
-.grass-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-  margin-top: 6px;
-}
-.grass-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--line-soft); }
-.grass-legend i.l1 { background: var(--day-1); }
-.grass-legend i.l2 { background: var(--day-2); }
-.grass-legend i.l3 { background: var(--day-3); }
-
 /* Monthly cells */
 .month-grid {
   display: grid;
@@ -776,6 +742,21 @@ body.modal-open { overflow: hidden; }
   color: var(--accent-text);
 }
 .month-sub { display: block; font-size: 0.64rem; color: var(--ink-muted); line-height: 1.3; }
+button.month-cell {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+button.month-cell:active { transform: translate(1px, 1px); box-shadow: none; }
+button.month-cell:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+.month-cell .m-open { margin-top: 3px; }
 
 /* Field badges */
 .badge-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -794,12 +775,21 @@ body.modal-open { overflow: hidden; }
 }
 @media (min-width: 640px) { .badge-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .field-badge {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  font-family: inherit;
+  color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line-soft);
   border-radius: 8px;
   padding: 8px 3px 6px;
   text-align: center;
   min-width: 0;
+  cursor: pointer;
 }
 .field-badge .stamp {
   width: 44px;
@@ -840,6 +830,111 @@ body.modal-open { overflow: hidden; }
   100% { transform: scale(1) rotate(-8deg); }
 }
 .field-badge.bang .stamp { animation: badgeBang 0.42s ease-out; }
+/* 달성한 배지는 눌러서 해당 새를 볼 수 있다 */
+.field-badge.earned { transition: transform 0.08s ease, box-shadow 0.08s ease; }
+.field-badge.earned:active { transform: translate(1px, 1px); box-shadow: none; }
+.field-badge:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+.field-badge .b-open,
+.month-cell .m-open {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Field badge sheet (badge → related birds) */
+.badge-sheet { padding: 14px 14px calc(16px + env(safe-area-inset-bottom)); }
+.badge-sheet-head { display: flex; align-items: center; gap: 10px; }
+.badge-sheet-stamp {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  margin: 2px 4px 2px 2px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-deep);
+  background: var(--gold);
+  color: var(--gold-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+  transform: rotate(-8deg);
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--gold-deep);
+}
+.badge-sheet-stamp .em { font-size: 1.3rem; }
+.badge-sheet-stamp .stamp-sm { font-size: 0.74rem; letter-spacing: -0.02em; }
+.badge-sheet-title { flex: 1; min-width: 0; }
+.badge-sheet-title h2 {
+  margin: 0;
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.badge-sheet-cond { margin: 2px 0 0; font-size: 0.76rem; color: var(--ink-muted); }
+.badge-sheet-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 12px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+.badge-sheet-summary strong { font-size: 0.95rem; font-weight: 800; color: var(--accent-text); }
+.badge-sheet-summary span { font-size: 0.72rem; color: var(--ink-muted); }
+.badge-bird-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+@media (min-width: 640px) { .badge-bird-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; } }
+.badge-bird-empty { grid-column: 1 / -1; margin: 4px 0; font-size: 0.8rem; color: var(--ink-muted); }
+.badge-bird-cell .cell-name { word-break: break-all; }
+/* 날짜별 섹션 시트 (탐조한 날) */
+.badge-bird-grid.sections-mode { display: block; }
+.sheet-sec + .sheet-sec { margin-top: 14px; }
+.sheet-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.sheet-sec-head strong {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent-text);
+}
+.sheet-sec-head span { font-size: 0.74rem; color: var(--ink-muted); }
+.badge-bird-empty.sec-empty { display: block; }
+/* 시트 아래 일지 바로가기 (월별 기록 시트) */
+.badge-sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+.badge-sheet-foot[hidden] { display: none; }
+.badge-sheet-foot span { font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); }
 
 /* Export textarea (copy by long-press) */
 .export-box {
@@ -943,6 +1038,17 @@ body.modal-open { overflow: hidden; }
 .spot-season { font-size: 0.78rem; font-weight: 800; color: var(--accent-text); margin-bottom: 5px; }
 .spot-desc { font-size: 0.88rem; margin: 0 0 8px; }
 .spot-birds { display: flex; flex-wrap: wrap; gap: 5px; }
+.spot-region-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 2px 10px;
+  font-family: 'Hahmlet', 'Pretendard', serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.spot-region-head::after { content: ''; flex: 1; height: 1px; background: var(--line-soft); }
 .link-bird {
   appearance: none;
   background: none;
@@ -1450,7 +1556,7 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
         <ol class="howto-steps">
           <li><span class="step-num" aria-hidden="true">1</span><span><strong>새를 눌러 정보 보기</strong><span class="step-sub">칸이나 새 이름을 누르면 실제 사진·크기·먹이·울음소리·관찰 팁이 열려요. 152종 모두 처음부터 선명한 컬러 사진이에요.</span></span></li>
           <li><span class="step-num" aria-hidden="true">2</span><span><strong>만난 날 체크 · 내 사진 올리기</strong><span class="step-sub">상세 창 아래 <b>만난 날 체크</b>를 누르거나 <b>내 사진 올리기</b>로 직접 찍은 사진을 넣으면 채집 완료예요.</span></span></li>
-          <li><span class="step-num" aria-hidden="true">3</span><span><strong>만난 새 표시하고 배지 모으기</strong><span class="step-sub">만난 날 체크한 새는 <b>초록 테두리와 ✓ 배지</b>로 표시되고, <b>기록</b> 탭의 탐조 잔디와 필드 배지가 채워져요.</span></span></li>
+          <li><span class="step-num" aria-hidden="true">3</span><span><strong>만난 새 표시하고 배지 모으기</strong><span class="step-sub">만난 날 체크한 새는 <b>초록 테두리와 ✓ 배지</b>로 표시되고, <b>기록</b> 탭의 월별 기록과 필드 배지가 채워져요.</span></span></li>
         </ol>
         <div class="howto-ask">
           <p>우리 도감에 없는 새라면 <strong>성경모 님께 카톡·문자·밴드로 사진</strong>을 보내 주시면 함께 추가해 드립니다.</p>
@@ -1522,11 +1628,11 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
     <div class="section-card">
       <h2 class="section-title">나의 기록 요약</h2>
       <div class="stat-row five">
-        <button type="button" class="stat-box stat-link" data-jump="seen" aria-label="발견 종 — 채집한 새만 도감에서 보기">
+        <button type="button" class="stat-box stat-link" data-jump="seen" aria-label="발견 종 — 만난 새 전체 보기">
           <span class="big" id="recSeen">0</span>
           <span class="cap">발견 종 / 152</span>
         </button>
-        <button type="button" class="stat-box stat-link" data-jump="days" aria-label="탐조한 날 — 탐조 잔디로 이동">
+        <button type="button" class="stat-box stat-link" data-jump="days" aria-label="탐조한 날 — 날짜별로 만난 새 보기">
           <span class="big" id="recDays">0</span>
           <span class="cap">탐조한 날</span>
         </button>
@@ -1534,7 +1640,7 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
           <span class="big" id="recLogs">0</span>
           <span class="cap">일지 건수</span>
         </button>
-        <button type="button" class="stat-box stat-link" data-jump="sightings" aria-label="총 만남 — 채집한 새만 도감에서 보기">
+        <button type="button" class="stat-box stat-link" data-jump="sightings" aria-label="총 만남 — 관찰 횟수 순으로 만난 새 보기">
           <span class="big" id="recSightings">0</span>
           <span class="cap">총 만남</span>
         </button>
@@ -1546,19 +1652,12 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
       <div class="progress-bar"><div class="progress-fill" id="recProgressFill" style="width:0%"></div></div>
     </div>
 
-    <div class="section-card" id="grassCard">
-      <h2 class="section-title">탐조 잔디</h2>
-      <p class="section-sub">오늘부터 최근 12주(84일) 동안 기록한 날은 진한 초록으로 칠해집니다. 만난 날 체크와 일지 날짜를 모두 셉니다.</p>
-      <div class="grass-wrap"><div class="grass" id="grassGrid"></div></div>
-      <div class="grass-legend">적음 <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> 많음</div>
-    </div>
-
-    <div class="section-card">
+    <div class="section-card" id="monthCard">
       <div class="badge-head">
         <h2 class="section-title" style="margin:0;">월별 기록 칸</h2>
         <span class="badge-count" id="monthYearLabel"></span>
       </div>
-      <p class="section-sub" style="margin-top:2px;">그달에 기록한 종 수와 일지 건수입니다. 노란 테두리는 이번 달.</p>
+      <p class="section-sub" style="margin-top:2px;">그달에 기록한 종 수와 일지 건수입니다. 기록 있는 달을 누르면 그 달 만난 새가 보여요. 노란 테두리는 이번 달.</p>
       <div class="month-grid" id="monthGrid"></div>
     </div>
 
@@ -1567,7 +1666,7 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
         <h2 class="section-title" style="margin:0;">필드 배지</h2>
         <span class="badge-count" id="badgeCount">0 / 20</span>
       </div>
-      <p class="section-sub" style="margin-top:2px;">조건을 채우면 배지가 채워집니다. 아직인 배지는 흐린 흑백으로 남아 있어요.</p>
+      <p class="section-sub" style="margin-top:2px;">조건을 채우면 배지가 채워집니다. 아직인 배지는 흐린 흑백으로 남아 있어요. 채워진 배지를 누르면 관련 새가 보여요.</p>
       <div class="badge-grid" id="badgeGrid"></div>
     </div>
 
@@ -1656,7 +1755,7 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
       </form>
     </div>
 
-    <div class="section-card">
+    <div class="section-card" id="logCard">
       <h2 class="section-title">최근 탐조 일지</h2>
       <div id="logList"></div>
     </div>
@@ -1760,6 +1859,29 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
         <button type="button" class="again-btn" id="modalAgainBtn" hidden>+1 또 봤어요</button>
       </div>
       <button type="button" class="btn" id="modalLogBtn">수첩에 기록</button>
+    </div>
+  </div>
+</div>
+
+<!-- Field badge sheet: 달성한 배지를 누르면 관련 새 사진 격자 -->
+<div class="modal-backdrop" id="badgeModal" role="dialog" aria-modal="true" aria-labelledby="badgeModalTitle">
+  <div class="modal-sheet badge-sheet">
+    <div class="badge-sheet-head">
+      <span class="badge-sheet-stamp" id="badgeModalStamp" aria-hidden="true"></span>
+      <div class="badge-sheet-title">
+        <h2 id="badgeModalTitle">필드 배지</h2>
+        <p class="badge-sheet-cond" id="badgeModalCond"></p>
+      </div>
+      <button type="button" class="btn small" id="closeBadgeModal" aria-label="닫기">닫기</button>
+    </div>
+    <div class="badge-sheet-summary">
+      <strong id="badgeModalCount">해당 새 0종</strong>
+      <span id="badgeModalSub">사진을 누르면 그 새의 상세 정보가 열려요</span>
+    </div>
+    <div class="badge-bird-grid" id="badgeBirdGrid"></div>
+    <div class="badge-sheet-foot" id="badgeSheetFoot" hidden>
+      <span id="badgeSheetFootCount"></span>
+      <button type="button" class="btn small" id="badgeSheetLogBtn">수첩에서 일지 보기</button>
     </div>
   </div>
 </div>
@@ -1884,6 +2006,27 @@ const SPOTS = [
     season: '사계절',
     desc: '유평리 계곡의 물까마귀부터 중산리 숲길의 어치·큰부리까마귀, 초여름 팔색조까지 산새를 다양하게 만날 수 있는 코스입니다.',
     birds: ['물까마귀', '어치', '상모솔새', '수리부엉이', '팔색조', '큰유리새', '유리딱새', '소쩍새']
+  },
+  {
+    region: '경남·인근',
+    title: '갈사만',
+    season: '하동군 금성면 일대 · 하구·갈대·습지',
+    desc: '2026년 12월 13일 겨울 탐조에서 수리부엉이·큰고니·큰기러기·흑두루미를 기록한 곳입니다.',
+    birds: ['수리부엉이', '큰고니', '큰기러기', '흑두루미']
+  },
+  {
+    region: '경남·인근',
+    title: '광포만(조도)',
+    season: '사천시 곤양·서포면 일대 · 갯벌·만·농경지',
+    desc: '2026년 12월 13일 겨울 탐조에서 재두루미·흑두루미·시베리아흰두루미·물수리 등 11종을 기록한 곳입니다.',
+    birds: ['재두루미', '흑두루미', '시베리아흰두루미', '물수리', '청둥오리', '저어새', '중대백로', '쇠백로', '노랑부리백로', '말똥가리', '흰꼬리수리']
+  },
+  {
+    region: '경남·인근',
+    title: '진주교통회관',
+    season: '진주시 남강 일대 · 강변·하천',
+    desc: '2026년 12월 13일 겨울 탐조에서 비오리·청머리오리·물총새 등 12종을 기록한 곳입니다.',
+    birds: ['비오리', '논병아리', '흰꼬리수리', '넓적부리', '중대백로', '쇠백로', '노랑부리백로', '왜가리', '청둥오리', '청머리오리', '흰죽지', '물총새']
   }
 ];
 
@@ -2636,24 +2779,10 @@ function buildDayCounts(logs) {
   return map;
 }
 
-function renderGrass(logs) {
+/* 탐조한 날 수: 만난 날 체크와 일지 날짜에 기록이 있는 날을 모두 센다. */
+function countRecordedDays(logs) {
   const counts = buildDayCounts(logs);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const cells = [];
-  let activeDays = 0;
-  for (let i = 83; i >= 0; i--) {
-    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
-    const k = dateKey(d);
-    const c = counts[k] || 0;
-    if (c > 0) activeDays++;
-    const lvl = c >= 3 ? 3 : c >= 2 ? 2 : c > 0 ? 1 : 0;
-    cells.push(`<span class="day ${lvl ? 'l' + lvl : ''}" title="${k}${c ? ' · 기록 ' + Math.max(1, Math.round(c)) + '개' : ' · 기록 없음'}"></span>`);
-  }
-  $('grassGrid').innerHTML = cells.join('');
-  const totalDays = new Set(Object.keys(counts).filter(k => (counts[k] || 0) > 0));
-  $('recDays').textContent = totalDays.size;
-  return activeDays;
+  return Object.keys(counts).filter(k => (counts[k] || 0) > 0).length;
 }
 
 function renderMonths(logs) {
@@ -2669,7 +2798,7 @@ function renderMonths(logs) {
     const m = Number(parts[1]);
     if (m >= 1 && m <= 12) {
       logsByMonth[m]++;
-      if (l.birdId) speciesByMonth[m].add(l.birdId);
+      logBirdIds(l).forEach(id => speciesByMonth[m].add(id));
     }
   });
   BIRDS.forEach(b => {
@@ -2686,38 +2815,81 @@ function renderMonths(logs) {
     const sp = speciesByMonth[m].size;
     const lg = logsByMonth[m];
     const cls = ['month-cell'];
-    if (sp > 0 || lg > 0) cls.push('has');
+    const has = sp > 0 || lg > 0;
+    if (has) cls.push('has');
     if (m === now.getMonth() + 1) cls.push('now');
-    html += `<div class="${cls.join(' ')}">
+    if (has) {
+      const sub = lg > 0 ? '일지 ' + lg + '건' : (sp > 0 ? '만난 날 체크' : '기록 없음');
+      html += `<button type="button" class="${cls.join(' ')} month-tap" data-month="${m}" data-month-year="${y}" aria-label="${m}월 — 만난 새 ${sp}종, 일지 ${lg}건. 눌러서 이 달 만난 새 보기">
       <span class="month-name">${m}월</span>
       <span class="month-val">${sp > 0 ? sp + '종' : '–'}</span>
-      <span class="month-sub">${lg > 0 ? '일지 ' + lg + '건' : '기록 없음'}</span>
+      <span class="month-sub">${sub}</span>
+      <span class="m-open">새 보기 ›</span>
+    </button>`;
+    } else {
+      html += `<div class="${cls.join(' ')}">
+      <span class="month-name">${m}월</span>
+      <span class="month-val">–</span>
+      <span class="month-sub">기록 없음</span>
     </div>`;
+    }
   }
   $('monthGrid').innerHTML = html;
 }
 
+/* ---------- 필드 배지 → 해당 새 목록 ---------- */
+function seenBirdList() { return BIRDS.filter(b => isSeen(b.id)); }
+function firstMetBird() {
+  const list = seenBirdList();
+  if (!list.length) return null;
+  return list.slice().sort((a, b) => {
+    const da = getSeenDate(a.id) || '9999-99-99';
+    const db = getSeenDate(b.id) || '9999-99-99';
+    return da.localeCompare(db) || a.no - b.no;
+  })[0];
+}
+function logBirdIds(l) {
+  const ids = [];
+  if (l && Array.isArray(l.birdIds)) l.birdIds.forEach(id => { if (birdById(id) && !ids.includes(id)) ids.push(id); });
+  if (l && l.birdId && birdById(l.birdId) && !ids.includes(l.birdId)) ids.push(l.birdId);
+  return ids;
+}
+function birdsFromLogs(logs) {
+  const set = new Set();
+  (logs || []).forEach(l => logBirdIds(l).forEach(id => set.add(id)));
+  return BIRDS.filter(b => set.has(b.id));
+}
+function placeBirdList(keyword) {
+  const logs = getLogs().filter(l => ((l.place || '') + ' ' + (l.memo || '')).includes(keyword));
+  const list = birdsFromLogs(logs);
+  return list.length ? list : seenBirdList();
+}
+function logBirdList() {
+  const list = birdsFromLogs(getLogs());
+  return list.length ? list : seenBirdList();
+}
+
 const BADGES = [
-  { id: 'first', em: '🐣', name: '첫 만남', desc: '1종 발견', ok: s => s.seenCount >= 1 },
-  { id: 'n5', text: '5종', name: '5종 발견', desc: '5종 이상', ok: s => s.seenCount >= 5 },
-  { id: 'n10', text: '10종', name: '10종 발견', desc: '10종 이상', ok: s => s.seenCount >= 10 },
-  { id: 'n20', text: '20종', name: '20종 발견', desc: '20종 이상', ok: s => s.seenCount >= 20 },
-  { id: 'n40', text: '40종', name: '40종 발견', desc: '40종 이상', ok: s => s.seenCount >= 40 },
-  { id: 'n60', em: '🏆', name: '60종 완성', desc: '60종 모두', ok: s => s.seenCount >= 60 },
-  { id: 'n80', text: '80종', name: '80종 발견', desc: '80종 이상', ok: s => s.seenCount >= 80 },
-  { id: 'n100', em: '🏆', name: '100종 완성', desc: '100종 모두', ok: s => s.seenCount >= 100 },
-  { id: 'n152', em: '🏆', name: '152종 완성', desc: '152종 모두', ok: s => s.seenCount >= 152 },
-  { id: 'core20', em: '⛰️', name: '산청·지리산', desc: '20종 모두', ok: s => s.core >= 20 },
-  { id: 'resident', em: '🏡', name: '텃새', desc: '텃새 10종', ok: s => (s.bySeason.resident || 0) >= 10 },
-  { id: 'winter', em: '❄️', name: '겨울 철새', desc: '겨울철새 8종', ok: s => (s.bySeason.winter || 0) >= 8 },
-  { id: 'summer', em: '☀️', name: '여름 철새', desc: '여름철새 6종', ok: s => (s.bySeason.summer || 0) >= 6 },
-  { id: 'passage', em: '🍂', name: '나그네새', desc: '나그네새 8종', ok: s => (s.bySeason.passage || 0) >= 8 },
-  { id: 'prot', em: '🛡️', name: '보호종', desc: '보호종 5종', ok: s => s.prot >= 5 },
-  { id: 'eomcheon', em: '🏞️', name: '엄천강', desc: '일지에 기록', ok: s => s.places.includes('엄천강') },
-  { id: 'gyeongho', em: '🌊', name: '경호강', desc: '일지에 기록', ok: s => s.places.includes('경호강') },
-  { id: 'deokcheon', em: '💧', name: '덕천강', desc: '일지에 기록', ok: s => s.places.includes('덕천강') },
-  { id: 'jirisan', em: '🌲', name: '지리산', desc: '일지에 기록', ok: s => s.places.includes('지리산') },
-  { id: 'log10', em: '📒', name: '일지 10건', desc: '기록 10건 이상', ok: s => s.logCount >= 10 }
+  { id: 'first', em: '🐣', name: '첫 만남', desc: '1종 발견', ok: s => s.seenCount >= 1, birds: () => { const f = firstMetBird(); return f ? [f] : []; } },
+  { id: 'n5', text: '5종', name: '5종 발견', desc: '5종 이상', ok: s => s.seenCount >= 5, birds: () => seenBirdList() },
+  { id: 'n10', text: '10종', name: '10종 발견', desc: '10종 이상', ok: s => s.seenCount >= 10, birds: () => seenBirdList() },
+  { id: 'n20', text: '20종', name: '20종 발견', desc: '20종 이상', ok: s => s.seenCount >= 20, birds: () => seenBirdList() },
+  { id: 'n40', text: '40종', name: '40종 발견', desc: '40종 이상', ok: s => s.seenCount >= 40, birds: () => seenBirdList() },
+  { id: 'n60', em: '🏆', name: '60종 완성', desc: '60종 모두', ok: s => s.seenCount >= 60, birds: () => seenBirdList() },
+  { id: 'n80', text: '80종', name: '80종 발견', desc: '80종 이상', ok: s => s.seenCount >= 80, birds: () => seenBirdList() },
+  { id: 'n100', em: '🏆', name: '100종 완성', desc: '100종 모두', ok: s => s.seenCount >= 100, birds: () => seenBirdList() },
+  { id: 'n152', em: '🏆', name: '152종 완성', desc: '152종 모두', ok: s => s.seenCount >= 152, birds: () => seenBirdList() },
+  { id: 'core20', em: '⛰️', name: '산청·지리산', desc: '20종 모두', ok: s => s.core >= 20, birds: () => seenBirdList().filter(b => b.core) },
+  { id: 'resident', em: '🏡', name: '텃새', desc: '텃새 10종', ok: s => (s.bySeason.resident || 0) >= 10, birds: () => seenBirdList().filter(b => b.season === 'resident') },
+  { id: 'winter', em: '❄️', name: '겨울 철새', desc: '겨울철새 8종', ok: s => (s.bySeason.winter || 0) >= 8, birds: () => seenBirdList().filter(b => b.season === 'winter') },
+  { id: 'summer', em: '☀️', name: '여름 철새', desc: '여름철새 6종', ok: s => (s.bySeason.summer || 0) >= 6, birds: () => seenBirdList().filter(b => b.season === 'summer') },
+  { id: 'passage', em: '🍂', name: '나그네새', desc: '나그네새 8종', ok: s => (s.bySeason.passage || 0) >= 8, birds: () => seenBirdList().filter(b => b.season === 'passage') },
+  { id: 'prot', em: '🛡️', name: '보호종', desc: '보호종 5종', ok: s => s.prot >= 5, birds: () => seenBirdList().filter(b => b.protected) },
+  { id: 'eomcheon', em: '🏞️', name: '엄천강', desc: '일지에 기록', ok: s => s.places.includes('엄천강'), birds: () => placeBirdList('엄천강') },
+  { id: 'gyeongho', em: '🌊', name: '경호강', desc: '일지에 기록', ok: s => s.places.includes('경호강'), birds: () => placeBirdList('경호강') },
+  { id: 'deokcheon', em: '💧', name: '덕천강', desc: '일지에 기록', ok: s => s.places.includes('덕천강'), birds: () => placeBirdList('덕천강') },
+  { id: 'jirisan', em: '🌲', name: '지리산', desc: '일지에 기록', ok: s => s.places.includes('지리산'), birds: () => placeBirdList('지리산') },
+  { id: 'log10', em: '📒', name: '일지 10건', desc: '기록 10건 이상', ok: s => s.logCount >= 10, birds: () => logBirdList() }
 ];
 
 function renderBadges(state, animate) {
@@ -2735,15 +2907,199 @@ function renderBadges(state, animate) {
       }
     }
     const inner = bd.em ? `<span class="em">${bd.em}</span>` : escapeHtml(bd.text);
-    html += `<div class="field-badge ${ok ? 'earned' : ''} ${bang ? 'bang' : ''}" title="${escapeHtml(bd.name)} — ${escapeHtml(bd.desc)}">
+    const nBirds = ok && bd.birds ? bd.birds(state).length : 0;
+    html += ok
+      ? `<button type="button" class="field-badge earned ${bang ? 'bang' : ''}" data-badge="${bd.id}" title="${escapeHtml(bd.name)} — ${escapeHtml(bd.desc)} (눌러서 해당 새 보기)" aria-label="${escapeHtml(bd.name)} 배지 달성 — 관련 새 ${nBirds}종 보기">
       <span class="stamp">${inner}</span>
       <span class="b-name">${escapeHtml(bd.name)}</span>
       <span class="b-desc">${escapeHtml(bd.desc)}</span>
-    </div>`;
+      <span class="b-open">새 ${nBirds}종 보기 ›</span>
+    </button>`
+      : `<button type="button" class="field-badge locked" data-badge="${bd.id}" title="${escapeHtml(bd.name)} — ${escapeHtml(bd.desc)}" aria-label="${escapeHtml(bd.name)} 배지 — 아직 달성하지 못했어요 (${escapeHtml(bd.desc)})">
+      <span class="stamp">${inner}</span>
+      <span class="b-name">${escapeHtml(bd.name)}</span>
+      <span class="b-desc">${escapeHtml(bd.desc)}</span>
+    </button>`;
   });
   $('badgeGrid').innerHTML = html;
   $('badgeCount').textContent = `${earned} / ${BADGES.length}`;
   $('recBadges').textContent = earned;
+}
+
+/* ---------- 새 사진 격자 시트: 배지 · 월별 기록 · 기록 요약 → 새 상세 ---------- */
+let activeBadgeId = null;
+let activeSheetKey = null;
+
+function birdSheetCell(b, cfg) {
+  const seen = isSeen(b.id);
+  const mark = cfg && cfg.mark ? `<span class="cell-mark">${escapeHtml(cfg.mark(b))}</span>` : '';
+  const extra = cfg && cfg.aria ? ' — ' + escapeHtml(cfg.aria(b)) : '';
+  return `<button type="button" class="grid-cell ${seen ? 'seen' : 'unseen'} badge-bird-cell" data-badge-bird="${b.id}" aria-label="No.${pad3(b.no)} ${escapeHtml(b.name)}${extra} — 상세 정보 보기">
+        <span class="cell-photo">${photoBgHtml(b)}<span class="cell-no">${pad3(b.no)}</span>${mark}</span>
+        <span class="cell-name">${escapeHtml(b.name)}</span>
+      </button>`;
+}
+
+function showBirdSheet(cfg) {
+  activeBadgeId = cfg.badgeId || null;
+  activeSheetKey = cfg.sheetKey || null;
+  $('badgeModalStamp').innerHTML = cfg.stampHtml || '';
+  $('badgeModalTitle').textContent = cfg.title || '';
+  $('badgeModalCond').textContent = cfg.cond || '';
+  $('badgeModalCount').textContent = cfg.count || '';
+  $('badgeModalSub').textContent = cfg.sub || '사진을 누르면 그 새의 상세 정보가 열려요';
+  const grid = $('badgeBirdGrid');
+  if (Array.isArray(cfg.sections)) {
+    grid.className = 'badge-bird-grid sections-mode';
+    grid.innerHTML = cfg.sections.map(sec => `<div class="sheet-sec">
+        <div class="sheet-sec-head"><strong>${escapeHtml(sec.title)}</strong><span>${escapeHtml(sec.meta || '')}</span></div>
+        <div class="badge-bird-grid">${sec.birds.map(b => birdSheetCell(b, cfg)).join('')}</div>
+      </div>`).join('') || '<p class="badge-bird-empty sec-empty">아직 기록이 없어요.</p>';
+  } else {
+    grid.className = 'badge-bird-grid';
+    const birds = (cfg.birds || []).slice();
+    grid.innerHTML = birds.length
+      ? birds.map(b => birdSheetCell(b, cfg)).join('')
+      : '<p class="badge-bird-empty">해당하는 새가 아직 없어요.</p>';
+  }
+  attachImgFallback(grid);
+  const foot = $('badgeSheetFoot');
+  if (foot) {
+    if (cfg.footText) {
+      $('badgeSheetFootCount').textContent = cfg.footText;
+      $('badgeSheetLogBtn').hidden = !cfg.showLogBtn;
+      foot.hidden = false;
+    } else {
+      foot.hidden = true;
+    }
+  }
+  $('badgeModal').classList.add('open');
+  document.body.classList.add('modal-open');
+  /* 시트를 다시 열 때는 항상 맨 위(제목·달성 조건)부터 보이게 한다. display:none 상태에서는 scrollTop 지정이 먹지 않아 열고 나서 되돌린다. */
+  const sheet = $('badgeModal').querySelector('.badge-sheet');
+  if (sheet) sheet.scrollTop = 0;
+}
+
+function openBadgeSheet(bd, state) {
+  if (!bd) return;
+  const s = state || statsData();
+  if (!bd.ok(s)) {
+    showToast(`아직 달성하지 못한 배지예요 — ${bd.name}`);
+    return;
+  }
+  const birds = (bd.birds ? bd.birds(s) : []).slice().sort((a, b) => a.no - b.no);
+  showBirdSheet({
+    badgeId: bd.id,
+    sheetKey: 'badge:' + bd.id,
+    stampHtml: bd.em ? `<span class="em">${bd.em}</span>` : escapeHtml(bd.text),
+    title: bd.name,
+    cond: `달성 조건 · ${bd.desc}`,
+    count: `해당 새 ${birds.length}종`,
+    sub: bd.id === 'first' ? '가장 먼저 만난 새예요. 사진을 누르면 상세 정보가 열려요' : undefined,
+    birds
+  });
+}
+
+/* 월별 기록 칸 → 그 달 만난 새 */
+function monthKey(y, m) { return `${y}-${String(m).padStart(2, '0')}`; }
+function monthBirds(y, m) {
+  const prefix = monthKey(y, m);
+  const ids = new Set();
+  BIRDS.forEach(b => { if (isSeen(b.id) && (getSeenDate(b.id) || '').startsWith(prefix)) ids.add(b.id); });
+  getLogs().forEach(l => { if ((l.date || '').startsWith(prefix)) logBirdIds(l).forEach(id => ids.add(id)); });
+  return BIRDS.filter(b => ids.has(b.id));
+}
+function openMonthSheet(y, m) {
+  const prefix = monthKey(y, m);
+  const logs = getLogs().filter(l => (l.date || '').startsWith(prefix));
+  const birds = monthBirds(y, m);
+  if (!birds.length && !logs.length) { showToast(`${m}월에는 아직 기록이 없어요`); return; }
+  showBirdSheet({
+    sheetKey: 'month:' + prefix,
+    stampHtml: `<span class="stamp-sm">${m}월</span>`,
+    title: `${m}월 만난 새`,
+    cond: `${y}년 ${m}월 · 만난 새 ${birds.length}종${logs.length ? ' · 일지 ' + logs.length + '건' : ''}`,
+    count: `${birds.length}종`,
+    sub: birds.length ? '사진을 누르면 그 새의 상세 정보가 열려요' : '이 달에는 일지만 있고 만난 새 기록은 없어요',
+    birds,
+    footText: logs.length ? `이 달 일지 ${logs.length}건` : '',
+    showLogBtn: logs.length > 0
+  });
+}
+
+/* 기록 요약 칸: 발견 종 / 탐조한 날 / 총 만남 */
+function openSeenSheet() {
+  const birds = seenBirdList();
+  showBirdSheet({
+    sheetKey: 'seen',
+    stampHtml: `<span class="stamp-sm">${birds.length}종</span>`,
+    title: '만난 새 전체',
+    cond: `발견 종 / ${BIRDS.length} · 지금까지 ${birds.length}종`,
+    count: `해당 새 ${birds.length}종`,
+    birds
+  });
+}
+function openSightingSheet() {
+  const s = statsData();
+  const logMap = logCountsByBird();
+  const birds = seenBirdList().slice().sort((a, b) => displaySightings(b.id, logMap) - displaySightings(a.id, logMap) || a.no - b.no);
+  showBirdSheet({
+    sheetKey: 'sightings',
+    stampHtml: `<span class="stamp-sm">${s.sightings}회</span>`,
+    title: '만난 새 · 관찰 횟수 순',
+    cond: `총 만남 ${s.sightings}회 · ${birds.length}종`,
+    count: `해당 새 ${birds.length}종`,
+    sub: '관찰 횟수가 많은 순서예요. 사진을 누르면 상세 정보가 열려요',
+    birds,
+    mark: b => `${displaySightings(b.id, logMap)}회`,
+    aria: b => `${displaySightings(b.id, logMap)}회 관찰`
+  });
+}
+function weekdayKo(dateStr) {
+  const p = dateStr.split('-');
+  const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  return '일월화수목금토'.charAt(d.getDay()) + '요일';
+}
+function openDaysSheet() {
+  const map = {};
+  const touch = k => (map[k] = map[k] || { ids: new Set(), logs: 0 });
+  getLogs().forEach(l => {
+    if (!l.date) return;
+    const e = touch(l.date); e.logs++;
+    logBirdIds(l).forEach(id => e.ids.add(id));
+  });
+  BIRDS.forEach(b => {
+    if (!isSeen(b.id)) return;
+    const k = getSeenDate(b.id);
+    if (k) touch(k).ids.add(b.id);
+  });
+  const dates = Object.keys(map).filter(k => map[k].ids.size > 0).sort((a, b) => b.localeCompare(a));
+  if (!dates.length) { showToast('아직 탐조한 날 기록이 없어요'); return; }
+  const sections = dates.map(k => {
+    const birds = BIRDS.filter(b => map[k].ids.has(b.id));
+    const meta = `${weekdayKo(k)} · ${birds.length}종${map[k].logs ? ' · 일지 ' + map[k].logs + '건' : ''}`;
+    return { title: k, meta, birds };
+  });
+  const uniq = new Set();
+  dates.forEach(k => map[k].ids.forEach(id => uniq.add(id)));
+  showBirdSheet({
+    sheetKey: 'days',
+    stampHtml: `<span class="stamp-sm">${sections.length}일</span>`,
+    title: '탐조한 날',
+    cond: `기록 있는 날 ${sections.length}일 · 날짜별 만난 새`,
+    count: `날짜별 ${sections.length}일 · 만난 새 ${uniq.size}종`,
+    sub: '날짜별로 그날 만난 새예요. 사진을 누르면 상세 정보가 열려요',
+    sections
+  });
+}
+
+function closeBadgeSheet() {
+  const m = $('badgeModal');
+  if (m) m.classList.remove('open');
+  activeBadgeId = null;
+  activeSheetKey = null;
+  const detailOpen = $('detailModal') && $('detailModal').classList.contains('open');
+  if (!detailOpen) document.body.classList.remove('modal-open');
 }
 
 function renderCredits() {
@@ -2782,8 +3138,8 @@ function renderCredits() {
 
 function renderRecord(animate) {
   const logs = getLogs();
-  renderGrass(logs);
   renderMonths(logs);
+  $('recDays').textContent = countRecordedDays(logs);
   const s = statsData();
   renderBadges(s, animate);
 }
@@ -2983,7 +3339,14 @@ function resetLogEdit(keepFields) {
 }
 
 function renderSpots() {
-  $('spotsList').innerHTML = SPOTS.map(s => `
+  let html = '';
+  let lastRegion = null;
+  SPOTS.forEach(s => {
+    if (s.region && s.region !== lastRegion) {
+      html += `<h2 class="spot-region-head">${escapeHtml(s.region)}</h2>`;
+      lastRegion = s.region;
+    }
+    html += `
     <article class="spot-card">
       <div class="spot-season">${s.season}</div>
       <h3>${s.title}</h3>
@@ -2995,7 +3358,9 @@ function renderSpots() {
           : `<span class="tag">${escapeHtml(n)}</span>`;
       }).join('')}</div>
     </article>
-  `).join('');
+  `;
+  });
+  $('spotsList').innerHTML = html;
 }
 
 function refreshAll() {
@@ -3047,9 +3412,11 @@ function scrollToCard(id) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function handleSummaryJump(key) {
-  if (key === 'seen' || key === 'sightings' || key === 'seenCount') goGuideFilter({ status: 'seen', region: 'all', season: 'all' });
+  if (key === 'seen') { openSeenSheet(); return; }
+  if (key === 'sightings') { openSightingSheet(); return; }
+  if (key === 'days') { openDaysSheet(); return; }
+  if (key === 'seenCount') goGuideFilter({ status: 'seen', region: 'all', season: 'all' });
   else if (key === 'seenWinter') goGuideFilter({ status: 'seen', region: 'all', season: 'winter' });
-  else if (key === 'days') { if (activeTab !== 'record') switchTab('record'); setTimeout(() => scrollToCard('grassCard'), 80); }
   else if (key === 'badges') { if (activeTab !== 'record') switchTab('record'); setTimeout(() => scrollToCard('badgeCard'), 80); }
   else if (key === 'logs' || key === 'logCount') { switchTab('log'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 }
@@ -3352,6 +3719,45 @@ function init() {
     const card = e.target.closest('.grid-cell, .photo-card');
     if (card) openDetail(card.dataset.id);
   });
+
+  // Field badges: earned → related birds sheet; tap a bird in the sheet → its detail
+  const badgeGridEl = $('badgeGrid');
+  if (badgeGridEl) {
+    badgeGridEl.addEventListener('click', e => {
+      const el = e.target.closest('.field-badge');
+      if (!el) return;
+      const bd = BADGES.find(x => x.id === el.dataset.badge);
+      if (bd) openBadgeSheet(bd, statsData());
+    });
+  }
+  const badgeBirdGridEl = $('badgeBirdGrid');
+  if (badgeBirdGridEl) {
+    badgeBirdGridEl.addEventListener('click', e => {
+      const cell = e.target.closest('[data-badge-bird]');
+      if (!cell) return;
+      const id = cell.dataset.badgeBird;
+      closeBadgeSheet();
+      openDetail(id);
+    });
+  }
+  if ($('closeBadgeModal')) $('closeBadgeModal').addEventListener('click', closeBadgeSheet);
+  if ($('badgeModal')) $('badgeModal').addEventListener('click', e => { if (e.target.id === 'badgeModal') closeBadgeSheet(); });
+  const monthGridEl = $('monthGrid');
+  if (monthGridEl) {
+    monthGridEl.addEventListener('click', e => {
+      const cell = e.target.closest('button[data-month]');
+      if (!cell) return;
+      const y = Number(cell.dataset.monthYear) || new Date().getFullYear();
+      openMonthSheet(y, Number(cell.dataset.month));
+    });
+  }
+  if ($('badgeSheetLogBtn')) {
+    $('badgeSheetLogBtn').addEventListener('click', () => {
+      closeBadgeSheet();
+      switchTab('log');
+      setTimeout(() => scrollToCard('logCard'), 80);
+    });
+  }
 
   // Open detail from bird names anywhere (spots, logs, credits)
   document.addEventListener('click', e => {
