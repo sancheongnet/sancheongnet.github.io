@@ -427,6 +427,16 @@ a{color:var(--green);text-decoration:none}
 .fg-h{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:18px 0 4px;padding:0 0 8px;font-family:'Hahmlet',serif;font-size:1.14rem;font-weight:500;letter-spacing:-.01em;color:var(--ink);border-bottom:1px solid var(--line)}
 .fg-h span{font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:600;color:var(--ink-3)}
 .sc-badge.rec{color:#7d5310;background:#fdf7ea;border-color:#d8b45a;font-weight:700}
+/* 산청가볼만한곳 */
+.vsrc-chips{margin-top:-10px}
+.vsrc-chips .chip{font-size:12px;padding:6px 10px 7px}
+.sc-badge.vtag{color:var(--ink);background:var(--surface-2)}
+.sc-badge.vsrc{color:#245943;background:#e8f1ea;border-color:#b5cdb9;font-weight:700}
+.sc-badge.vsrc[data-src="신문·방송"]{color:#6b4a12;background:#f8f0e2;border-color:#d9c39a}
+.sc-badge.vsrc[data-src="블로그"]{color:#334a66;background:#eef2f7;border-color:#b9c6d8}
+.sc-badge.vsrc[data-src="인스타그램"]{color:#7a2d52;background:#fbeef4;border-color:#e3b3ca}
+.sc-badge.vsrc[data-src="목화장터 밴드"]{color:#1f5b50;background:#e6f3ef;border-color:#9fcfc5}
+.vcard .fc-links a{white-space:normal}
 
 /* 단체 공식 채널 카드 — 단체소식 목록 맨 위 고정 */
 .orgch{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--green);padding:15px 16px 13px;margin:0 0 20px}
@@ -891,6 +901,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
   <a class="edit-pill" data-edit="county" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청군소식' 화면을 고쳐 주세요: ">✏️ 산청군소식 고치기</a>
   <a class="edit-pill" data-edit="stay" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청숙박소개' 화면을 고쳐 주세요: ">✏️ 숙박소개 고치기</a>
   <a class="edit-pill" data-edit="food" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청맛집소개' 화면을 고쳐 주세요: ">✏️ 맛집소개 고치기</a>
+  <a class="edit-pill" data-edit="visit" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청가볼만한곳' 화면을 고쳐 주세요: ">✏️ 가볼만한곳 고치기</a>
   <a class="edit-pill" data-edit="news" href="prompt:지속가능발전 산청네트워크 홈페이지 '월간 소식지' 화면을 고쳐 주세요: ">✏️ 소식지 고치기</a>
   <a class="edit-pill" data-edit="reviews" href="prompt:지속가능발전 산청네트워크 홈페이지 '강연 후기' 화면을 고쳐 주세요: ">✏️ 강연 후기 고치기</a>
   <a class="edit-pill" data-edit="paper" href="prompt:지속가능발전 산청네트워크 홈페이지 '11월호 웹신문' 화면을 고쳐 주세요: ">✏️ 웹신문 고치기</a>
@@ -922,6 +933,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
         <a href="#" data-go="county">산청군소식</a>
         <a href="#" data-go="stay">산청숙박소개</a>
         <a href="#" data-go="food">산청맛집소개</a>
+        <a href="#" data-go="visit">산청가볼만한곳</a>
         <a href="#" data-go="news">월간 소식지</a>
       </div>
     </div>
@@ -3264,6 +3276,7 @@ var NAV=[
  {id:'county',label:'산청군소식',en:'Sancheong'},
  {id:'stay',label:'산청숙박소개',en:'Stay'},
  {id:'food',label:'산청맛집소개',en:'Food'},
+ {id:'visit',label:'산청가볼만한곳',en:'Visit'},
  {id:'news',label:'월간 소식지',en:'Monthly'},
  {id:'reviews',label:'강연 후기',en:'Review'}
 ];
@@ -3494,7 +3507,7 @@ var GUIDE=[
  {no:'03',t:'목화장터 밴드 연계',d:'회원 5,000명이 넘는 네이버 밴드 ‘지리산목화장터’에서 매일 매물과 소식을 나눕니다. 홈페이지 소식과 함께 봐 주세요.',act:'org:mokhwa',link:'목화장터 소식'},
  {no:'04',t:'수정 의견 보내기',d:'메뉴 이름과 순서, 사진과 글귀까지 이 화면은 계속 고쳐 갑니다. 불편한 점을 알려 주세요.',act:'prompt',link:'의견 보내기'}
 ];
-var state={view:'home',org:null,cat:null,minutesYear:'all',minutesMonth:'all',q:'',tab:0,page:1,stay:0,stayEup:null,stayQ:'',food:0,foodEup:null,foodQ:''};
+var state={view:'home',org:null,cat:null,minutesYear:'all',minutesMonth:'all',q:'',tab:0,page:1,stay:0,stayEup:null,stayQ:'',food:0,foodEup:null,foodQ:'',visit:0,visitArea:null,visitSrc:null,visitQ:''};
 
 /* ─────────── chrome ─────────── */
 function renderNav(){
@@ -3633,6 +3646,7 @@ function renderHome(){
   +'<button class="btn line" data-post="n1">연말 활동가 포럼 →</button>'
   +'<button class="btn line" data-go="stay">🏡 산청 숙박 찾기 →</button>'
   +'<button class="btn line" data-go="food">🍽️ 산청 맛집 찾기 →</button>'
+  +'<button class="btn line" data-go="visit">🗺️ 산청 가볼만한곳 →</button>'
   +'</div></div></section>';
  /* numbered tabs */
  h+='<nav class="tabs" aria-label="핵심 안내">'+TABS.map(function(t,i){
@@ -4195,7 +4209,7 @@ function mountEditPills(){
    if(target&&el)target.appendChild(el);
  };
  if(state.q.trim())return;
- if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='stay'||state.view==='food'||state.view==='news'||state.view==='reviews'){
+ if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='stay'||state.view==='food'||state.view==='visit'||state.view==='news'||state.view==='reviews'){
   var ph=$('#view .phead'), cr=$('#view .phead .crumb');
   if(ph&&cr){
    var top=document.createElement('div');
@@ -4483,6 +4497,106 @@ document.addEventListener('input',function(e){
  if(e.target&&e.target.id==='foodQ'){state.foodQ=e.target.value;paintFood();}
 });
 
+/* ─────────── 산청가볼만한곳 ─────────── */
+var VISIT=[{"name":"동의보감촌","area":"금서면","cat":"spot","tag":"한방 힐링 · 무릉교 출렁다리","source":"산청군청","desc":"왕산과 필봉산 기슭에 조성된 한방 테마 관광지입니다. 엑스포주제관·산청한의학박물관·한방기체험장·한방테마공원과 무릉교 출렁다리를 함께 둘러볼 수 있습니다. 주제관·박물관 입장료는 어른 2,000원이고 매주 월요일·설·추석 당일은 쉽니다.","links":[["동의보감촌 누리집","https://donguibogam-village.sancheong.go.kr/"],["무장애 여행 코스","https://access.visitkorea.or.kr/cos/detail.do?cotId=cde08391-c1ec-4ec0-a344-8ff605fec250"],["천지일보 기사","https://www.newscj.com/news/articleView.html?idxno=3435907"]]},{"name":"남사예담촌","area":"단성면","cat":"spot","tag":"전통한옥마을 · 흙돌담길","source":"산청군청","desc":"'한국에서 가장 아름다운 마을 1호'로 꼽히는 전통 한옥마을입니다. 국가등록문화유산 옛 담장이 골목마다 이어지고 최씨고택·사양정사 같은 고택과 부부 회화나무가 있습니다. 상시 개방이며 입장료는 없습니다.","links":[["남사예담촌 누리집","http://namsayedam.com/"],["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=aca9abc2-f41e-4170-a50e-843772ec6ac1"],["여행픽 기사","https://www.thetrippick.com/news/articleView.html?idxno=3036"]]},{"name":"대원사·대원사계곡","area":"삼장면","cat":"spot","tag":"사찰 · 계곡 산책로","source":"산청군청","desc":"지리산 천왕봉 동쪽 자락의 비구니 사찰과 계곡입니다. 보물 대원사다층석탑이 있고, 입구 주차장에서 사찰까지 약 2km 대원사계곡을 따라 걷는 길이 이어집니다.","links":[["대원사 누리집","https://www.daewonsa.net/"],["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=5f7835bc-e3ff-40a5-98c3-e8e483c31d48"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2012926"]]},{"name":"지리산 중산리·천왕봉 코스","area":"시천면","cat":"spot","tag":"천왕봉 최단 코스 · 등산","source":"신문·방송","desc":"천왕봉(1,915m)에 오르는 최단 코스로, 중산리탐방지원센터에서 법계사를 거쳐 정상까지 약 5.4km입니다. 오르내림이 가파르고 기상에 따라 탐방로가 통제될 수 있어 출발 전 국립공원 안내를 확인해야 합니다.","links":[["국립공원 지리산","https://www.knps.or.kr/jiri"],["뉴시스 기사","https://news.naver.com/mnews/article/003/0013910563"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2012926"]]},{"name":"황매산","area":"차황면","cat":"spot","tag":"철쭉·억새 고원","source":"산청군청","desc":"합천과 산청 경계의 해발 1,113m 산으로, 정상 부근 고원에 봄 철쭉과 가을 억새가 넓게 펼쳐집니다. 1.2km 무장애나눔길이 조성돼 있고, 미리내파크 오토캠핑장이 있습니다.","links":[["무장애 여행 코스","https://access.visitkorea.or.kr/cos/detail.do?cotId=cde08391-c1ec-4ec0-a344-8ff605fec250"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2012926"],["경상남도 공식 블로그","https://m.blog.naver.com/gnfeel/223827653182"]]},{"name":"정취암","area":"신등면","cat":"spot","tag":"벼랑 암자 · 만월정 전망","source":"신문·방송","desc":"대성산 벼랑에 붙어 선 암자로, 의상대사가 창건했다고 전합니다. 삼성각에서 5분쯤 더 오르면 만월정 너럭바위에서 신등 들판과 겹겹의 산줄기가 내려다보이고, 산신각 탱화는 경상남도 문화재자료로 지정돼 있습니다.","links":[["문화일보 기사","https://www.munhwa.com/article/11622122"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2012926"]]},{"name":"수선사","area":"산청읍","cat":"spot","tag":"연못 정원 사찰","source":"신문·방송","desc":"웅석봉 기슭에 여경 스님이 30여 년 동안 다랑논을 돌로 골라 내 연못 정원으로 가꾼 사찰입니다. 연못 위 나무다리와 3층 카페 '커피와꽃자리'가 사진 명소로 알려졌고, 입장료·주차비는 없습니다.","links":[["한국관광공사 여행지","https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=a6fa7b86-f5fe-4410-9749-75b2772665d5"],["연합뉴스","https://www.yna.co.kr/view/AKR20260521077600052"],["문화일보 기사","https://www.munhwa.com/article/11622122"]]},{"name":"경호강","area":"산청읍·생초면·신안면 일대","cat":"spot","tag":"강변 풍경 · 여름 래프팅","source":"산청군청","desc":"남덕유산과 지리산에서 흘러온 물이 만나 진양호까지 70여 리를 굽이치는 강입니다. 여름철에는 경호강 래프팅이 운영되고, 강변을 따라 산책길과 드라이브 코스가 이어집니다.","links":[["경남신문","https://www.knnews.co.kr/news/articleView.php?idxno=1554406"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2012926"]]},{"name":"생초국제조각공원","area":"생초면","cat":"spot","tag":"조각공원 · 봄 꽃잔디","source":"산청군청","desc":"생초고분군과 어외산성에 인접한 문화예술공원으로, 국내외 현대조각품 20여 점을 야외에 전시합니다. 봄에는 꽃잔디가 공원을 가득 채우고, 상시 개방·무료입니다.","links":[["무장애 여행 코스","https://access.visitkorea.or.kr/cos/detail.do?cotId=cde08391-c1ec-4ec0-a344-8ff605fec250"],["중앙이코노미뉴스","https://www.joongangenews.com/news/articleView.html?idxno=549073"],["경상남도 공식 블로그","https://m.blog.naver.com/gnfeel/223827653182"]]},{"name":"산청박물관","area":"생초면","cat":"spot","tag":"산청 역사·문화 전시","source":"신문·방송","desc":"생초국제조각공원 안에 있어 산청의 지리와 역사, 인물, 가야 문화유산을 전시하는 박물관입니다. 공원 안 화장실이 이곳에 있어 함께 이용합니다.","links":[["중앙이코노미뉴스","https://www.joongangenews.com/news/articleView.html?idxno=549073"],["무장애 여행 코스","https://access.visitkorea.or.kr/cos/detail.do?cotId=cde08391-c1ec-4ec0-a344-8ff605fec250"]]},{"name":"산청한의학박물관","area":"금서면","cat":"spot","tag":"한의학 · 체험 전시","source":"산청군청","desc":"동의보감촌 안에 있는 전국 최초의 한의학 전문 박물관으로, 부산대학교 한의학전문대학원이 운영합니다. 동의보감과 세계 전통의학, 여러 한방 체험 전시를 볼 수 있습니다.","links":[["동의보감촌 누리집","https://donguibogam-village.sancheong.go.kr/"],["무장애 여행 코스","https://access.visitkorea.or.kr/cos/detail.do?cotId=cde08391-c1ec-4ec0-a344-8ff605fec250"]]},{"name":"산청 전 구형왕릉","area":"금서면","cat":"spot","tag":"가야 유적 · 돌무덤","source":"산청군청","desc":"금관가야 마지막 임금 구형왕의 무덤으로 전해지는 돌무덤입니다. 계단처럼 층층이 돌을 쌓은 독특한 구조로, 상시 개방·무료입니다.","links":[["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2016631"],["문화일보 기사","https://www.munhwa.com/article/11622122"]]},{"name":"겁외사","area":"단성면","cat":"spot","tag":"성철스님 생가터 · 사찰","source":"산청군청","desc":"성철스님의 생가터에 세운 사찰로, '시간과 공간을 초월한 절'이라는 뜻을 담고 있습니다. 바로 옆 단성 묵곡생태숲과 7.8km 성철스님 순례길로 이어집니다.","links":[["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=aca9abc2-f41e-4170-a50e-843772ec6ac1"],["뉴스와","https://www.news-wa.com/article/travel/tour-korea/2026/08/29/20260829500018"],["더경남뉴스","https://thegnnews.com/View.aspx?No=3286987"]]},{"name":"목면시배유지","area":"단성면","cat":"spot","tag":"문익점 목화 시배지","source":"산청군청","desc":"고려 말 문익점 선생이 우리나라에서 처음 목화를 재배했다고 전해지는 곳입니다. 목화밭과 전시관, 나라에서 하사한 부민관 등을 볼 수 있습니다.","links":[["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=aca9abc2-f41e-4170-a50e-843772ec6ac1"]]},{"name":"산천재·덕천서원(남명 조식 유적)","area":"시천면","cat":"spot","tag":"선비 유적 · 남명매","source":"산청군청","desc":"조선 중기 유학자 남명 조식 선생이 말년에 제자를 가르치던 산천재와, 제자들이 스승을 기려 세운 덕천서원이 있습니다. 산천재 마당에는 수백 년 된 매화나무 '남명매'가 있습니다.","links":[["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=5f7835bc-e3ff-40a5-98c3-e8e483c31d48"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2016631"]]},{"name":"지리산 둘레길(산청 구간)","area":"산청읍·금서면·단성면·시천면","cat":"spot","tag":"장거리 도보길 · 5개 코스","source":"산청군청","desc":"지리산 800리 길을 잇는 둘레길의 산청 구간은 5개 코스입니다. 단속사지 동서삼층석탑이 있는 7코스(어천~운리)와 산천재·덕천서원이 있는 8코스(운리~사리) 등이 있습니다.","links":[["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=aca9abc2-f41e-4170-a50e-843772ec6ac1"]]},{"name":"내원사·내원계곡","area":"삼장면","cat":"spot","tag":"사찰 · 계곡 · 야영장","source":"산청군청","desc":"장당골과 내원골이 만나는 자리에 있는 사찰로, 반야교를 건너면 비로자나 불상과 고려시대 삼층석탑이 있습니다. 계곡 입구에는 지리산국립공원 내원사 자동차야영장이 있습니다.","links":[["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=5f7835bc-e3ff-40a5-98c3-e8e483c31d48"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2012926"],["국립공원 지리산","https://www.knps.or.kr/jiri"]]},{"name":"늘비축구테마센터","area":"생초면","cat":"spot","tag":"축구 전시·체험","source":"신문·방송","desc":"박항서 전 감독의 고향 생초면, 옛 생초중·고 자리에 문을 연 축구 복합문화공간입니다. 1층 축구 역사 전시·체험시설과 2층 쉼터가 있고, 규격 축구장과 축구테마거리가 이어집니다.","links":[["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2003762"]]},{"name":"지리산 빨치산 토벌전시관","area":"시천면","cat":"spot","tag":"현대사 전시관","source":"신문·방송","desc":"중산관광단지 안에 있는 전시관으로, 한국전쟁 전후 지리산 빨치산의 형성 배경과 생활상을 다룹니다. 야외에는 움집·바위동굴이 복원돼 있고 탱크·장갑차도 전시돼 있습니다.","links":[["중앙이코노미뉴스","https://www.joongangenews.com/news/articleView.html?idxno=549073"]]},{"name":"단계마을 옛 담장","area":"신등면","cat":"spot","tag":"한옥마을 · 옛 담장","source":"신문·방송","desc":"이끼 낀 돌담과 한옥이 이어지는 신등면의 시골 마을입니다. 400년 넘은 완계서원과 기와 솟을대문인 단계초 교문이 있고, 마을 안에 한옥카페 소북과 밀당책방이 있습니다.","links":[["문화일보 기사","https://www.munhwa.com/article/11622122"],["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=2016631"]]},{"name":"대포숲","area":"삼장면","cat":"spot","tag":"계곡 · 숲 · 여름 물놀이","source":"산청군청","desc":"대원사계곡과 내원사계곡 물이 합류하는 지점의 자연 유원지입니다. 물이 맑고 수량이 풍부하며, 물가의 울창한 숲과 얕은 곳부터 깊은 곳까지 다양한 계곡이 있어 여름 피서객이 많이 찾습니다.","links":[["한국관광공사 여행지","https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=59480396-bb3b-44c0-ba8b-4d06622e4b1d"],["더경남뉴스","https://thegnnews.com/View.aspx?No=2898614"]]},{"name":"대명사","area":"단성면","cat":"spot","tag":"사찰 · 봄 꽃잔디","source":"인스타그램","desc":"단성면 강누방목로의 사찰로, 봄이면 꽃잔디가 경내를 가득 채워 'SNS 핫플'로 소개됐습니다. 경상남도 공식 인스타그램이 4월 나들이 사찰로 추천했습니다.","links":[["경상남도 공식 블로그","https://m.blog.naver.com/gnfeel/223827653182"],["경상남도 인스타그램","https://www.instagram.com/gsnd_korea/"]]},{"name":"방목리 카페","area":"단성면","cat":"hot","tag":"지리산 뷰 · 한옥 카페","source":"블로그","desc":"지리산 자락 중턱에 자리한 대형 한옥 카페입니다. 통유리창 너머로 산 능선이 펼쳐지고 하늘계단·천사 날개 등 포토존이 '인생샷' 명소로 알려졌습니다. 수선사·묵곡생태숲·남사예담촌과 가깝습니다.","links":[["인스타그램","https://www.instagram.com/bangmok_ri.cafe/"],["여행을 말하다","https://www.telltrip.com/hotel-food/food/sancheong-county-nature-view-cafe/"],["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EA%B2%BD%EB%82%A8-%EC%82%B0%EC%B2%AD-%EC%B9%B4%ED%8E%98-%EC%B6%94%EC%B2%9C-%EC%A7%80%EB%A6%AC%EC%82%B0-%EB%B7%B0%EB%A7%9B%EC%A7%91-%EB%B0%A9%EB%AA%A9%EB%A6%AC%EC%B9%B4%ED%8E%98-%EB%AA%BD%EC%8B%A4-%EB%B2%84%EC%84%AF%EC%A7%91-%EC%B9%B4%ED%8E%98-%EB%AC%B5%EC%8B%A4--9ab3ada9-cd56-424e-9e91-584e146d3498"]]},{"name":"카페 묵실","area":"단성면","cat":"hot","tag":"버섯집 한옥 카페 · 수제 밀크티","source":"블로그","desc":"흰 벽과 둥근 기와지붕이 동화 속 버섯집을 닮은 한옥 카페입니다. 기름병에 담아 나오는 '묵실기름병밀크티'와 산청 꿀을 올린 카이막 바게트가 대표 메뉴이고, 단성 묵곡생태숲 맞은편에 있습니다.","links":[["인스타그램","https://www.instagram.com/sancheong_muksil/"],["블로그","https://m.blog.naver.com/heyji0303/224252485186"],["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EA%B2%BD%EB%82%A8-%EC%82%B0%EC%B2%AD-%EC%B9%B4%ED%8E%98-%EC%B6%94%EC%B2%9C-%EC%A7%80%EB%A6%AC%EC%82%B0-%EB%B7%B0%EB%A7%9B%EC%A7%91-%EB%B0%A9%EB%AA%A9%EB%A6%AC%EC%B9%B4%ED%8E%98-%EB%AA%BD%EC%8B%A4-%EB%B2%84%EC%84%AF%EC%A7%91-%EC%B9%B4%ED%8E%98-%EB%AC%B5%EC%8B%A4--9ab3ada9-cd56-424e-9e91-584e146d3498"]]},{"name":"카페 산청요","area":"단성면","cat":"hot","tag":"경호강 옆 도예 카페","source":"산청군청","desc":"경호강을 바로 옆에 둔 조용한 카페로, 전시관과 도예체험관을 함께 운영합니다. 넓은 마당과 경호강 풍경, 도자기를 함께 볼 수 있습니다.","links":[["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EA%B2%BD%EB%82%A8-%EC%82%B0%EC%B2%AD-%EC%B9%B4%ED%8E%98-%ED%9E%90%EB%A7%81%EB%90%98%EB%8A%94-%EB%B6%84%EC%9C%84%EA%B8%B0-%EC%B9%B4%ED%8E%98-%EC%82%B0%EC%B2%AD%EC%9A%94--aa07552c-c0f7-479a-88c1-e0b299df0efa"]]},{"name":"로빈갤러리(카페 예담방아)","area":"단성면","cat":"hot","tag":"조형 갤러리 · 물레방아 카페","source":"목화장터 밴드","desc":"남사예담촌 돌담길 끝 물레방아 옆, 조형작가 로빈(노태석)의 갤러리와 카페가 함께 있는 공간입니다. 고재·숯·황토로 만든 작품을 감상하며 수제차를 마실 수 있고, 밴드 회원도 방문 후기를 올렸습니다.","links":[["뉴스N연합 기사","https://www.newsyonhap.com/news/137277"],["삼랑뉴스 기사","https://www.samrangnews.com/news/556582"],["여행픽 기사","https://www.thetrippick.com/news/articleView.html?idxno=3036"],["지리산 목화장터 밴드","https://www.band.us/band/54299828"]]},{"name":"지금이꽃자리","area":"단성면","cat":"hot","tag":"대나무숲 아트샵 카페","source":"산청군청","desc":"남사예담촌 안쪽, 대나무숲을 품은 한옥 카페입니다. 이호신 화백이 이름 짓고 운영하며 그림과 소품을 파는 아트샵이 함께 있고, 통유리창 너머 대나무숲이 포토존입니다.","links":[["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EC%82%B0%EC%B2%AD-%EA%B0%80%EB%B3%BC%EB%A7%8C%ED%95%9C-%EC%95%84%ED%8A%B8%EC%83%B5-%EC%B9%B4%ED%8E%98-%EC%A7%80%EA%B8%88%EC%9D%B4%EA%BD%83%EC%9E%90%EB%A6%AC--c9e4dc6c-d4f4-4d8f-a758-6a5a28ddc388"],["여행픽 기사","https://www.thetrippick.com/news/articleView.html?idxno=3036"],["블로그","https://soilt-garden.tistory.com/entry/%EC%82%B0%EC%B2%AD-%EB%82%A8%EC%82%AC%EC%98%88%EB%8B%B4%EC%B4%8C-%EC%B9%B4%ED%8E%98-%EC%A7%80%EA%B8%88%EC%9D%B4-%EA%BD%83%EC%9E%90%EB%A6%AC-%EB%8C%80%EB%82%98%EB%AC%B4-%EC%88%B2%EC%9D%B4-%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4-%EC%B5%9C%EA%B3%A0%EC%9D%98-%EB%B7%B0"]]},{"name":"순이진이 갤러리","area":"단성면","cat":"hot","tag":"전통염색 공방 갤러리 카페","source":"신문·방송","desc":"남사예담촌 주차장 인근의 한옥 카페로, 전통염색 공방과 갤러리가 결합돼 있습니다. 한옥 마루와 창호지, 염색 작품이 어우러져 전통 무드 사진을 남기기 좋습니다.","links":[["여행픽 기사","https://www.thetrippick.com/news/articleView.html?idxno=3036"]]},{"name":"한옥카페 소북·밀당책방","area":"신등면","cat":"hot","tag":"한옥 북카페 · 독립책방","source":"산청군청","desc":"부여에서 옮겨 온 120년 된 고택을 고친 한옥 카페 '소북'과 작은 책방 '밀당'이 함께 있습니다. 단계딸기라떼가 대표 메뉴이고, 책마다 책방 주인이 손글씨로 쓴 추천 메모가 붙어 있습니다.","links":[["한국관광공사 여행지","https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=1b9157d6-a993-4054-a1fc-faab88eb7289"],["한국관광공사 여행기사","https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=0b46b345-24c1-4488-89df-ea4f27ca0e74"],["문화일보 기사","https://www.munhwa.com/article/11622122"],["인스타그램","https://www.instagram.com/sobookcafe/"]]},{"name":"카페 명동","area":"신안면","cat":"hot","tag":"숲뷰 대형 카페 · 갤러리","source":"산청군청","desc":"산 속 넓은 통창으로 숲을 내려다보는 대형 카페입니다. 1층은 작품을 감상하는 전시 갤러리와 프라이빗 룸 3개, 2층은 소파 좌석 위주의 카페로 꾸며졌습니다.","links":[["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EC%82%B0%EC%B2%AD-%EC%8B%A0%EC%83%81-%EB%8C%80%ED%98%95-%EC%B9%B4%ED%8E%98-%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%EB%B7%B0-%EB%81%9D%ED%8C%90%EC%99%95-%EC%B9%B4%ED%8E%98-%EB%AA%85%EB%8F%99--e3a3fbb8-7d1a-4e45-ba76-3bc1d4d72465"]]},{"name":"리버노트","area":"신안면","cat":"hot","tag":"경호강 리버뷰 대형 카페","source":"산청군청","desc":"경호강이 내려다보이는 3층 대형 카페로, 루프탑이 경호강 뷰 시그니처 자리입니다. 직접 만든 빵과 디저트가 함께 나옵니다.","links":[["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EA%B2%BD%EB%82%A8-%EC%82%B0%EC%B2%AD-%EC%8B%A0%EC%83%81-%EB%94%94%EC%A0%80%ED%8A%B8-%EB%8C%80%ED%98%95%EC%B9%B4%ED%8E%98-%ED%83%81-%ED%8A%B8%EC%9D%B8-%EB%A6%AC%EB%B2%84%EB%B7%B0-%EB%A7%9B%EC%A7%91-%EB%A6%AC%EB%B2%84%EB%85%B8%ED%8A%B8-%EC%B9%B4%ED%8E%98--e3ee7927-1fb8-4f72-8b04-a37dfeef63d6"],["인스타그램","https://www.instagram.com/river.note/"]]},{"name":"남다른 이유","area":"신안면","cat":"hot","tag":"동네 사랑방 카페 · 야간 펍","source":"신문·방송","desc":"원지강변에서 2020년 문을 연 디저트 카페로, 청년모임 '있다'의 아지트이자 동네 사랑방입니다. 수제 마카롱·휘낭시에가 알려졌고, 밤에는 펍 '이유 없는 밤'으로 바뀝니다.","links":[["경남도민일보","https://www.idomin.com/news/articleView.html?idxno=926316"],["지리산이음","https://jirisaneum.org/food/?bmode=view&idx=16774581"],["인스타그램","https://www.instagram.com/namdalnriyou/"]]},{"name":"플래닛커피 산청점","area":"금서면","cat":"hot","tag":"루프탑 · 지리산 밤 디저트","source":"신문·방송","desc":"금서면 한적한 마을의 감성 카페로, 루프탑과 통창 너머로 자연 경치가 보입니다. 지리산 밤라떼·밤톨휘낭시에 같은 지역 재료 디저트가 알려졌고, 소형견은 실내 동반이 됩니다.","links":[["여행을 말하다","https://www.telltrip.com/hotel-food/food/sancheong-county-nature-view-cafe/"],["인스타그램","https://www.instagram.com/planet_coffee_sancheong/"],["블로그","https://m.blog.naver.com/ssunnong/224478327944"],["블로그","https://batwaeraaw.com/36562/"]]},{"name":"카페 다원","area":"금서면","cat":"hot","tag":"동의보감촌 전망 카페","source":"블로그","desc":"동의보감촌 안 언덕 위에 있는 대형 카페입니다. 통유리창 너머 정원과 산 풍경이 넓게 보이고, 산청 특산물과 약재·과자도 함께 팝니다.","links":[["블로그","https://m.blog.naver.com/avoca-dog/224317863990"]]},{"name":"카페 윤슬","area":"생초면","cat":"hot","tag":"향양지 저수지뷰 · 수제 빵","source":"산청군청","desc":"생초면 향양지(저수지) 바로 앞의 카페로, 통유리창과 야외 테이블에서 저수지 풍경을 봅니다. 직접 만든 빵과 케이크가 인기입니다.","links":[["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EA%B2%BD%EB%82%A8-%EC%82%B0%EC%B2%AD-%EC%A0%80%EC%88%98%EC%A7%80%EB%B7%B0%EA%B0%80-%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4-%EC%B9%B4%ED%8E%98-%EC%B9%B4%ED%8E%98%EC%9C%A4%EC%8A%AC--52d79551-96e8-4fe0-b595-ca5630efd6ac"],["네이버 지도","https://map.naver.com/p/entry/place/1454137006"]]},{"name":"환아정","area":"산청읍","cat":"hot","tag":"군청 뒤편 전망 누정","source":"목화장터 밴드","desc":"산청군청 뒤편 언덕에 2022년 다시 세운 누정으로, 1395년 산음현감 심린이 창건했다고 전합니다. 누각에 오르면 산청읍내와 경호강, 둘러싼 산줄기가 한눈에 들어옵니다.","links":[["오마이뉴스 기사","https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003110237"],["해찬솔 블로그","https://haechansol71.tistory.com/2925"],["블로그","https://m.blog.naver.com/jkm501/223936094571"],["지리산 목화장터 밴드","https://www.band.us/band/54299828"]]},{"name":"성심원","area":"산청읍","cat":"hot","tag":"봄 벚꽃 명소 · 만첩홍도","source":"목화장터 밴드","desc":"산청읍 산청대로변의 한센인 복지시설로, 봄이면 대성당 앞 벚꽃과 붉은 겹복사꽃 '만첩홍도'가 장관을 이룹니다. 어르신들이 사시는 공간이라 정숙하게 둘러봐야 하고, 안에 나루터카페가 있습니다.","links":[["오마이뉴스 기사","https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003219122"],["해찬솔 블로그","https://haechansol71.tistory.com/2854"],["지리산 목화장터 밴드","https://www.band.us/band/54299828"]]},{"name":"얼리어스","area":"산청읍","cat":"hot","tag":"브런치 카페 · 베이커리","source":"블로그","desc":"산청군청 근처에 문을 연 브런치 카페로, 이른 아침부터 열어 모닝커피와 샌드위치·파스타·피자를 냅니다. 직접 구운 크루아상·명란 바게트도 팝니다.","links":[["블로그","https://m.blog.naver.com/PostView.naver?blogId=warinthebed&logNo=224129029764"],["다이닝코드","https://www.diningcode.com/profile.php?rid=cFoYniep0ulN"],["네이버 지도","https://map.naver.com/p/entry/place/2046223615"]]},{"name":"카페 감동","area":"시천면","cat":"hot","tag":"곰메리카노 · 시천면 카페","source":"산청군청","desc":"시천면 남명로의 작은 카페로, 곰 모양이 커피에 빠진 '곰메리카노'가 시그니처입니다. 사장님이 직접 만드는 디저트와 계절 음료가 있고 단체 주문도 받습니다.","links":[["산청군 공식 블로그","https://www.welfarehello.com/community/hometownNews/%EA%B2%BD%EB%82%A8-%EC%82%B0%EC%B2%AD-%EA%B7%80%EC%97%BD%EA%B3%A0-%EC%9D%B4%EC%83%89%EC%A0%81%EC%9D%B8-%EC%B9%B4%ED%8E%98-%EA%B0%80%EB%B3%BC%EB%A7%8C%ED%95%9C-%EC%B9%B4%ED%8E%98-%EC%B6%94%EC%B2%9C-%EC%82%B0%EC%B2%AD-%EC%B9%B4%ED%8E%98%EA%B0%90%EB%8F%99--83f99d25-1539-46c4-8e22-94b9d141d623"],["인스타그램","https://www.instagram.com/cafe_gamdong/"]]},{"name":"밤부길","area":"시천면","cat":"hot","tag":"신상 대숲 카페 · 지리산 뷰","source":"신문·방송","desc":"2026년 7월 문을 연 대형 카페로, 대숲과 덕천강, 지리산 능선을 사방 통유리창에 담았습니다. 누각 건축을 본떠 지어 경남신문 '경남의 건축물 기행'에 소개됐습니다.","links":[["경남신문","https://www.knnews.co.kr/news/articleView.php?idxno=1551216"],["블로그","https://blog.naver.com/PostView.naver?blogId=jyjyjy20&logNo=224396623319"]]},{"name":"단성 묵곡생태숲","area":"단성면","cat":"hot","tag":"황톳길 · 맨발 산책","source":"신문·방송","desc":"성철스님 생가 겁외사와 이어지는 14만여㎡ 규모의 생태숲입니다. 2024년 760m 황톳길이 조성돼 맨발로 걷기 좋고, 입장료·주차비가 없습니다.","links":[["뉴스와","https://www.news-wa.com/article/travel/tour-korea/2026/08/29/20260829500018"],["더경남뉴스","https://thegnnews.com/View.aspx?No=3286987"],["파이낸셜뉴스","https://www.fnnews.com/news/202407021022521602"]]},{"name":"원지강변 벚꽃길","area":"신안면","cat":"hot","tag":"강변 벚꽃 산책길","source":"인스타그램","desc":"원지강변을 따라 2km가량 나무데크길이 놓인 산책로로, 봄이면 벚꽃이 만개해 경상남도 공식 인스타그램에 '산청 원지강변 벚꽃' 명소로 소개됐습니다. 강바람을 맞으며 걷기 좋습니다.","links":[["경상남도 공식 블로그","https://m.blog.naver.com/gnfeel/223827653182"],["경상남도 인스타그램","https://www.instagram.com/gsnd_korea/"]]}];
+var VISIT_SRCS=['산청군청','신문·방송','블로그','인스타그램','목화장터 밴드'];
+var VISITTABS=[
+ {key:'spot',k:'Spots',label:'관광지',sub:'공식 안내·보도에서 확인',
+  note:'산청군 공식 누리집·한국관광공사 「대한민국 구석구석」 안내와 신문·방송 보도, 블로그에서 확인한 산청의 관광지 22곳입니다. 2026년 12월 27일 찾아본 자료 기준이고, 입장료·운영시간·휴관일은 방문 전에 공식 안내를 확인해 주세요.'},
+ {key:'hot',k:'Hot Places',label:'핫플레이스',sub:'요즘 화제의 카페·공간·포토스팟',
+  note:'최근 블로그·인스타그램·신문·방송·지리산 목화장터 밴드에서 산청 나들이객에게 화제가 된 카페·공간·산책길·포토스팟 20곳입니다. 영업시간·휴무일은 바뀔 수 있으니 방문 전에 확인해 주세요. 산청맛집소개(식사 중심)와 겹치지 않게 카페·공간·나들이 스팟 위주로 골랐습니다.'}
+];
+function visitTab(){return VISITTABS[state.visit]||VISITTABS[0];}
+function visitList(){return VISIT.filter(function(r){return r.cat===visitTab().key;});}
+function visitAreas(cnt){var extra=Object.keys(cnt).filter(function(a){return EUPS.indexOf(a)<0;});return EUPS.concat(extra).filter(function(e){return cnt[e];});}
+function visitMatch(r,q){
+ if(!q)return true;
+ var hay=(r.name+' '+(r.area||'')+' '+(r.tag||'')+' '+(r.source||'')+' '+(r.desc||'')).toLowerCase();
+ return hay.indexOf(q)>-1;
+}
+function visitCard(r){
+ var h='<article class="fcard vcard">';
+ h+='<div class="sc-top"><span class="sc-eup">'+esc(r.area)+'</span>'
+  +'<span class="sc-badge vtag">'+esc(r.tag)+'</span>'
+  +'<span class="sc-badge vsrc" data-src="'+esc(r.source)+'">'+esc(r.source)+'</span></div>';
+ h+='<h3 class="sc-n">'+esc(r.name)+'</h3>';
+ h+='<p class="sc-sum">'+esc(r.desc)+'</p>';
+ h+='<div class="fc-links">';
+ (r.links||[]).forEach(function(l){h+='<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';});
+ var hasMap=(r.links||[]).some(function(l){return l[1].indexOf('map.naver.com')>-1;});
+ h+=hasMap?'':'<a class="nmap" href="https://map.naver.com/p/search/'+encodeURIComponent(r.name)+'" target="_blank" rel="noopener noreferrer">지도 ↗</a>';
+ return h+'</div></article>';
+}
+function renderVisit(){
+ var t=visitTab();
+ var h=phead('산청가볼만한곳','산청에서 가볼 만한 곳','산청군 공식 누리집·한국관광공사 안내, 신문·방송 보도, 블로그, 인스타그램, 지리산 목화장터 밴드에서 확인한 산청의 관광지와 핫플레이스를 모았습니다. 확인된 사실만 간단히 적었고, 요금·운영시간은 바뀔 수 있으니 방문 전에 각 안내를 확인해 주세요.');
+ h+='<div class="food-tabs visit-tabs" id="visitTabs" role="tablist" aria-label="가볼만한곳 목록"></div>';
+ h+='<div class="cnote" id="visitNote">'+esc(t.note)+'</div>';
+ h+='<p class="stay-dupe">※ 링크 버튼이 피클 앱 화면에서 열리지 않으면, 공개 홈페이지(sancheongnet.github.io)에서 같은 화면을 열어 눌러 주세요.</p>';
+ h+='<div class="stay-q" style="margin-top:16px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m13 13 3.6 3.6" stroke-linecap="round"/></svg>'
+  +'<input id="visitQ" type="search" placeholder="이름·읍면·특징으로 찾기" aria-label="가볼만한곳 검색" autocomplete="off" value="'+esc(state.visitQ||'')+'"></div>';
+ h+='<div class="filters" id="visitAreaChips"></div>';
+ h+='<div class="filters vsrc-chips" id="visitSrcChips"></div>';
+ h+='<p class="count" id="visitCount"></p>';
+ h+='<div class="stay-grid" id="visitCards"></div>';
+ h+='</div>';
+ return h;
+}
+function paintVisit(){
+ var tabs=$('#visitTabs');
+ if(!tabs)return;
+ tabs.innerHTML=VISITTABS.map(function(t,i){
+  return '<button type="button" role="tab" data-visittab="'+i+'" aria-current="'+(state.visit===i)+'">'
+   +'<span class="st-k">'+esc(t.k)+'</span>'+esc(t.label)
+   +'<span class="st-n">'+esc(t.sub)+' · '+VISIT.filter(function(r){return r.cat===t.key;}).length+'곳</span></button>';
+ }).join('');
+ var note=$('#visitNote'); if(note)note.innerHTML=esc(visitTab().note);
+ var list=visitList();
+ var q=(state.visitQ||'').replace(/\s+/g,' ').trim().toLowerCase();
+ var ac=$('#visitAreaChips'), sc=$('#visitSrcChips'), cards=$('#visitCards'), c=$('#visitCount');
+ var baseArea=list.filter(function(r){return visitMatch(r,q)&&(!state.visitSrc||r.source===state.visitSrc);});
+ var acnt={}; baseArea.forEach(function(r){acnt[r.area]=(acnt[r.area]||0)+1;});
+ if(ac)ac.innerHTML='<button type="button" class="chip" data-visitarea="" aria-pressed="'+(state.visitArea===null)+'">읍·면 전체<span class="n">'+baseArea.length+'</span></button>'
+  +visitAreas(acnt).map(function(e){
+    return '<button type="button" class="chip" data-visitarea="'+esc(e)+'" aria-pressed="'+(state.visitArea===e)+'">'+esc(e)+'<span class="n">'+acnt[e]+'</span></button>';
+  }).join('');
+ var baseSrc=list.filter(function(r){return visitMatch(r,q)&&(!state.visitArea||r.area===state.visitArea);});
+ var scnt={}; baseSrc.forEach(function(r){scnt[r.source]=(scnt[r.source]||0)+1;});
+ if(sc)sc.innerHTML='<button type="button" class="chip" data-visitsrc="" aria-pressed="'+(state.visitSrc===null)+'">출처 전체<span class="n">'+baseSrc.length+'</span></button>'
+  +VISIT_SRCS.filter(function(s){return scnt[s];}).map(function(s){
+    return '<button type="button" class="chip" data-visitsrc="'+esc(s)+'" aria-pressed="'+(state.visitSrc===s)+'">'+esc(s)+'<span class="n">'+scnt[s]+'</span></button>';
+  }).join('');
+ var res=list.filter(function(r){
+  if(state.visitArea&&r.area!==state.visitArea)return false;
+  if(state.visitSrc&&r.source!==state.visitSrc)return false;
+  return visitMatch(r,q);
+ });
+ if(c)c.textContent=(state.visitArea?state.visitArea+' · ':'')+(state.visitSrc?state.visitSrc+' · ':'')+(q?'“'+state.visitQ.trim()+'” 검색 ':'')+res.length+'곳';
+ if(!cards)return;
+ if(!res.length){
+  cards.innerHTML='<div class="empty" style="grid-column:1/-1"><b>해당하는 곳이 없습니다</b>다른 읍·면이나 출처, 검색어로 찾아보세요.</div>';
+  return;
+ }
+ var byE={};
+ res.forEach(function(r){(byE[r.area]=byE[r.area]||[]).push(r);});
+ var h='';
+ visitAreas(byE).forEach(function(e){
+  h+='<div class="fg-h">'+esc(e)+'<span>'+byE[e].length+'곳</span></div>'+byE[e].map(visitCard).join('');
+ });
+ cards.innerHTML=h;
+}
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('[data-visittab],[data-visitarea],[data-visitsrc]'):null;
+ if(!el)return;
+ var tb=el.getAttribute('data-visittab');
+ if(tb!==null){state.visit=+tb;state.visitArea=null;state.visitSrc=null;paintVisit();return;}
+ if(el.hasAttribute('data-visitarea')){state.visitArea=el.getAttribute('data-visitarea')||null;paintVisit();return;}
+ state.visitSrc=el.getAttribute('data-visitsrc')||null;paintVisit();
+});
+document.addEventListener('input',function(e){
+ if(e.target&&e.target.id==='visitQ'){state.visitQ=e.target.value;paintVisit();}
+});
+
 function render(){
  returnEditPills();
  renderNav();
@@ -4494,6 +4608,7 @@ function render(){
  else if(state.view==='county'){v.innerHTML=renderCounty();}
  else if(state.view==='stay'){v.innerHTML=renderStay();paintStay();markTarget('화면','산청숙박소개');}
  else if(state.view==='food'){v.innerHTML=renderFood();paintFood();markTarget('화면','산청맛집소개');}
+ else if(state.view==='visit'){v.innerHTML=renderVisit();paintVisit();markTarget('화면','산청가볼만한곳');}
  else if(state.view==='news'){v.innerHTML=renderNews();}
  else if(state.view==='reviews'){v.innerHTML=renderReviews();markTarget('화면','강연 후기');}
  else if(state.view==='paper'){v.innerHTML=renderPaper(state.page);}
@@ -5011,7 +5126,7 @@ window.addEventListener('hashchange',function(){
  if(rm){var ri=-1;for(var k=0;k<RESOURCES.length;k++){if(RESOURCES[k].id===rm[1]){ri=k;break;}}if(ri>-1){state.view='county';state.cat='useful';state.q='';render();openResource(ri);window.scrollTo({top:0});return;}}
  var vh=(location.hash||'').replace(/^#/,'');
  if(vh==='sec-resources'||vh==='resources'){if(!modal.hidden)closeModal();state.view='county';state.cat='useful';state.q='';render();window.scrollTo({top:0});return;}
- if(/^(home|notice|minutes|org|county|stay|food|news|reviews)$/.test(vh)){if(!modal.hidden)closeModal();state.view=vh;if(vh==='county')state.cat=null;state.q='';render();window.scrollTo({top:0});}
+ if(/^(home|notice|minutes|org|county|stay|food|visit|news|reviews)$/.test(vh)){if(!modal.hidden)closeModal();state.view=vh;if(vh==='county')state.cat=null;state.q='';render();window.scrollTo({top:0});}
 });
 /* start */
 var pendingPostId=null;
@@ -5030,7 +5145,7 @@ try{sessionStorage.removeItem('ssn-state');}catch(e){}
  }catch(e){}
  try{
   var vh=(location.hash||'').replace(/^#/,'');
-  if(vh&&/^(home|notice|minutes|org|county|stay|food|news|reviews)$/.test(vh)){state.view=vh;applied=true;}
+  if(vh&&/^(home|notice|minutes|org|county|stay|food|visit|news|reviews)$/.test(vh)){state.view=vh;applied=true;}
   if(vh==='sec-resources'||vh==='resources'){state.view='county';state.cat='useful';applied=true;}
   var rm=/^#res-(.+)$/.exec(location.hash||'');
   if(rm){var ri=-1;for(var rk=0;rk<RESOURCES.length;rk++){if(RESOURCES[rk].id===rm[1]){ri=rk;break;}}if(ri>-1){state.view='county';state.cat='useful';applied=true;pendingResIdx=ri;}}
