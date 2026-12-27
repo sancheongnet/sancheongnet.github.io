@@ -437,6 +437,44 @@ a{color:var(--green);text-decoration:none}
 .sc-badge.vsrc[data-src="인스타그램"]{color:#7a2d52;background:#fbeef4;border-color:#e3b3ca}
 .sc-badge.vsrc[data-src="목화장터 밴드"]{color:#1f5b50;background:#e6f3ef;border-color:#9fcfc5}
 .vcard .fc-links a{white-space:normal}
+/* 민병태의 해외 공정여행소식 */
+.ft-intro{margin:0 0 14px;padding:16px 18px;border:1px solid var(--line);background:var(--surface);line-height:1.85;font-size:13.5px;color:var(--ink-2);word-break:keep-all}
+.ft-intro b{color:var(--ink)}
+.ft-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}
+.ft-order{font-size:12.5px;color:var(--ink-3);margin:0 0 14px}
+.ftcard{padding:0;overflow:hidden}
+.ftcard .ft-body-wrap{padding:15px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ft-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ft-date{font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.ft-badge{font-size:11px;font-weight:700;padding:3px 8px 4px;border:1px solid var(--line-2);white-space:nowrap}
+.ft-badge.plan{color:#7a4b12;background:#fbf4e6;border-color:#dcc08a}
+.ft-badge.review{color:#1f5b50;background:#e6f3ef;border-color:#9fcfc5}
+.ft-title{font-size:1.06rem;line-height:1.45;font-weight:600;margin:0}
+.ft-title a{color:var(--ink);text-decoration:none}
+.ft-title a:hover{color:var(--green);text-decoration:underline}
+.ft-lead{font-size:13px;line-height:1.8;color:var(--ink-2);margin:0;word-break:keep-all}
+.ft-facts{list-style:none;margin:0;padding:0;border-top:1px dashed var(--line)}
+.ft-facts li{font-size:12.5px;line-height:1.65;padding:6px 0 0;color:var(--ink-2);display:flex;gap:8px}
+.ft-facts b{flex:none;min-width:42px;color:var(--green);font-weight:600}
+.ft-thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--surface-2)}
+.ft-thumb.top{border-bottom:1px solid var(--line)}
+.ft-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ft-links a,.ft-links button{font-size:12.5px;font-weight:600;color:var(--green);border:1px solid var(--line-2);background:var(--surface-2);padding:8px 12px;text-decoration:none;cursor:pointer;font-family:inherit}
+.ft-links a:hover,.ft-links button:hover{background:var(--green-soft);border-color:var(--green)}
+.ft-contact{margin:22px 0 10px;padding:14px 16px;border:1px solid var(--line-2);background:var(--surface);font-size:13.5px;line-height:1.9}
+.ft-contact b{color:var(--green)}
+.ft-contact a{color:var(--ink);font-weight:700;text-decoration:none}
+.ft-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+@media(min-width:700px){.ft-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ft-gallery img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.ft-body{margin:10px 0 6px;padding:16px 18px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;line-height:1.95;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ft-body p{margin:0 0 12px}
+.ft-body p:last-child{margin-bottom:0}
+.ft-back{margin:0 0 16px}
+.ft-sect{font-family:'Hahmlet',serif;font-size:1.05rem;font-weight:600;margin:22px 0 8px}
+.ft-band{margin:12px 0 0}
+.ft-band a{display:inline-block;font-size:13px;font-weight:700;color:var(--green);border:1px solid var(--line-2);padding:9px 14px;text-decoration:none;background:var(--surface)}
+.ft-note{font-size:12px;color:var(--ink-3);margin:10px 0 0;line-height:1.7;word-break:break-all}
 
 /* 단체 공식 채널 카드 — 단체소식 목록 맨 위 고정 */
 .orgch{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--green);padding:15px 16px 13px;margin:0 0 20px}
@@ -902,6 +940,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
   <a class="edit-pill" data-edit="stay" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청숙박소개' 화면을 고쳐 주세요: ">✏️ 숙박소개 고치기</a>
   <a class="edit-pill" data-edit="food" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청맛집소개' 화면을 고쳐 주세요: ">✏️ 맛집소개 고치기</a>
   <a class="edit-pill" data-edit="visit" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청가볼만한곳' 화면을 고쳐 주세요: ">✏️ 가볼만한곳 고치기</a>
+  <a class="edit-pill" data-edit="fairtravel" href="prompt:지속가능발전 산청네트워크 홈페이지 '민병태의 해외 공정여행소식' 화면을 고쳐 주세요: ">✏️ 해외 공정여행 고치기</a>
   <a class="edit-pill" data-edit="news" href="prompt:지속가능발전 산청네트워크 홈페이지 '월간 소식지' 화면을 고쳐 주세요: ">✏️ 소식지 고치기</a>
   <a class="edit-pill" data-edit="reviews" href="prompt:지속가능발전 산청네트워크 홈페이지 '강연 후기' 화면을 고쳐 주세요: ">✏️ 강연 후기 고치기</a>
   <a class="edit-pill" data-edit="paper" href="prompt:지속가능발전 산청네트워크 홈페이지 '11월호 웹신문' 화면을 고쳐 주세요: ">✏️ 웹신문 고치기</a>
@@ -934,6 +973,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
         <a href="#" data-go="stay">산청숙박소개</a>
         <a href="#" data-go="food">산청맛집소개</a>
         <a href="#" data-go="visit">산청가볼만한곳</a>
+        <a href="#" data-go="fairtravel">해외 공정여행</a>
         <a href="#" data-go="news">월간 소식지</a>
       </div>
     </div>
@@ -3277,6 +3317,7 @@ var NAV=[
  {id:'stay',label:'산청숙박소개',en:'Stay'},
  {id:'food',label:'산청맛집소개',en:'Food'},
  {id:'visit',label:'산청가볼만한곳',en:'Visit'},
+ {id:'fairtravel',label:'해외 공정여행',en:'Fair Travel'},
  {id:'news',label:'월간 소식지',en:'Monthly'},
  {id:'reviews',label:'강연 후기',en:'Review'}
 ];
@@ -3507,7 +3548,7 @@ var GUIDE=[
  {no:'03',t:'목화장터 밴드 연계',d:'회원 5,000명이 넘는 네이버 밴드 ‘지리산목화장터’에서 매일 매물과 소식을 나눕니다. 홈페이지 소식과 함께 봐 주세요.',act:'org:mokhwa',link:'목화장터 소식'},
  {no:'04',t:'수정 의견 보내기',d:'메뉴 이름과 순서, 사진과 글귀까지 이 화면은 계속 고쳐 갑니다. 불편한 점을 알려 주세요.',act:'prompt',link:'의견 보내기'}
 ];
-var state={view:'home',org:null,cat:null,minutesYear:'all',minutesMonth:'all',q:'',tab:0,page:1,stay:0,stayEup:null,stayQ:'',food:0,foodEup:null,foodQ:'',visit:0,visitArea:null,visitSrc:null,visitQ:''};
+var state={view:'home',org:null,cat:null,minutesYear:'all',minutesMonth:'all',q:'',tab:0,page:1,stay:0,stayEup:null,stayQ:'',food:0,foodEup:null,foodQ:'',visit:0,visitArea:null,visitSrc:null,visitQ:'',fairtravel:0,fairtravelOpen:null};
 
 /* ─────────── chrome ─────────── */
 function renderNav(){
@@ -4209,7 +4250,7 @@ function mountEditPills(){
    if(target&&el)target.appendChild(el);
  };
  if(state.q.trim())return;
- if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='stay'||state.view==='food'||state.view==='visit'||state.view==='news'||state.view==='reviews'){
+ if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='stay'||state.view==='food'||state.view==='visit'||state.view==='fairtravel'||state.view==='news'||state.view==='reviews'){
   var ph=$('#view .phead'), cr=$('#view .phead .crumb');
   if(ph&&cr){
    var top=document.createElement('div');
@@ -4597,6 +4638,74 @@ document.addEventListener('input',function(e){
  if(e.target&&e.target.id==='visitQ'){state.visitQ=e.target.value;paintVisit();}
 });
 
+/* ─────────── 민병태의 해외 공정여행소식 ─────────── */
+var FT=[{"id":"ft426465473","no":"426465473","date":"2026-11-07","dateText":"2026년 11월 7일","cat":"plan","title":"계림·팔각채 이지트레킹 + 관광 4박6일 — 145만원(김해 출발)","lead":"세계자연유산 계림과 팔각채를 가볍게 걷는 「이지트레킹 + 관광 4박6일」 일정입니다. 쇼핑·옵션·팁 없는 노쇼핑·노옵션·노팁 여행으로 인솔자가 함께합니다. 10명 이상이면 단체할인으로 김해 출발 135만원, 인천 출발 150만원이라고 안내했습니다(11월 15일까지).","facts":[["일정","4박6일 · 김해 출발"],["비용","145만원 · 10명 이상 단체할인 시 김해 135만원, 인천 150만원(11.15까지)"],["조건","노쇼핑 · 노옵션 · 노팁 · 인솔자 동행"]],"text":"[세계자연유산] 계림, 팔각채 [이지트레킹] + 관광 4박6일\n단돈 145만원(김해출발)으로 가는 노쇼핑노옵션노팁 \n[품격 계림, 팔각채 트레킹, 관광] + 인솔자\n10명이상 단체할인 135만원(김해),150만원(인천)-11.15까지","nPhoto":18,"photos":[{"key":"ft426465473-1","pub":"images/fairtravel/426465473-1.jpg"},{"key":"ft426465473-2","pub":"images/fairtravel/426465473-2.jpg"},{"key":"ft426465473-3","pub":"images/fairtravel/426465473-3.jpg"},{"key":"ft426465473-4","pub":"images/fairtravel/426465473-4.jpg"},{"key":"ft426465473-5","pub":"images/fairtravel/426465473-5.jpg"},{"key":"ft426465473-6","pub":"images/fairtravel/426465473-6.jpg"},{"key":"ft426465473-7","pub":"images/fairtravel/426465473-7.jpg"},{"key":"ft426465473-8","pub":"images/fairtravel/426465473-8.jpg"}],"band":"https://band.us/band/54299828/post/426465473"},{"id":"ft426465592","no":"426465592","date":"2026-11-18","dateText":"2026년 11월 18일","cat":"review","title":"사천성 여행 — 청두 콴쟈이샹즈·러산 낙산대불","lead":"2026년 10월 30일부터 다녀온 사천성 여행의 기록입니다. 청두의 옛 거리 콴쟈이샹즈(宽窄巷子)와 사천연극 변검 공연, 러산의 동방불도(東方佛都)와 낙산대불을 소개합니다. 낙산대불은 높이 71m의 붉은 사암 절벽을 깎아 만든 석조 미륵 마애불로, 어메이산(아미산)과 함께 유네스코 세계문화유산에 등록된 곳이라고 전합니다.","facts":[["여행지","중국 사천성 청두·러산"],["시기","2026.10.30~"],["코스","콴쟈이샹즈 · 동방불도 · 낙산대불"]],"text":"#26.10.30~사천성여행\n#관작항자 - 중국 남방의 실크로드 시발점\n#사천식[훠궈]\n청두(成都)의 과거와 현재를 함께 볼 수 있는 여행에서 빼놓을 수 없는 청나라 전통건축의 진리옛거리인 콴쟈이샹즈(宽窄巷子).\n전통 공연을 하는 찻집들이 많은데, 이 곳에서 제일 내세우는 것은 사천연극 변검 (川剧变脸) 공연이다. \n#동방불도(東方佛都) \n쓰촨성 러산시(낙산시) 낙산대불 인근에 조성된 대형 불교 테마 공원이자 석굴 단지. 94년에 개장한 현대적 테마형 문화 유적 구역으로, 고대 석굴 양식과 현대 조각 기법을 결합한 거대하고 장엄한 불상들을 건립했다\n#낙산대불\n713년 당나라 승려 해통이 거센 물살로 인한 수난을 막기 위해 착공 약90년이 걸린 803년에 완공했다. 1996년 어메이산(아미산)과 함께 유네스코 세계문화유산으로 등록된 71m 높이의 붉은 사암 절벽을 깎아 만든 세계 최대규모의 석조 미륵 마애불이다.\n#출사표(出師表)\n본래 군대를 일으켜 나갈 때 그 뜻을 적어 임금에게 올리던 글을 의미한다. 현대에는 어떤 중대한 일이나 도전을 시작하기 전 각오와 포부를 밝히는 것을 비유적으로 표현할 때 사용. 삼국시대 촉나라의 재상 제갈량이 북벌을 앞두고 황제 유선에게 올린 상소문에서 유래","nPhoto":42,"photos":[{"key":"ft426465592-1","pub":"images/fairtravel/426465592-1.jpg"},{"key":"ft426465592-2","pub":"images/fairtravel/426465592-2.jpg"},{"key":"ft426465592-3","pub":"images/fairtravel/426465592-3.jpg"},{"key":"ft426465592-4","pub":"images/fairtravel/426465592-4.jpg"},{"key":"ft426465592-5","pub":"images/fairtravel/426465592-5.jpg"},{"key":"ft426465592-6","pub":"images/fairtravel/426465592-6.jpg"},{"key":"ft426465592-7","pub":"images/fairtravel/426465592-7.jpg"},{"key":"ft426465592-8","pub":"images/fairtravel/426465592-8.jpg"}],"band":"https://band.us/band/54299828/post/426465592"},{"id":"ft426465601","no":"426465601","date":"2026-11-19","dateText":"2026년 11월 19일","cat":"plan","title":"매리설산 이지트레킹·샹그릴라 6박7일 — 12.12~12.18, 250만원","lead":"보통 체력이면 누구나 가능한 매리설산 이지트레킹을 12월 12일부터 진행하는 모집 글입니다. 출발이 확정되어 6명 이내 소수로 단독 인솔한다고 합니다. 위뻥마을·삥후·따리(숭성사삼탑·따리고성)·호도협·리장고성·운삼평 등을 둘러보는 6박7일 일정이고 비용은 250만원입니다.","facts":[["일정","2026.12.12~12.18 · 6박7일"],["비용","250만원"],["인원","출발확정 · 총 6명 이내 · 단독 인솔"],["코스","위뻥마을 · 삥후 · 따리 · 매리설산 · 호도협 · 리장고성 · 운삼평"]],"text":"보통 체력이면 누구나 가능한\n26년 매리설산 이지트레킹을 12.12 진행합니다.\n출발확정 소수 총 6명이내로 진행합니다 \n#위뻥마을(상위뻥,하위뻥)  \n#삥후  #따리숭성사삼탑崇圣寺三塔/따리고성\n#매리설산梅里雪山  #몸풀기:호도협   #리장고성,운삼평...\n#26.12.12~12.18매리설산,샹그릴라6박7일단독(250만원)","nPhoto":50,"photos":[{"key":"ft426465601-1","pub":"images/fairtravel/426465601-1.jpg"},{"key":"ft426465601-2","pub":"images/fairtravel/426465601-2.jpg"},{"key":"ft426465601-3","pub":"images/fairtravel/426465601-3.jpg"},{"key":"ft426465601-4","pub":"images/fairtravel/426465601-4.jpg"},{"key":"ft426465601-5","pub":"images/fairtravel/426465601-5.jpg"},{"key":"ft426465601-6","pub":"images/fairtravel/426465601-6.jpg"},{"key":"ft426465601-7","pub":"images/fairtravel/426465601-7.jpg"},{"key":"ft426465601-8","pub":"images/fairtravel/426465601-8.jpg"}],"band":"https://band.us/band/54299828/post/426465601"},{"id":"ft426465767","no":"426465767","date":"2026-12-02","dateText":"2026년 12월 2일","cat":"plan","title":"라다크 — 북인도 히말라야·티베트가 만나는 고원","lead":"북인도 히말라야와 중국 티베트가 만나는 라다크(레·판공초) 여행을 함께할 분을 찾는 글입니다. 7월의 12~23도 서늘한 날씨를 좋은 휴가지로 소개하며, 최고의 현지여행사와 가성비 좋게 함께하고 싶다고 합니다. 금액은 450만원이고, 15명 출발을 전제로 10분께는 420만원이라고 안내했습니다.","facts":[["여행지","북인도 라다크(레 Leh · 판공초 Pangongtso)"],["시기","7월 (12~23도)"],["비용","450만원 · 15명 출발 전제로 10분께 420만원"]],"text":"북인도 히말라야와 중국 티벳이 만나는《라다크》\n거친 산자락이 품어 안은 고요한 평원,\n구름위 설산과 호수...\n\n요즘 여행을 좀 간다는 분들의 로망지가 됐습니다.\n12~23도의 써늘한 7월, 좋은 휴가지가 될 것입니다\n혜초, 참좋은,인도로..반드시 비교..\n최고의 현지여행사와 최고 가성비로 함께하고 하고 싶습니다. \n금액450만원(15명 출발 전제로 10분께 420만원)\n#라다크Ladakh\n#레Leh\n#판공초Pangongtso","nPhoto":36,"photos":[{"key":"ft426465767-1","pub":"images/fairtravel/426465767-1.jpg"},{"key":"ft426465767-2","pub":"images/fairtravel/426465767-2.jpg"},{"key":"ft426465767-3","pub":"images/fairtravel/426465767-3.jpg"},{"key":"ft426465767-4","pub":"images/fairtravel/426465767-4.jpg"},{"key":"ft426465767-5","pub":"images/fairtravel/426465767-5.jpg"},{"key":"ft426465767-6","pub":"images/fairtravel/426465767-6.jpg"},{"key":"ft426465767-7","pub":"images/fairtravel/426465767-7.jpg"},{"key":"ft426465767-8","pub":"images/fairtravel/426465767-8.jpg"}],"band":"https://band.us/band/54299828/post/426465767"},{"id":"ft426465874","no":"426465874","date":"2026-12-12","dateText":"2026년 12월 12일","cat":"plan","title":"계림·양삭 4박6일 — 1.16~21, 김해 출발","lead":"그림 같은 산수화 풍경의 계림·양삭을 다녀오는 1월 16일~21일 4박6일 일정입니다. 김해에서 출발해 12명 이하로 다녀오며, 국내 최저가에 도전하는 노쇼핑·노옵션·노팁 여행이라고 안내했습니다. 계림은 이강(漓江)과 함께 세계자연유산으로 지정된 중국 남방 카르스트 지형의 대표 절경입니다.","facts":[["일정","1.16~21 · 4박6일"],["출발","김해 출발 · 12명 이하"],["조건","노쇼핑 · 노옵션 · 노팁"]],"text":"그림같은 산수화 풍경 \n계림/양삭 \n국내최저가 도전\n노쇼핑노옵션노팁/1.16~21/4박6일/김해출발/\n12명이하 출발\n\n계림은 '계수나무 숲'이라는 뜻을 가지며, 예로부터 시인과 화가들에게 영감을 준 천하 제일의 절경으로 알려져 있다.\n이 지역은 약 3만 6,000여 개의 독특한 형태의 기암괴석과 봉우리들이 병풍처럼 둘러싸고 있는 전형적인 카르스트 지형.\n계림은 중국 남방 카르스트의 확장 등재에 포함되었으며, 이강(漓江)과 함께 세계자연유산으로 지정되어 있다","nPhoto":9,"photos":[{"key":"ft426465874-1","pub":"images/fairtravel/426465874-1.jpg"},{"key":"ft426465874-2","pub":"images/fairtravel/426465874-2.jpg"},{"key":"ft426465874-3","pub":"images/fairtravel/426465874-3.jpg"},{"key":"ft426465874-4","pub":"images/fairtravel/426465874-4.jpg"},{"key":"ft426465874-5","pub":"images/fairtravel/426465874-5.jpg"},{"key":"ft426465874-6","pub":"images/fairtravel/426465874-6.jpg"},{"key":"ft426465874-7","pub":"images/fairtravel/426465874-7.jpg"},{"key":"ft426465874-8","pub":"images/fairtravel/426465874-8.jpg"}],"band":"https://band.us/band/54299828/post/426465874"},{"id":"ft426465973","no":"426465973","date":"2026-12-20","dateText":"2026년 12월 20일","cat":"plan","title":"스페인·포르투갈 5월 초 황금연휴 — 630만원","lead":"30명씩 떼로 몰려다니는 유럽 패키지 대신, 기획력 있는 일정과 동선으로 꿈의 스페인·포르투갈 여행을 만들었다는 안내입니다. 5월 초 황금연휴에 “무조건 출발”이며 금액은 630만원이라고 적었습니다. 유럽여행의 깊이와 안목을 높여 드리겠다는 민병태 님의 생각이 담긴 글입니다.","facts":[["일정","5월 초 황금연휴"],["비용","630만원"],["비고","무조건 출발"]],"text":"판에 박아 찍어낸 일정, 쇼핑과 옵션 몇개씩 몰아넣어 사람 바보 만드는 유럽여행에 아직도 환상과 꿈을 가지고 계십니까?\n내돈 내고 가는 여행을 눈치나 보고 남는거는 어차피 사진아이가? 30명씩 떼로 몰려다니는 유럽 패키지 여행을 고수하고 계십니까?\n\n여러분의 유럽여행의 깊이와 안목 아니 수준을 높여 드리겠습니다.\n\n5월초 황금연휴에 기획력 있는 일정과 동선으로 꿈의 스페인, 포르투칼 여행을 만들었습니다. 무조건 출발입니다.\n금액은 630만원입니다","nPhoto":19,"photos":[{"key":"ft426465973-1","pub":"images/fairtravel/426465973-1.jpg"},{"key":"ft426465973-2","pub":"images/fairtravel/426465973-2.jpg"},{"key":"ft426465973-3","pub":"images/fairtravel/426465973-3.jpg"},{"key":"ft426465973-4","pub":"images/fairtravel/426465973-4.jpg"},{"key":"ft426465973-5","pub":"images/fairtravel/426465973-5.jpg"},{"key":"ft426465973-6","pub":"images/fairtravel/426465973-6.jpg"},{"key":"ft426465973-7","pub":"images/fairtravel/426465973-7.jpg"},{"key":"ft426465973-8","pub":"images/fairtravel/426465973-8.jpg"}],"band":"https://band.us/band/54299828/post/426465973"},{"id":"ft426466019","no":"426466019","date":"2026-12-25","dateText":"2026년 12월 25일","cat":"review","title":"리장 백사고진·수허고진 — 옥룡설산이 보이는 한적한 옛 마을","lead":"리장(여강)의 백사고진(白沙古镇)과 수허고진을 다녀온 후기입니다. 백사고진은 나시족의 초기 정착지이자 리장 통치 세력인 나무 목씨 가문의 발상지로, 리장 도심에서 약 10km 떨어져 있어 리장고성보다 한적하고 소박한 분위기라고 전합니다. 수허고진은 차마고도의 흔적과 나시족 전통 풍습이 남아 있는 고즈넉한 옛 마을입니다.","facts":[["여행지","운남성 리장 백사고진·수허고진"],["특징","옥룡설산 전경 · 차마고도 흔적"]],"text":"운남성 리장(여강)의 백사고진(白沙古镇)은 나시족의 초기 정착지이자 리장 내 고성 중 가장 오래된 마을로, 옥룡설산의 풍경을 가까이서 감상할 수 있는 곳으로 나시족의 초기 거주지이자 리장 통치 세력인 나무목씨 가문의 발상지로 알려져 있다.마을 규모가 작고 리장 도심에서 약 10km 정도 떨어져 있어, 리장고성이나 수허고진에 비해 상대적으로 한적하고 소박한 분위기를 띈다. 옥룡설산과 가까워 설산 전경을 감상하기 좋다.수허 고진(Shuhe Ancient Town)은차마고도의 흔적과 나시족의 전통 풍습이 고스란히 보존된 고즈넉한 옛 마을로 이맘때면 늦가을의 풍취나 정취가 나지만..상업적인 가계들로 문전성시를 이루는 리장고성과는 차이가 있다.","nPhoto":33,"photos":[{"key":"ft426466019-1","pub":"images/fairtravel/426466019-1.jpg"},{"key":"ft426466019-2","pub":"images/fairtravel/426466019-2.jpg"},{"key":"ft426466019-3","pub":"images/fairtravel/426466019-3.jpg"},{"key":"ft426466019-4","pub":"images/fairtravel/426466019-4.jpg"},{"key":"ft426466019-5","pub":"images/fairtravel/426466019-5.jpg"},{"key":"ft426466019-6","pub":"images/fairtravel/426466019-6.jpg"},{"key":"ft426466019-7","pub":"images/fairtravel/426466019-7.jpg"},{"key":"ft426466019-8","pub":"images/fairtravel/426466019-8.jpg"}],"band":"https://band.us/band/54299828/post/426466019"},{"id":"ft426466029","no":"426466029","date":"2026-12-26","dateText":"2026년 12월 26일","cat":"review","title":"리장고성(丽江古城)의 낮과 밤","lead":"리장고성의 낮과 밤을 담은 후기입니다. 먼발치 옥룡설산의 눈 녹은 물이 구시가로 흘러들고, 목조 건축과 불교·도교 불상, 소수민족의 리장 벽화가 남아 있다고 전합니다. 1997년 세계유산으로 등록되어 중국의 대표 관광지가 되었지만, 이제는 고즈넉한 정취보다 상인과 상가, 관광객들로 붐빈다고 적었습니다.","facts":[["여행지","운남성 리장고성(丽江古城)"],["등록","1997년 유네스코 세계유산"]],"text":"리장고성(丽江古城)의 낮과 밤은 화려하다.\n\n먼발치 옥룡설산(玉龙雪山)의 눈 녹은 물이 리장고성의 구시가로 흘러든다. 건축물의 대부분이 목조다. 불교나 도교의 불상도 있고, 소수민족에 의해서 만들어진 리장 벽화가 남아있다. 남송 시대의 토사(토착관리), ‘목씨’에 의한 성벽도 남아 있었지만 1996년에 일어난 지진으로 붕괴되었다.\n1997년 12월 3일 세계유산으로 등록되어 1996년에 발생한 지진 피해가 빠르게 복구 되어 중국의 대표관광지로 자리 잡았다.\n\n이제는 고즈늑한 정취는 찿기 힘들고 손님을 잡기 위한 상인과 상가들만 즐비하다. 각국, 각지방의 관광객들로 넘쳐나고 어지럽게 붐빈다.","nPhoto":40,"photos":[{"key":"ft426466029-1","pub":"images/fairtravel/426466029-1.jpg"},{"key":"ft426466029-2","pub":"images/fairtravel/426466029-2.jpg"},{"key":"ft426466029-3","pub":"images/fairtravel/426466029-3.jpg"},{"key":"ft426466029-4","pub":"images/fairtravel/426466029-4.jpg"},{"key":"ft426466029-5","pub":"images/fairtravel/426466029-5.jpg"},{"key":"ft426466029-6","pub":"images/fairtravel/426466029-6.jpg"},{"key":"ft426466029-7","pub":"images/fairtravel/426466029-7.jpg"},{"key":"ft426466029-8","pub":"images/fairtravel/426466029-8.jpg"}],"band":"https://band.us/band/54299828/post/426466029"}];
+var FTTABS=[{key:'all',label:'전체',en:'All'},{key:'plan',label:'일정·비용',en:'Plan'},{key:'review',label:'여행 후기',en:'Review'}];
+function ftBadge(c){return c==='plan'?'일정·비용':'여행 후기';}
+function ftImg(ph){return (window.ORGPICS_IMG&&window.ORGPICS_IMG[ph.key])||ph.pub;}
+function ftList(){return FT.filter(function(p){return state.fairtravel===0||(state.fairtravel===1&&p.cat==='plan')||(state.fairtravel===2&&p.cat==='review');});}
+function ftContact(){
+ return '<div class="ft-contact"><div><b>[이름]</b> 산청공정여행민병태</div><div><b>[휴대전화]</b> <a href="tel:01093102238">010-9310-2238</a></div></div>';
+}
+function ftCard(p){
+ var h='<article class="fcard ftcard">';
+ h+='<img class="ft-thumb top" loading="lazy" src="'+esc(ftImg(p.photos[0]))+'" alt="'+esc(p.title)+' 대표 사진">';
+ h+='<div class="ft-body-wrap">';
+ h+='<div class="ft-top"><span class="ft-date">'+esc(p.dateText)+'</span><span class="ft-badge '+p.cat+'">['+ftBadge(p.cat)+']</span></div>';
+ h+='<h3 class="ft-title"><a href="#fairtravel" data-ftopen="'+p.id+'">['+ftBadge(p.cat)+'] '+esc(p.title)+'</a></h3>';
+ h+='<p class="ft-lead">'+esc(p.lead)+'</p>';
+ if(p.facts&&p.facts.length){h+='<ul class="ft-facts">'+p.facts.map(function(f){return '<li><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></li>';}).join('')+'</ul>';}
+ h+='<div class="ft-links"><button type="button" data-ftopen="'+p.id+'">자세히 보기 →</button><a href="'+esc(p.band)+'" target="_blank" rel="noopener noreferrer">밴드 원글 보기 ↗</a></div>';
+ h+='</div></article>';
+ return h;
+}
+function renderFairtravel(){
+ var op=null;
+ if(state.fairtravelOpen){FT.forEach(function(p){if(p.id===state.fairtravelOpen)op=p;});}
+ if(op)return renderFTDetail(op);
+ var h=phead('민병태의 해외 공정여행소식','함께 떠나고 싶은 해외 공정여행 소식','산청에서 공정여행을 이끌어 오신 민병태 님(산청공정여행민병태)이 지리산 목화장터 밴드에 올려 주신 해외 공정여행 일정과 여행 후기를 모았습니다. 여행 스케줄과 비용이 담긴 글은 [일정·비용], 다녀온 이야기는 [여행 후기]로 표시했습니다. 관심 가는 여행이 있으면 편하게 전화로 문의해 보세요.');
+ h+='<div class="ft-intro"><b>해외 공정여행에 관심 있으신가요?</b> 민병태 님이 직접 기획하고 인솔하는 해외 여행의 일정·비용 안내와 다녀온 후기를 과거 글부터 최신순으로 정리했습니다. 함께 가고 싶은 여행이 있다면 아래 전화번호로 문의하세요.<br><b>[이름]</b> 산청공정여행민병태 &nbsp;·&nbsp; <b>[휴대전화]</b> <a href="tel:01093102238" style="color:var(--green);font-weight:700;text-decoration:none">010-9310-2238</a></div>';
+ h+='<div class="food-tabs ft-tabs" id="ftTabs" role="tablist" aria-label="해외 공정여행 소식 목록"></div>';
+ h+='<p class="ft-order">과거부터 최신순으로 정리했습니다. 글을 누르면 원문 전문과 사진을 볼 수 있습니다.</p>';
+ h+='<div class="stay-grid" id="ftCards"></div>';
+ h+=ftContact();
+ h+='<p class="ft-note">※ 밴드 원글은 회원만 볼 수 있는 경우가 있어, 원문 전문과 사진은 이 홈페이지에 그대로 실었습니다.</p>';
+ h+='</div>';
+ return h;
+}
+function renderFTDetail(p){
+ var h=phead('민병태의 해외 공정여행소식','['+ftBadge(p.cat)+'] '+p.title,p.lead);
+ h+='<p class="count">'+esc(p.dateText)+' · 지리산 목화장터 밴드 민병태 님 글</p>';
+ h+='<p class="ft-back"><button type="button" class="btn line" data-ftback="1">← 목록으로</button> <span class="ft-badge '+p.cat+'">['+ftBadge(p.cat)+']</span></p>';
+ if(p.facts&&p.facts.length){h+='<ul class="ft-facts">'+p.facts.map(function(f){return '<li><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></li>';}).join('')+'</ul>';}
+ h+='<h3 class="ft-sect">여행 사진</h3><div class="ft-gallery">'+p.photos.map(function(ph,i){return '<img loading="lazy" src="'+esc(ftImg(ph))+'" alt="'+esc(p.title)+' 사진 '+(i+1)+'">';}).join('')+'</div>';
+ h+='<h3 class="ft-sect">밴드 원문 전문</h3><div class="ft-body">'+p.text.split(/\n+/).filter(function(x){return x.trim();}).map(function(x){return '<p>'+linkify(x)+'</p>';}).join('')+'</div>';
+ h+=ftContact();
+ h+='<p class="ft-band"><a href="'+esc(p.band)+'" target="_blank" rel="noopener noreferrer">밴드 원글 보기 ↗</a></p>';
+ h+='<p class="ft-note">밴드 원글 주소: '+esc(p.band)+'</p>';
+ h+='</div>';
+ return h;
+}
+function paintFT(){
+ var tabs=$('#ftTabs'); if(!tabs)return;
+ tabs.innerHTML=FTTABS.map(function(t,i){
+  var n=i===0?FT.length:FT.filter(function(p){return (i===1&&p.cat==='plan')||(i===2&&p.cat==='review');}).length;
+  return '<button type="button" role="tab" data-fttab="'+i+'" aria-current="'+(state.fairtravel===i)+'"><span class="st-k">'+esc(t.en)+'</span>'+esc(t.label)+'<span class="st-n">'+n+'편</span></button>';
+ }).join('');
+ var cards=$('#ftCards'); if(!cards)return;
+ var list=ftList();
+ if(!list.length){cards.innerHTML='<div class="empty" style="grid-column:1/-1"><b>해당하는 글이 없습니다</b>다른 분류를 골라 보세요.</div>';return;}
+ cards.innerHTML=list.map(ftCard).join('');
+}
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('[data-fttab],[data-ftopen],[data-ftback]'):null;
+ if(!el)return;
+ if(el.hasAttribute('data-fttab')){state.fairtravel=+el.getAttribute('data-fttab');paintFT();return;}
+ if(el.hasAttribute('data-ftback')){state.fairtravelOpen=null;render();window.scrollTo({top:0});return;}
+ var id=el.getAttribute('data-ftopen');
+ if(id){state.fairtravelOpen=id;render();window.scrollTo({top:0});}
+});
+
 function render(){
  returnEditPills();
  renderNav();
@@ -4609,6 +4718,7 @@ function render(){
  else if(state.view==='stay'){v.innerHTML=renderStay();paintStay();markTarget('화면','산청숙박소개');}
  else if(state.view==='food'){v.innerHTML=renderFood();paintFood();markTarget('화면','산청맛집소개');}
  else if(state.view==='visit'){v.innerHTML=renderVisit();paintVisit();markTarget('화면','산청가볼만한곳');}
+ else if(state.view==='fairtravel'){v.innerHTML=renderFairtravel();paintFT();markTarget('화면','민병태의 해외 공정여행소식');}
  else if(state.view==='news'){v.innerHTML=renderNews();}
  else if(state.view==='reviews'){v.innerHTML=renderReviews();markTarget('화면','강연 후기');}
  else if(state.view==='paper'){v.innerHTML=renderPaper(state.page);}
@@ -4624,6 +4734,7 @@ function go(view,opts){
  state.q='';
  state.view=view;
  if(view==='org'){state.org=opts.org||null;}
+ if(view==='fairtravel'){state.fairtravelOpen=null;}
  if(view==='county'){state.cat=opts.cat||null;}
  closeDrawer();
  var hd=$('#hd'); if(hd)hd.classList.remove('open');
@@ -5126,7 +5237,7 @@ window.addEventListener('hashchange',function(){
  if(rm){var ri=-1;for(var k=0;k<RESOURCES.length;k++){if(RESOURCES[k].id===rm[1]){ri=k;break;}}if(ri>-1){state.view='county';state.cat='useful';state.q='';render();openResource(ri);window.scrollTo({top:0});return;}}
  var vh=(location.hash||'').replace(/^#/,'');
  if(vh==='sec-resources'||vh==='resources'){if(!modal.hidden)closeModal();state.view='county';state.cat='useful';state.q='';render();window.scrollTo({top:0});return;}
- if(/^(home|notice|minutes|org|county|stay|food|visit|news|reviews)$/.test(vh)){if(!modal.hidden)closeModal();state.view=vh;if(vh==='county')state.cat=null;state.q='';render();window.scrollTo({top:0});}
+ if(/^(home|notice|minutes|org|county|stay|food|visit|fairtravel|news|reviews)$/.test(vh)){if(!modal.hidden)closeModal();state.view=vh;if(vh==='county')state.cat=null;state.q='';render();window.scrollTo({top:0});}
 });
 /* start */
 var pendingPostId=null;
@@ -5145,7 +5256,7 @@ try{sessionStorage.removeItem('ssn-state');}catch(e){}
  }catch(e){}
  try{
   var vh=(location.hash||'').replace(/^#/,'');
-  if(vh&&/^(home|notice|minutes|org|county|stay|food|visit|news|reviews)$/.test(vh)){state.view=vh;applied=true;}
+  if(vh&&/^(home|notice|minutes|org|county|stay|food|visit|fairtravel|news|reviews)$/.test(vh)){state.view=vh;applied=true;}
   if(vh==='sec-resources'||vh==='resources'){state.view='county';state.cat='useful';applied=true;}
   var rm=/^#res-(.+)$/.exec(location.hash||'');
   if(rm){var ri=-1;for(var rk=0;rk<RESOURCES.length;rk++){if(RESOURCES[rk].id===rm[1]){ri=rk;break;}}if(ri>-1){state.view='county';state.cat='useful';applied=true;pendingResIdx=ri;}}
