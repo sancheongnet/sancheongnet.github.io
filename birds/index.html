@@ -2960,14 +2960,20 @@ function renderMonths(logs) {
 
 /* ---------- 필드 배지 → 해당 새 목록 ---------- */
 function seenBirdList() { return BIRDS.filter(b => isSeen(b.id)); }
+/* 처음 만난 순서: 만난 날짜 오름차순, 같은 날이면 도감 번호순 (날짜가 없으면 맨 뒤) */
+function byFirstMetOrder(a, b) {
+  const da = getSeenDate(a.id) || '9999-99-99';
+  const db = getSeenDate(b.id) || '9999-99-99';
+  return da.localeCompare(db) || a.no - b.no;
+}
 function firstMetBird() {
   const list = seenBirdList();
   if (!list.length) return null;
-  return list.slice().sort((a, b) => {
-    const da = getSeenDate(a.id) || '9999-99-99';
-    const db = getSeenDate(b.id) || '9999-99-99';
-    return da.localeCompare(db) || a.no - b.no;
-  })[0];
+  return list.slice().sort(byFirstMetOrder)[0];
+}
+/* 처음 만난 n종만 (날짜순 → 같은 날이면 도감 번호순) */
+function firstMetBirds(n) {
+  return seenBirdList().slice().sort(byFirstMetOrder).slice(0, n);
 }
 function logBirdIds(l) {
   const ids = [];
@@ -2992,14 +2998,14 @@ function logBirdList() {
 
 const BADGES = [
   { id: 'first', em: '🐣', name: '첫 만남', desc: '1종 발견', ok: s => s.seenCount >= 1, birds: () => { const f = firstMetBird(); return f ? [f] : []; } },
-  { id: 'n5', text: '5종', name: '5종 발견', desc: '5종 이상', ok: s => s.seenCount >= 5, birds: () => seenBirdList() },
-  { id: 'n10', text: '10종', name: '10종 발견', desc: '10종 이상', ok: s => s.seenCount >= 10, birds: () => seenBirdList() },
-  { id: 'n20', text: '20종', name: '20종 발견', desc: '20종 이상', ok: s => s.seenCount >= 20, birds: () => seenBirdList() },
-  { id: 'n40', text: '40종', name: '40종 발견', desc: '40종 이상', ok: s => s.seenCount >= 40, birds: () => seenBirdList() },
-  { id: 'n60', em: '🏆', name: '60종 완성', desc: '60종 모두', ok: s => s.seenCount >= 60, birds: () => seenBirdList() },
-  { id: 'n80', text: '80종', name: '80종 발견', desc: '80종 이상', ok: s => s.seenCount >= 80, birds: () => seenBirdList() },
-  { id: 'n100', em: '🏆', name: '100종 완성', desc: '100종 모두', ok: s => s.seenCount >= 100, birds: () => seenBirdList() },
-  { id: 'n152', em: '🏆', name: '152종 완성', desc: '152종 모두', ok: s => s.seenCount >= 152, birds: () => seenBirdList() },
+  { id: 'n5', text: '5종', name: '5종 발견', desc: '5종 이상', ok: s => s.seenCount >= 5, birds: () => firstMetBirds(5), keepOrder: true },
+  { id: 'n10', text: '10종', name: '10종 발견', desc: '10종 이상', ok: s => s.seenCount >= 10, birds: () => firstMetBirds(10), keepOrder: true },
+  { id: 'n20', text: '20종', name: '20종 발견', desc: '20종 이상', ok: s => s.seenCount >= 20, birds: () => firstMetBirds(20), keepOrder: true },
+  { id: 'n40', text: '40종', name: '40종 발견', desc: '40종 이상', ok: s => s.seenCount >= 40, birds: () => firstMetBirds(40), keepOrder: true },
+  { id: 'n60', em: '🏆', name: '60종 완성', desc: '60종 모두', ok: s => s.seenCount >= 60, birds: () => firstMetBirds(60), keepOrder: true },
+  { id: 'n80', text: '80종', name: '80종 발견', desc: '80종 이상', ok: s => s.seenCount >= 80, birds: () => firstMetBirds(80), keepOrder: true },
+  { id: 'n100', em: '🏆', name: '100종 완성', desc: '100종 모두', ok: s => s.seenCount >= 100, birds: () => firstMetBirds(100), keepOrder: true },
+  { id: 'n152', em: '🏆', name: '152종 완성', desc: '152종 모두', ok: s => s.seenCount >= 152, birds: () => firstMetBirds(152), keepOrder: true },
   { id: 'core20', em: '⛰️', name: '산청·지리산', desc: '20종 모두', ok: s => s.core >= 20, birds: () => seenBirdList().filter(b => b.core) },
   { id: 'resident', em: '🏡', name: '텃새', desc: '텃새 10종', ok: s => (s.bySeason.resident || 0) >= 10, birds: () => seenBirdList().filter(b => b.season === 'resident') },
   { id: 'winter', em: '❄️', name: '겨울 철새', desc: '겨울철새 8종', ok: s => (s.bySeason.winter || 0) >= 8, birds: () => seenBirdList().filter(b => b.season === 'winter') },
@@ -3108,7 +3114,9 @@ function openBadgeSheet(bd, state) {
     showToast(`아직 달성하지 못한 배지예요 — ${bd.name}`);
     return;
   }
-  const birds = (bd.birds ? bd.birds(s) : []).slice().sort((a, b) => a.no - b.no);
+  const rawBirds = bd.birds ? bd.birds(s) : [];
+  /* '처음 만난 n종' 배지는 날짜순(같은 날이면 번호순) 순서를 그대로 보여 준다 */
+  const birds = bd.keepOrder ? rawBirds.slice() : rawBirds.slice().sort((a, b) => a.no - b.no);
   showBirdSheet({
     badgeId: bd.id,
     sheetKey: 'badge:' + bd.id,
@@ -3116,7 +3124,9 @@ function openBadgeSheet(bd, state) {
     title: bd.name,
     cond: `달성 조건 · ${bd.desc}`,
     count: `해당 새 ${birds.length}종`,
-    sub: bd.id === 'first' ? '가장 먼저 만난 새예요. 사진을 누르면 상세 정보가 열려요' : undefined,
+    sub: bd.id === 'first'
+      ? '가장 먼저 만난 새예요. 사진을 누르면 상세 정보가 열려요'
+      : (bd.keepOrder ? `처음 만난 ${birds.length}종만 모았어요. 만난 날짜순(같은 날이면 도감 번호순)으로 보여요. 사진을 누르면 상세 정보가 열려요` : undefined),
     birds
   });
 }
