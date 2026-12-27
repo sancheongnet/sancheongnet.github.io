@@ -1523,6 +1523,22 @@ button.stat-box:active { transform: scale(0.97); background: var(--gold-soft); }
 .daily-teacher p { font-size: 0.95rem; }
 .daily-lightbox-caption { font-size: 0.9rem; }
 .daily-lightbox-close { font-size: 0.94rem; }
+/* ---------- 60대 눈높이 점검 반영: 작은 버튼 44px·단어 중간 줄바꿈 방지 ---------- */
+.chip { min-height: 44px; }
+.view-toggle button { width: 44px; min-height: 44px; }
+.btn.small { min-height: 44px; }
+.tag-btn { min-height: 44px; display: inline-flex; align-items: center; }
+.credit-details summary { min-height: 44px; }
+.photo-tool-btn { min-height: 44px; }
+.gallery-nav { width: 44px; }
+.modal-close { min-height: 44px; }
+.log-title .link-bird { display: inline-flex; align-items: center; min-height: 44px; }
+.section-sub, .spot-desc, .custom-sub, .source-note, .empty-state, .daily-hint, .backup-text-tip,
+.detail-block, .info-table td, .log-note, .daily-note, .etiquette li, .badge-sheet-cond,
+.sound-web-note, .credit-line, .audio-credit, .daily-teacher p, .daily-lightbox-caption {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 </style>
 </head>
 <body>
