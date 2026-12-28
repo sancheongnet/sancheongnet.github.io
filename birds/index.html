@@ -190,10 +190,10 @@ body.modal-open { overflow: hidden; }
 }
 .search-input::placeholder { color: var(--ink-muted); }
 
-/* 도감 필터 칩 바 (한 줄 가로 스크롤) + 보기 전환 아이콘 */
+/* 도감 필터 칩 바 (여러 줄로 줄바꿈해 한눈에 모두 보이게) + 보기 전환 아이콘 */
 .filter-bar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   margin-bottom: 6px;
   min-width: 0;
@@ -201,19 +201,16 @@ body.modal-open { overflow: hidden; }
 .chip-strip {
   display: flex;
   align-items: center;
-  gap: 5px;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 6px;
   padding: 2px 2px 2px 0;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
   min-width: 0;
   flex: 1;
 }
-.chip-strip::-webkit-scrollbar { display: none; }
 .chip {
   flex-shrink: 0;
   min-height: 38px;
-  padding: 0 13px;
+  padding: 0 11px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--card);
@@ -226,13 +223,9 @@ body.modal-open { overflow: hidden; }
 }
 .chip:active { transform: scale(0.96); }
 .chip.active { background: var(--green); color: var(--header-text); border-color: var(--green-deep); }
-.chip-sep {
-  flex-shrink: 0;
-  width: 1px;
-  height: 18px;
-  background: var(--line-soft);
-  margin: 0 1px;
-}
+.chip-sep { display: none; }
+@media (max-width: 385px) { .chip { padding: 0 7px; } }
+@media (min-width: 421px) and (max-width: 445px) { .chip { padding: 0 14px; } }
 
 .result-meta {
   display: flex;
