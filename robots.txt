@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /birds/
+Disallow: /crm/
+
+Sitemap: https://sancheongnet.github.io/sitemap.xml
