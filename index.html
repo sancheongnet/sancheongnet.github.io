@@ -15,6 +15,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="TXJfaRQvsTU1cDOegtiJfwW2n04BLO3GklDSW1aE1Z4" />
+<meta name="naver-site-verification" content="e14713da0ead874609f3e9b02518a6ed052bdad0" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF9F6">
 <meta name="color-scheme" content="light dark">
@@ -166,7 +167,7 @@ a{color:var(--green);text-decoration:none}
   .toc button[aria-current="true"]{background:#2A5C40;border-color:#2A5C40;color:#F4F1E9}
 }
 
-/* ── 첫 화면 작은 메뉴 아이콘 (회의록 제외 9개) ── */
+/* ── 첫 화면 작은 메뉴 아이콘 (회의록 제외 10개) ── */
 .qmenu-wrap{position:relative;z-index:2;max-width:var(--max);margin:-34px auto 0;padding:0 14px}
 .qmenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .qmi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:16px 2px 14px;background:var(--surface);border:1.5px solid var(--line-2);border-radius:16px;text-align:center;box-shadow:0 2px 8px rgba(22,48,34,.08);transition:background .15s,border-color .15s,transform .1s}
@@ -176,6 +177,12 @@ a{color:var(--green);text-decoration:none}
 .qmi-ic svg{width:30px;height:30px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qmi-t{display:block;font-size:clamp(12px,3.6vw,14px);font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.3;white-space:nowrap}
 @media (prefers-color-scheme: dark){ .qmi-ic{border-color:#3F6248} }
+/* 10개: 휴대폰 3칸 격자에서는 마지막 아이콘(유용한 앱 모음)이 한 줄 전체를 쓰는 가로 버튼이 된다 */
+@media (max-width:699px){
+  .qmenu .qmi:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;gap:12px;min-height:64px;padding:11px 16px}
+  .qmenu .qmi:last-child:nth-child(3n+1) .qmi-ic{width:42px;height:42px;border-radius:12px}
+  .qmenu .qmi:last-child:nth-child(3n+1) .qmi-ic svg{width:24px;height:24px}
+}
 @media (min-width:700px){
   .qmenu-wrap{margin-top:-40px;padding:0 var(--pad)}
   .qmenu{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:960px;margin:0 auto}
@@ -917,6 +924,36 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
 .upitem .upmeta small{display:block;font-size:11.5px;color:var(--ink-2);margin-top:2px}
 .upitem button{flex:none;font-family:inherit;font-size:11.5px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:8px;padding:6px 9px;background:transparent}
 .upsend{display:block;width:100%;padding:13px 14px;text-align:center;text-decoration:none;font-weight:600}
+/* ── 유용한 앱 모음 (#apps) ── */
+.apps-talk,.apps-note,.apps-list{max-width:820px}
+.apps-talk{margin:0 0 10px;padding:15px 18px;border:1px solid var(--line);background:var(--green-soft);font-size:13.5px;line-height:1.85;color:var(--ink-2);word-break:keep-all}
+.apps-talk b{color:var(--ink)}
+.apps-talk a{color:var(--green);font-weight:700;text-decoration:none}
+.apps-note{margin:0 0 18px;font-size:11.5px;line-height:1.7;color:var(--ink-3);word-break:keep-all}
+.apps-list{display:grid;grid-template-columns:1fr;gap:14px;padding:3px 0 10px;margin-bottom:18px}
+.app-card{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--green);padding:20px 20px 18px}
+.app-ico{flex:none;width:64px;height:64px;display:grid;place-items:center;border-radius:16px;background:var(--green-soft);border:1.5px solid #C4D6C2;font-size:32px;line-height:1}
+@media (prefers-color-scheme: dark){ .app-ico{border-color:#3F6248} }
+.app-body{flex:1;min-width:0}
+.app-n{font-size:1.35rem;margin:0 0 4px}
+.app-sub{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--green);letter-spacing:-.01em;word-break:keep-all}
+.app-desc{font-size:13.5px;line-height:1.85;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.app-maker{margin:8px 0 0;font-size:12px;color:var(--ink-3)}
+.app-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.app-btns .btn{text-decoration:none}
+.app-url{margin:10px 0 0;font-size:11.5px;color:var(--ink-3);word-break:break-all}
+@media (max-width:520px){
+  .app-card{flex-direction:column;gap:12px;padding:18px 16px 16px}
+  .app-ico{width:54px;height:54px;font-size:27px;border-radius:14px}
+  .app-btns .btn{flex:1 1 100%;justify-content:center}
+}
+/* 상단 메뉴가 12개(유용한 앱 모음 포함)로 늘어 넓은 화면에서도 검색칸이 함께 들어가지 않아, 검색은 휴대폰처럼 돋보기 아이콘을 눌러 연다 */
+@media (min-width:1180px){
+  .nav{gap:12px}
+  .hd-in{gap:14px}
+  .hd .srch{display:none}
+  #srchBtn{display:grid}
+}
 </style>
 </head>
 <body>
@@ -971,6 +1008,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
   <a class="edit-pill" data-edit="food" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청맛집소개' 화면을 고쳐 주세요: ">✏️ 맛집소개 고치기</a>
   <a class="edit-pill" data-edit="visit" href="prompt:지속가능발전 산청네트워크 홈페이지 '산청가볼만한곳' 화면을 고쳐 주세요: ">✏️ 가볼만한곳 고치기</a>
   <a class="edit-pill" data-edit="fairtravel" href="prompt:지속가능발전 산청네트워크 홈페이지 '민병태의 해외 공정여행소식' 화면을 고쳐 주세요: ">✏️ 해외 공정여행 고치기</a>
+  <a class="edit-pill" data-edit="apps" href="prompt:지속가능발전 산청네트워크 홈페이지 '유용한 앱 모음' 화면을 고쳐 주세요: ">✏️ 유용한 앱 모음 고치기</a>
   <a class="edit-pill" data-edit="news" href="prompt:지속가능발전 산청네트워크 홈페이지 '월간 소식지' 화면을 고쳐 주세요: ">✏️ 소식지 고치기</a>
   <a class="edit-pill" data-edit="reviews" href="prompt:지속가능발전 산청네트워크 홈페이지 '강연 후기' 화면을 고쳐 주세요: ">✏️ 강연 후기 고치기</a>
   <a class="edit-pill" data-edit="paper" href="prompt:지속가능발전 산청네트워크 홈페이지 '11월호 웹신문' 화면을 고쳐 주세요: ">✏️ 웹신문 고치기</a>
@@ -979,6 +1017,12 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
   <a class="edit-pill" data-edit="orgcard" href="prompt:지속가능발전 산청네트워크 홈페이지에서 지금 보고 있는 참여단체 정보를 고쳐 주세요: ">✏️ 이 단체 정보 고치기</a>
   <a class="edit-pill" data-edit="page" href="prompt:지속가능발전 산청네트워크 월간 웹신문에서 지금 보고 있는 면을 고쳐 주세요: ">✏️ 이 면 고치기</a>
   <a class="edit-pill upsend" data-edit="upsend" href="prompt:지속가능발전 산청네트워크 홈페이지에 방금 올린 사진·파일을 넣어 주세요: ">📨 이 사진·파일 넣어 달라고 요청하기</a>
+</div>
+
+<div id="appsLinkBank" hidden>
+  <a id="appsTelLink" href="tel:010-2252-2502">010-2252-2502</a>
+  <a class="btn" data-app-link="birds" href="https://sancheongnet.github.io/birds/" target="_blank" rel="noopener noreferrer">앱 바로 열기 →</a>
+  <a class="btn line" data-app-link="birds" href="https://sancheongnet.github.io/files/sancheong-bird-guide-manual.pdf" target="_blank" rel="noopener noreferrer">📄 쉬운 사용설명서 (PDF)</a>
 </div>
 
 <main id="view" tabindex="-1"></main>
@@ -1004,6 +1048,7 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
         <a href="#" data-go="food">산청맛집소개</a>
         <a href="#" data-go="visit">산청가볼만한곳</a>
         <a href="#" data-go="fairtravel">해외 공정여행</a>
+        <a href="#" data-go="apps">유용한 앱 모음</a>
         <a href="#" data-go="news">월간 소식지</a>
       </div>
     </div>
@@ -3445,10 +3490,11 @@ var NAV=[
  {id:'food',label:'산청맛집소개',en:'Food'},
  {id:'visit',label:'산청가볼만한곳',en:'Visit'},
  {id:'fairtravel',label:'해외 공정여행',en:'Fair Travel'},
+ {id:'apps',label:'유용한 앱 모음',en:'Apps'},
  {id:'news',label:'월간 소식지',en:'Monthly'},
  {id:'reviews',label:'강연 후기',en:'Review'}
 ];
-/* 첫 화면 작은 메뉴 아이콘 — 회의록(minutes)은 빼고 9개. 누르면 go()로 기본 목록 화면으로 간다. */
+/* 첫 화면 작은 메뉴 아이콘 — 회의록(minutes)은 빼고 10개. 누르면 go()로 기본 목록 화면으로 간다. */
 var QMENU=[
  {id:'notice',label:'공지사항',ic:'<path d="M4 10.2v3.6A1.6 1.6 0 0 0 5.6 15.4H8l5 3.6V5L8 8.6H5.6A1.6 1.6 0 0 0 4 10.2z"/><path d="M16.5 9a4.4 4.4 0 0 1 0 6"/><path d="M19.2 6.5a8.2 8.2 0 0 1 0 11"/>'},
  {id:'org',label:'단체소식',ic:'<circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5v-1.4a4 4 0 0 1 4-4h4.4a4 4 0 0 1 4 4v1.4"/><path d="M15.8 5.2a3.2 3.2 0 0 1 0 5.7"/><path d="M18.2 14.6a3.6 3.6 0 0 1 3 3.5v1.4"/>'},
@@ -3458,7 +3504,8 @@ var QMENU=[
  {id:'visit',label:'산청가볼만한곳',ic:'<path d="M12 21s6.8-5.6 6.8-10.6a6.8 6.8 0 1 0-13.6 0C5.2 15.4 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.5"/>'},
  {id:'fairtravel',label:'해외 공정여행',ic:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>'},
  {id:'news',label:'월간 소식지',ic:'<path d="M12 6.6C10.4 5.3 8.2 4.8 5 4.8c-.9 0-1.6.1-2.2.2v13.2c.6-.1 1.3-.2 2.2-.2 3.2 0 5.4.5 7 1.8 1.6-1.3 3.8-1.8 7-1.8.9 0 1.6.1 2.2.2V5c-.6-.1-1.3-.2-2.2-.2-3.2 0-5.4.5-7 1.8z"/><path d="M12 6.6v13.2"/>'},
- {id:'reviews',label:'강연 후기',ic:'<rect x="9" y="2.8" width="6" height="10.4" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.8 21h6.4"/>'}
+ {id:'reviews',label:'강연 후기',ic:'<rect x="9" y="2.8" width="6" height="10.4" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.8 21h6.4"/>'},
+ {id:'apps',label:'유용한 앱 모음',ic:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>'}
 ];
 var TABS=[
  {no:'01',t:'함께 만드는 연대',d:'지역 단체들이 서로의 활동을 알고, 함께 여는 자리를 만듭니다.',to:'rel'},
@@ -3822,7 +3869,7 @@ function renderHome(){
   +'<div class="hero-cta">'
   +'<button class="btn" data-go="county" data-cat="useful">📚 100인 원탁회의 결과보고서 13편 →</button>'
   +'</div></div></section>';
- /* 작은 메뉴 아이콘 격자 — 회의록 제외 9개. 누르면 각 메뉴의 기본 목록(첫 서브 탭)으로 바로 간다. */
+ /* 작은 메뉴 아이콘 격자 — 회의록 제외 10개. 누르면 각 메뉴의 기본 목록(첫 서브 탭)으로 바로 간다. */
  h+='<section class="qmenu-wrap" id="sec-qmenu"><nav class="qmenu" aria-label="메뉴 바로가기">'
   +QMENU.map(function(m){
     return '<button class="qmi" type="button" data-go="'+m.id+'"><span class="qmi-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+m.ic+'</svg></span><span class="qmi-t">'+esc(m.label)+'</span></button>';
@@ -4388,7 +4435,7 @@ function mountEditPills(){
    if(target&&el)target.appendChild(el);
  };
  if(state.q.trim())return;
- if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='stay'||state.view==='food'||state.view==='visit'||state.view==='fairtravel'||state.view==='news'||state.view==='reviews'){
+ if(state.view==='notice'||state.view==='minutes'||state.view==='org'||state.view==='county'||state.view==='stay'||state.view==='food'||state.view==='visit'||state.view==='fairtravel'||state.view==='apps'||state.view==='news'||state.view==='reviews'){
   var ph=$('#view .phead'), cr=$('#view .phead .crumb');
   if(ph&&cr){
    var top=document.createElement('div');
@@ -4844,6 +4891,44 @@ document.addEventListener('click',function(e){
  if(id){state.fairtravelOpen=id;render();window.scrollTo({top:0});}
 });
 
+/* ─────────── 유용한 앱 모음 ─────────── */
+var APPS=[
+ {id:'birds',ico:'🐦',name:'내가 만난 새 관찰기록',sub:'우리나라·산청·지리산 새 152종 사진 도감',
+  desc:'로그인이나 앱 설치 없이 휴대폰에서 바로 여는 무료 웹 앱이에요. 새 152종 사진과 설명, 대표 20종 울음소리, 나만의 탐조 일지·일상 사진 기록까지 휴대폰에 저장해 쓸 수 있어요.',
+  maker:'만든 사람: 성경모',
+  url:'https://sancheongnet.github.io/birds/',
+  manual:'https://sancheongnet.github.io/files/sancheong-bird-guide-manual.pdf'}
+];
+function renderApps(){
+ var h=phead('유용한 앱 모음','유용한 앱 모음','성경모가 실생활에 도움 되는 앱을 직접 만들어, 필요한 분이면 누구나 무료로 편하게 이용하실 수 있도록 만든 공간입니다.');
+ h+='<div class="apps-talk"><b>이런 생활 앱이 있으면 좋겠다</b>는 아이디어가 있으시거나, 쓰시다가 고칠 점이 있으시면 편하게 연락 주세요.<br>성경모 · <span data-app-tel></span> (전화·문자·카카오톡)</div>';
+ h+='<p class="apps-note">※ 앱 버튼이 피클 앱 화면에서 열리지 않으면, 공개 홈페이지(sancheongnet.github.io)에서 같은 화면을 열어 눌러 주세요.</p>';
+ h+='<div class="apps-list">'+APPS.map(function(a){
+  return '<article class="app-card"><span class="app-ico" aria-hidden="true">'+a.ico+'</span><div class="app-body">'
+   +'<h2 class="app-n">'+esc(a.name)+'</h2>'
+   +'<p class="app-sub">'+esc(a.sub)+'</p>'
+   +'<p class="app-desc">'+esc(a.desc)+'</p>'
+   +'<p class="app-maker">'+esc(a.maker)+'</p>'
+   +'<div class="app-btns" data-app-btns="'+a.id+'"></div>'
+   +'<p class="app-url">'+esc(a.url.replace(/^https:\/\//,''))+'</p>'
+   +'</div></article>';
+ }).join('')+'</div>';
+ h+='</div>';
+ return h;
+}
+/* 앱 버튼·전화번호 링크는 페이지 파일에 곧바로 쓴 <a href>를 옮겨 단다(피클 앱 안에서도 링크가 열리도록). */
+function mountAppLinks(){
+ var bank=$('#appsLinkBank');
+ if(!bank)return;
+ var tel=$('#view [data-app-tel]'), telLink=$('#appsTelLink');
+ if(tel&&telLink)tel.appendChild(telLink);
+ APPS.forEach(function(a){
+  var slot=document.querySelector('#view .app-btns[data-app-btns="'+a.id+'"]');
+  if(!slot)return;
+  slot.innerHTML='';
+  bank.querySelectorAll('[data-app-link="'+a.id+'"]').forEach(function(l){slot.appendChild(l);});
+ });
+}
 function render(){
  returnEditPills();
  renderNav();
@@ -4857,10 +4942,12 @@ function render(){
  else if(state.view==='food'){v.innerHTML=renderFood();paintFood();markTarget('화면','산청맛집소개');}
  else if(state.view==='visit'){v.innerHTML=renderVisit();paintVisit();markTarget('화면','산청가볼만한곳');}
  else if(state.view==='fairtravel'){v.innerHTML=renderFairtravel();paintFT();markTarget('화면','민병태의 해외 공정여행소식');}
+ else if(state.view==='apps'){v.innerHTML=renderApps();markTarget('화면','유용한 앱 모음');}
  else if(state.view==='news'){v.innerHTML=renderNews();}
  else if(state.view==='reviews'){v.innerHTML=renderReviews();markTarget('화면','강연 후기');}
  else if(state.view==='paper'){v.innerHTML=renderPaper(state.page);}
  else{v.innerHTML=renderHome();}
+ if(state.view==='apps'&&!state.q.trim())mountAppLinks();
  mountEditPills();
  fillPills(v);
  var q=$('#q'); if(q&&q.value!==state.q)q.value=state.q;
@@ -5386,7 +5473,7 @@ window.addEventListener('hashchange',function(){
  if(rm){var ri=-1;for(var k=0;k<RESOURCES.length;k++){if(RESOURCES[k].id===rm[1]){ri=k;break;}}if(ri>-1){state.view='county';state.cat='useful';state.q='';render();openResource(ri);window.scrollTo({top:0});return;}}
  var vh=(location.hash||'').replace(/^#/,'');
  if(vh==='sec-resources'||vh==='resources'){if(!modal.hidden)closeModal();state.view='county';state.cat='useful';state.q='';render();window.scrollTo({top:0});return;}
- if(/^(home|notice|minutes|org|county|stay|food|visit|fairtravel|news|reviews)$/.test(vh)){if(!modal.hidden)closeModal();state.q='';resetViewState(vh);state.view=vh;render();window.scrollTo({top:0});}
+ if(/^(home|notice|minutes|org|county|stay|food|visit|fairtravel|apps|news|reviews)$/.test(vh)){if(!modal.hidden)closeModal();state.q='';resetViewState(vh);state.view=vh;render();window.scrollTo({top:0});}
 });
 /* start */
 var pendingPostId=null;
@@ -5405,7 +5492,7 @@ try{sessionStorage.removeItem('ssn-state');}catch(e){}
  }catch(e){}
  try{
   var vh=(location.hash||'').replace(/^#/,'');
-  if(vh&&/^(home|notice|minutes|org|county|stay|food|visit|fairtravel|news|reviews)$/.test(vh)){state.view=vh;applied=true;}
+  if(vh&&/^(home|notice|minutes|org|county|stay|food|visit|fairtravel|apps|news|reviews)$/.test(vh)){state.view=vh;applied=true;}
   if(vh==='sec-resources'||vh==='resources'){state.view='county';state.cat='useful';applied=true;}
   var rm=/^#res-(.+)$/.exec(location.hash||'');
   if(rm){var ri=-1;for(var rk=0;rk<RESOURCES.length;rk++){if(RESOURCES[rk].id===rm[1]){ri=rk;break;}}if(ri>-1){state.view='county';state.cat='useful';applied=true;pendingResIdx=ri;}}
