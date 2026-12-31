@@ -4921,7 +4921,6 @@ var APPS=[
 function renderApps(){
  var h=phead('유용한 앱 모음','유용한 앱 모음','성경모가 실생활에 도움 되는 앱을 직접 만들어, 필요한 분이면 누구나 무료로 편하게 이용하실 수 있도록 만든 공간입니다.');
  h+='<div class="apps-talk"><b>이런 생활 앱이 있으면 좋겠다</b>는 아이디어가 있으시거나, 쓰시다가 고칠 점이 있으시면 편하게 연락 주세요.<br>성경모 · <span data-app-tel></span> (전화·문자·카카오톡)</div>';
- h+='<p class="apps-note">※ 앱 버튼이 피클 앱 화면에서 열리지 않으면, 공개 홈페이지(sancheongnet.github.io)에서 같은 화면을 열어 눌러 주세요.</p>';
  h+='<div class="apps-list">'+APPS.map(function(a){
   return '<article class="app-card"><span class="app-ico" aria-hidden="true">'+a.ico+'</span><div class="app-body">'
    +'<h2 class="app-n">'+esc(a.name)+'</h2>'
