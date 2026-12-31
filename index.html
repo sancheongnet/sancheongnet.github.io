@@ -4666,7 +4666,6 @@ function renderFood(){
  var h=phead('산청맛집소개','산청의 맛집','산청군 11개 읍·면에서 카카오맵·네이버 플레이스 평점과 후기를 함께 확인한 음식점을 모았습니다. 술집과 치킨집은 빼고 식사 중심으로 실었습니다. 읍·면별로 골라 보거나 목화장터 회원이 소개한 집도 함께 보세요.');
  h+='<div class="food-tabs" id="foodTabs" role="tablist" aria-label="맛집 목록"></div>';
  h+='<div class="cnote" id="foodNote">'+esc(t.note)+'</div>';
- h+='<p class="stay-dupe">※ 카카오맵·네이버 지도 버튼이 피클 앱 화면에서 열리지 않으면, 공개 홈페이지(sancheongnet.github.io)에서 같은 화면을 열어 눌러 주세요.</p>';
  h+='<div class="stay-q" style="margin-top:16px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m13 13 3.6 3.6" stroke-linecap="round"/></svg>'
   +'<input id="foodQ" type="search" placeholder="음식점 이름·메뉴·주소로 찾기" aria-label="맛집 검색" autocomplete="off" value="'+esc(state.foodQ||'')+'"></div>';
  h+='<div class="filters" id="foodChips"></div>';
@@ -4772,7 +4771,6 @@ function renderVisit(){
  var h=phead('산청가볼만한곳','산청에서 가볼 만한 곳','산청군 공식 누리집·한국관광공사 안내, 신문·방송 보도, 블로그, 인스타그램, 지리산 목화장터 밴드에서 확인한 산청의 관광지와 핫플레이스를 모았습니다. 확인된 사실만 간단히 적었고, 요금·운영시간은 바뀔 수 있으니 방문 전에 각 안내를 확인해 주세요.');
  h+='<div class="food-tabs visit-tabs" id="visitTabs" role="tablist" aria-label="가볼만한곳 목록"></div>';
  h+='<div class="cnote" id="visitNote">'+esc(t.note)+'</div>';
- h+='<p class="stay-dupe">※ 링크 버튼이 피클 앱 화면에서 열리지 않으면, 공개 홈페이지(sancheongnet.github.io)에서 같은 화면을 열어 눌러 주세요.</p>';
  h+='<div class="stay-q" style="margin-top:16px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m13 13 3.6 3.6" stroke-linecap="round"/></svg>'
   +'<input id="visitQ" type="search" placeholder="이름·읍면·특징으로 찾기" aria-label="가볼만한곳 검색" autocomplete="off" value="'+esc(state.visitQ||'')+'"></div>';
  h+='<div class="filters" id="visitAreaChips"></div>';
