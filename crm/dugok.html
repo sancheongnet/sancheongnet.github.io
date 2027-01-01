@@ -3,19 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>두곡양조장 — 고객관리 & 택배</title>
-  <!-- 카톡으로 보내기 쉬운 짧은 주소: .../sanencheong-crm/dugok.html -->
-  <meta http-equiv="refresh" content="0; url=./index.html?store=dugok" />
-  <script>
-    // 업체(store)를 지정한 뒤 본 화면으로 넘긴다. (뒤로가기 기록이 남지 않게 replace)
-    window.__PRESET_STORE__ = 'dugok';
-    window.location.replace('./index.html?store=dugok');
-  </script>
+  <meta name="robots" content="noindex" />
+  <title>잠시 점검 중입니다</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --card: #ffffff;
+      --ink: #26302b;
+      --muted: #6b746e;
+      --accent: #2f5548;
+      --accent-soft: #e7efea;
+      --line: #e3ded4;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      word-break: keep-all;
+      line-height: 1.7;
+    }
+    main {
+      width: 100%;
+      max-width: 440px;
+      padding: 44px 28px 40px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(38, 48, 43, 0.06);
+      text-align: center;
+    }
+    .badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge svg { width: 28px; height: 28px; display: block; }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    p.sub {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .rule {
+      width: 32px;
+      height: 3px;
+      margin: 22px auto 18px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0.35;
+    }
+  </style>
 </head>
 <body>
-  <p style="font-family: system-ui, sans-serif; padding: 24px; line-height: 1.6;">
-    두곡양조장 고객관리 화면으로 이동합니다.<br />
-    자동으로 넘어가지 않으면 <a href="./index.html?store=dugok">여기를 눌러 주세요</a>.
-  </p>
+  <main role="main">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </svg>
+    </div>
+    <h1>잠시 점검 중입니다</h1>
+    <p>현재 앱을 다시 정비하고 있어 잠시 이용하실 수 없습니다.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="sub">이용에 불편을 드려 죄송합니다.</p>
+  </main>
 </body>
 </html>
