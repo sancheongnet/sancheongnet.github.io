@@ -997,6 +997,28 @@ body,.m-body,.prose,.pg,.pp,.pp *,.m-title,.m-meta,.facts dd,.items dt,.items dd
 .cin-src-link{margin:8px 0 0;font-size:12.5px;line-height:1.7}
 .cin-src-link a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .cin-foot{margin:14px 0 0;font-size:12px;line-height:1.75;color:var(--ink-3);word-break:keep-all}
+/* ── 최근 올라온 글 7건 (첫 화면) ── */
+.rec-sec{padding-top:30px}
+.rec-sec .sec-head{margin-bottom:16px}
+.rec-sec .sec-head h2{font-size:clamp(1.45rem,4.4vw,2rem);margin-top:10px}
+.rec-sec .sec-head .lead{font-size:13.5px;line-height:1.8;margin-top:10px;max-width:64ch}
+.rec-sec .sec-head .lead .rec-new{margin:0 1px}
+.rec-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rec-list li{border-bottom:1px solid var(--line);margin:0;padding:0}
+.rec-row{display:block;width:100%;padding:13px 4px 14px;text-align:left;min-height:66px}
+.rec-row:hover .rec-t{color:var(--green)}
+.rec-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.rec-cat{font-size:11.5px;font-weight:700;color:var(--green);background:var(--green-soft);border:1px solid var(--line);padding:2px 8px 3px;white-space:nowrap}
+.rec-d{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.rec-new{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--green);padding:2px 8px 3px;white-space:nowrap;letter-spacing:.02em}
+.rec-low{display:flex;align-items:flex-start;gap:10px}
+.rec-t{flex:1;min-width:0;font-size:15.5px;font-weight:600;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;transition:color .15s}
+.rec-go{flex:none;color:var(--ink-3);font-size:14px;line-height:1.55}
+.rec-row:hover .rec-go{color:var(--green)}
+@media (min-width:700px){
+  .rec-t{font-size:16.5px}
+  .rec-row{padding:15px 6px 16px}
+}
 </style>
 </head>
 <body>
@@ -4284,6 +4306,8 @@ function renderHome(){
   +QMENU.map(function(m){
     return '<button class="qmi" type="button" data-go="'+m.id+'"><span class="qmi-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+m.ic+'</svg></span><span class="qmi-t">'+esc(m.label)+'</span></button>';
    }).join('')+'</nav></section>';
+ /* 최근 올라온 글 7건 — 날짜가 있는 글을 자동으로 최신순 7건 골라 보여 준다 */
+ h+=renderRecent();
  /* numbered tabs */
  h+='<nav class="tabs" aria-label="핵심 안내">'+TABS.map(function(t,i){
    return '<button class="tab" data-tab="'+i+'" aria-current="'+(state.tab===i)+'">'
@@ -5309,6 +5333,59 @@ document.addEventListener('click',function(e){
  if(el.hasAttribute('data-cinopen')){state.cinemaOpen=el.getAttribute('data-cinopen');render();window.scrollTo({top:0});return;}
  if(el.hasAttribute('data-cinback')){state.cinemaOpen=null;render();window.scrollTo({top:0});return;}
  state.cinemaYear=el.getAttribute('data-cinyear')||'all';render();
+});
+
+/* ─────────── 최근 올라온 글 7건 (첫 화면 자동) ─────────── */
+var REC_CAT={notice:'공지사항',org:'단체소식',county:'산청군소식',minutes:'회의록'};
+function recItems(){
+ var out=[];
+ POSTS.forEach(function(p){if(p&&p.date)out.push({date:String(p.date),cat:REC_CAT[p.kind]||'소식',title:p.title||'',attr:'data-post="'+esc(p.id)+'"'});});
+ NEWS.forEach(function(n){if(n&&n.pub)out.push({date:String(n.pub),cat:'월간 소식지',title:n.title||'',attr:'data-nl="'+esc(n.id)+'"'});});
+ REVIEWS.forEach(function(r){
+  if(!r||!r.meta)return;
+  var m=/^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/.exec(String(r.meta));
+  if(!m)return;
+  out.push({date:m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2),cat:'강연 후기',title:r.t||'',attr:'data-review="'+esc(r.id)+'"'});
+ });
+ FT.forEach(function(f){if(f&&f.date)out.push({date:String(f.date),cat:'해외 공정여행',title:f.title||'',attr:'data-ftgo="'+esc(f.id)+'"'});});
+ CINEMAS.forEach(function(c){if(c&&c.date)out.push({date:String(c.date),cat:'강변시네마',title:c.title||'',attr:'data-cinopen-go="'+esc(c.key)+'"'});});
+ out.sort(function(a,b){if(a.date!==b.date)return a.date<b.date?1:-1;return 0;});
+ return out;
+}
+function recDaysAgo(d){
+ var t=new Date(String(d)+'T00:00:00');
+ if(isNaN(t.getTime()))return 999;
+ var n=new Date();n.setHours(0,0,0,0);
+ return Math.round((n.getTime()-t.getTime())/86400000);
+}
+function recDateText(d){
+ var p=String(d).split('-');
+ return p[0]+'.'+('0'+(p[1]||'')).slice(-2)+'.'+('0'+(p[2]||'')).slice(-2);
+}
+function renderRecent(){
+ var list=recItems().slice(0,7);
+ var h='<section class="sec rec-sec" id="sec-recent">'
+  +'<div class="sec-head row"><div><span class="label">Recent · 최근 소식</span>'
+  +'<h2>최근 올라온 <em>글</em> 7건</h2>'
+  +'<p class="lead">공지사항·단체소식·산청군소식·회의록·강연 후기·월간 소식지·해외 공정여행·강변시네마 가운데 가장 최근 글 일곱 건을 자동으로 골랐습니다. 사흘 안에 올라온 글에는 <b class="rec-new">새 글</b> 표시를 붙입니다.</p></div></div>'
+  +'<ul class="rec-list">';
+ list.forEach(function(it){
+  var ago=recDaysAgo(it.date);
+  var isNew=(ago>=0&&ago<=3);
+  h+='<li><button type="button" class="rec-row" '+it.attr+'>'
+   +'<span class="rec-top"><span class="rec-cat">'+esc(it.cat)+'</span><span class="rec-d">'+esc(recDateText(it.date))+'</span>'+(isNew?'<span class="rec-new">새 글</span>':'')+'</span>'
+   +'<span class="rec-low"><span class="rec-t">'+esc(it.title)+'</span><span class="rec-go" aria-hidden="true">→</span></span>'
+   +'</button></li>';
+ });
+ h+='</ul></section>';
+ return h;
+}
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('[data-cinopen-go],[data-ftgo]'):null;
+ if(!el)return;
+ if(el.hasAttribute('data-cinopen-go')){var k=el.getAttribute('data-cinopen-go');go('cinema');state.cinemaOpen=k;render();window.scrollTo({top:0,behavior:'auto'});return;}
+ var id=el.getAttribute('data-ftgo');
+ if(id){go('fairtravel');state.fairtravelOpen=id;render();window.scrollTo({top:0,behavior:'auto'});}
 });
 
 /* ─────────── 민병태의 해외 공정여행소식 ─────────── */
